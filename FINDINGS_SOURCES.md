@@ -1,6 +1,12 @@
 # Sources for `FINDINGS.md` and `README.md`
 
-Draft, local only. One row per number or factual claim in the post, then one row per plotted value. Tags in this
+**Where the cited records are.** Most rows cite our research log (`docs/EXPERIMENT_LEDGER.md`), run folders
+(`runs/`), design notes (`docs/designs/`) and reviews (`docs/reviews/`). Those live in our private research
+repository and are not published with this one; the paths and line numbers say where each number was read.
+Paths under `public_draft/` name files that are in this repository without that prefix. Every plotted number
+is in `analysis/figure_data.json`, which is published.
+
+One row per number or factual claim in the post, then one row per plotted value. Tags in this
 file: C confirmed, E exploratory, N negative or withdrawn; "def" marks a definition or a description of the
 method. (The post itself no longer carries tags: since the revision of 2026-12-02 it says "confirmed on unseen
 questions", "exploratory" or "did not hold" in words at the claim.) Paths are relative to the repository root.

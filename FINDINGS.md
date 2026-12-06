@@ -661,5 +661,6 @@ of the post.
 
 *Xinran Zhao and Tongshuang Wu. We thank Ruoyu Xie (Duke University) for discussions.*
 
-*Draft, not published. The record behind every number, instance and correction is in
-[`FINDINGS_SOURCES.md`](FINDINGS_SOURCES.md).*
+*First published in December 2026. The record behind every number, instance and correction is in
+[`FINDINGS_SOURCES.md`](FINDINGS_SOURCES.md); the research log and run folders it cites are private, and every
+plotted number is in [`analysis/figure_data.json`](analysis/figure_data.json).*

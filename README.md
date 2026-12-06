@@ -33,8 +33,8 @@ With this repository you can:
 New here? [The tour](docs/tour.md) shows every kind of component at work on the toy model, in eleven printed steps.
 
 Beyond the commands, the README covers [a map of the field](#understand-the-field), [what we
-found](#what-we-found) and [how the code is built](#how-it-is-built). This is a draft and
-nothing is released yet: [Status](#status) says what works.
+found](#what-we-found) and [how the code is built](#how-it-is-built). [Status](#status) says what works and what is not
+done.
 
 ## Install
 
@@ -488,8 +488,8 @@ are run by the suite. [`docs/testing.md`](docs/testing.md) describes the tiers.
 ## Status
 
 - **Works:** sections 1, 2 and 4 on the toy backend; the checks of section 3 on two real models (records in [`results/model_checks/`](results/model_checks/)); a real-model problem for those two models that runs from a clone, with our measured rows for four built-in controllers (section 5). A second real-model problem, arithmetic loops on Qwen3.5-0.8B, with one published weight edit measured on it ([`data/loops_gsm8k/`](data/loops_gsm8k/README.md)).
-- **Not done:** real-model numbers for each edit tool by itself (the rows we have measure whole searches); a release. The comparison of an agent with a script has run three times on two models (finding 5), on questions used before.
-- **This is a draft.** Nothing is published yet.
+- **Not done:** real-model numbers for each edit tool by itself (the rows we have measure whole searches); a package on PyPI (install from the clone). The comparison of an agent with a script has run three times on two models (finding 5), on questions used before.
+- **Version 0.8.1**, first made public in December 2026.
 
 ## Responsible use
 
