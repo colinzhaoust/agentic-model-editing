@@ -2,6 +2,12 @@
 
 ## 0.8.1
 
+- **The CPU checks pass on Python 3.9 to 3.13, and CI runs on Ubuntu 24.04.** Python 3.12 sums floats with
+  compensation, so four fitted numbers and one toy-model hash differed in the last digit from 3.9; those tests now
+  compare to 11 places, and the hash is taken over values rounded to 10 places. No result changed. CI names
+  Ubuntu 24.04 because Ubuntu 26.04 has no Python 3.9 build, and one Python version no longer cancels the other.
+- **`analysis/render_post.py --site`** writes the post as a static site (images as files, links to the
+  repository on GitHub, a page description), for hosting it on a homepage.
 - **A closing tag in a reply is no longer taken for a path.** The record writer replaced any `/word` after a
   character other than a letter, a digit or a slash with a hash, so a thinking model's `</think>` was stored as
   `<path-sha256:...>`. Grading ran on the raw reply, so scores were right, but a stored reply could not be graded

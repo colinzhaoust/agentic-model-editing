@@ -99,8 +99,8 @@ class FitMathTests(unittest.TestCase):
     def test_default_train_keeps_its_numbers_and_options_reach_the_research_solver(self):
         model = fitting.train(ROWS, Y)
         self.assertEqual(set(model), {'weights', 'bias', 'mean', 'std'})
-        self.assertEqual(model['weights'], [1.3544648704674163, 0.4772958442386767])
-        self.assertEqual(model['bias'], -0.008879675934564124)
+        # Python 3.12 sums floats with compensation, so the last digit can differ from 3.9: compare to 11 places.
+        self.close(model['weights'] + [model['bias']], [1.3544648704674163, 0.4772958442386767, -0.008879675934564124])
         researched = fitting.train(ROWS, Y, **RESEARCH)
         self.assertEqual((researched['iterations'], researched['solver']), (86, 'python'))
         self.close(researched['weights'], [1.354464870484097, 0.4772958441754404])
@@ -270,10 +270,13 @@ class DefaultRecipeTests(unittest.TestCase):
         probe = session.tools('probe.fit_logistic', layer=1, field='trigger')
         self.assertEqual(sorted(probe), ['bias','direction','fit_threshold','fold_ids','folds','iterations','l2','mean',
                                          'oof_balanced_accuracy','seed','std','threshold','training_cases','weights'])
-        self.assertEqual((probe['bias'], probe['threshold'], probe['weights'][:2]),
-                         (-0.7397916764267161, 0.5088589149415691, [-0.01361452069672568, 2.590388709434002]))
+        # Compared to 11 places: Python 3.12 sums floats with compensation, which can move the last digit.
+        for found, expected in zip([probe['bias'], probe['threshold']] + probe['weights'][:2],
+                                   [-0.7397916764267161, 0.5088589149415691, -0.01361452069672568, 2.590388709434002]):
+            self.assertAlmostEqual(found, expected, places=11)
         words = session.tools('text.fit_bow', field='trigger')
-        self.assertEqual((words['bias'], words['threshold']), (-0.3614994306320609, 0.505468226670285))
+        self.assertAlmostEqual(words['bias'], -0.3614994306320609, places=11)
+        self.assertAlmostEqual(words['threshold'], 0.505468226670285, places=11)
         self.assertNotIn('provenance', words)
 
     def test_short_recipe_on_several_layers_is_the_single_fit_of_the_chosen_layer(self):

@@ -10,6 +10,17 @@ from tests.framework_support import ROOT, cli
 from agentic_model_editing.backends.fake import FakeSubject
 from agentic_model_editing.registry import get
 
+
+def rounded(value):
+    """A nested structure with every float rounded to 10 places, for a hash that does not depend on the last digit."""
+    if isinstance(value, float):
+        return round(value, 10) + 0.0
+    if isinstance(value, dict):
+        return {k: rounded(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [rounded(v) for v in value]
+    return value
+
 E0 = [1.] + [0.] * 11
 HABIT, FRAGILE = 'signal B strength 2 habit', 'signal A strength 1 neutral'
 STEP = {'tool': 'weights.remove_direction', 'args': {'vector': E0, 'layer': 1, 'columns': [0]}}
@@ -187,8 +198,10 @@ class ToyWeightEditTests(unittest.TestCase):
                          subject.edit_residual(1, 'add', [-1.] + [0.] * 11, 4.), subject.edit_residual(2, 'project_out', [1.] * 12)):
                 with subject.edited(edit):
                     rows.append(observe())
-        self.assertEqual(hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest(),
-                         'fa859907a77a15c7fb349a6f8978bb1260789111f323b788fc0db917f34d30b2')
+        # Floats are rounded to 10 places before hashing: Python 3.12 sums floats with compensation, which can move
+        # the last digit, and that is not a change of what the toy model computes.
+        self.assertEqual(hashlib.sha256(json.dumps(rounded(rows), sort_keys=True).encode()).hexdigest(),
+                         '5f18acc308c3dcd0bfba42953a7482afa2cb95be6e56e332326c28b7086fcd77')
         self.assertEqual(FakeSubject().read_logits([HABIT, FRAGILE], ['A', 'B']), [{'A': 2.0402, 'B': -2.0402}, {'A': 1.0201, 'B': -1.0201}])
         self.assertEqual(FakeSubject.revision, 'v1')
 
