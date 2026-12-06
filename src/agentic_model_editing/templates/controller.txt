@@ -1,0 +1,16 @@
+# Change these three things: the name, candidate policy, and search rule.
+from agentic_model_editing import controller, BudgetExceeded
+
+@controller("$NAME", version="1-A")
+def component(session):
+    """Keep identity unless a candidate improves dev within the budget."""
+    best = []
+    try:
+        baseline = session.evaluate([])["mean"]
+        candidate = [{"tool": "head.scale", "args": {"layer": 1, "head": 0, "factor": 0.}}]
+        if session.evaluate(candidate)["mean"] > baseline:
+            best = candidate
+    except BudgetExceeded:
+        pass  # A refused call runs nothing. Commit the best evaluated policy.
+    session.commit(best)
+    session.confirm()  # Exactly once. No calls are allowed afterward.

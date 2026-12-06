@@ -1,0 +1,19 @@
+# The release date and a DOI are added with the first tagged release.
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Agentic model editing: a framework and a referee for test-time edits of language models"
+type: software
+authors:
+  - family-names: "Zhao"
+    given-names: "Xinran"
+  - family-names: "Wu"
+    given-names: "Tongshuang"
+version: "0.8.1"
+license: Apache-2.0
+repository-code: "https://github.com/colinzhaoust/agentic-model-editing"
+keywords:
+  - agentic model editing
+  - activation steering
+  - weight-space programming
+  - test-time adaptation
+  - evaluation

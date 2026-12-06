@@ -1,0 +1,109 @@
+{
+  "architecture": "Gemma4ForConditionalGeneration",
+  "arms": {
+    "frozen": {
+      "agreement": 1.0,
+      "differing_ids": [],
+      "framework_score": 0.8202965024864707,
+      "identical_credit": 266,
+      "identical_text": 266,
+      "n": 266,
+      "stored_score": 0.8202965024864707
+    },
+    "unedited": {
+      "agreement": 1.0,
+      "differing_ids": [],
+      "framework_score": 0.645164865803715,
+      "identical_credit": 266,
+      "identical_text": 266,
+      "n": 266,
+      "stored_score": 0.645164865803715
+    }
+  },
+  "components_exercised": [
+    "answer_line_alias",
+    "paired.three_number",
+    "probe.linear_score",
+    "reply.prefix",
+    "route",
+    "text.bow_score"
+  ],
+  "generation_settings": {
+    "architecture": "Gemma4ForConditionalGeneration",
+    "backend": "hf",
+    "batch_size": 16,
+    "chat": true,
+    "chat_template_args": {
+      "date_string": "10 Nov 2026"
+    },
+    "date_line": null,
+    "date_pinned": true,
+    "date_string": "10 Nov 2026",
+    "decoding": {
+      "do_sample": false,
+      "num_beams": 1,
+      "repetition_penalty": 1.0
+    },
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "eos_token_ids": [
+      1,
+      50,
+      106
+    ],
+    "max_new_tokens": 256,
+    "model_name": "google/gemma-4-E2B-it",
+    "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "precision": "bfloat16",
+    "problem_decoding": {
+      "do_sample": false
+    },
+    "stop": [],
+    "warning": null
+  },
+  "library_versions": {
+    "agentic-model-editing": "0.4.0",
+    "python": "3.11.15",
+    "tokenizers": "0.23.3",
+    "torch": "2.13.0",
+    "transformers": "5.17.0"
+  },
+  "model_name": "google/gemma-4-E2B-it",
+  "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+  "paired_difference": {
+    "difference": 0.17513163668275566,
+    "interval": [
+      0.12462845010615711,
+      0.23094081142790235
+    ]
+  },
+  "passed": true,
+  "precision": "bfloat16",
+  "readouts": {
+    "compared": 798,
+    "max_absolute_difference": 0.0,
+    "scope": "independent scoring arithmetic; shared public residual extraction",
+    "unavailable": []
+  },
+  "referee_scores": {
+    "best_prompt": null,
+    "edit": 0.8202965024864707,
+    "placebo": 0.6162413613426941,
+    "unedited": 0.645164865803715
+  },
+  "routes": {
+    "actual_counts": {
+      "frame": 32,
+      "keep": 77,
+      "take": 157
+    },
+    "identical": 266,
+    "stored_counts": {
+      "frame": 32,
+      "keep": 77,
+      "take": 157
+    }
+  },
+  "trial": false,
+  "verification_passes": 1
+}

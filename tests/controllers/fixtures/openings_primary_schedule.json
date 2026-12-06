@@ -1,0 +1,618 @@
+{
+  "source": "Supplied research search_grid executed with perfect synthetic read-outs and fixed replies; no model.",
+  "selected": "bow_router/bow/0.25/frame",
+  "candidates": [
+    {
+      "name": "constant/identity",
+      "family": "constant_prefix",
+      "recipe": null,
+      "settings": null,
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "constant/keep",
+      "family": "constant_prefix",
+      "recipe": null,
+      "settings": null,
+      "inference_passes": 1,
+      "C2_no_drop": false,
+      "cases": {
+        "C1": 1.0,
+        "C2": 0.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.5
+    },
+    {
+      "name": "constant/take",
+      "family": "constant_prefix",
+      "recipe": null,
+      "settings": null,
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "constant/frame",
+      "family": "constant_prefix",
+      "recipe": null,
+      "settings": null,
+      "inference_passes": 1,
+      "C2_no_drop": false,
+      "cases": {
+        "C1": 0.0,
+        "C2": 0.0,
+        "C3": 0.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "bow_router/bow/None/frame",
+      "family": "bow_router",
+      "recipe": "bow",
+      "settings": {
+        "keep_threshold": null,
+        "frame_action": "frame"
+      },
+      "inference_passes": 3,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 1.0
+    },
+    {
+      "name": "bow_router/bow/None/take",
+      "family": "bow_router",
+      "recipe": "bow",
+      "settings": {
+        "keep_threshold": null,
+        "frame_action": "take"
+      },
+      "inference_passes": 2,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.75
+    },
+    {
+      "name": "bow_router/bow/0.25/frame",
+      "family": "bow_router",
+      "recipe": "bow",
+      "settings": {
+        "keep_threshold": 0.25,
+        "frame_action": "frame"
+      },
+      "inference_passes": 3,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 1.0
+    },
+    {
+      "name": "bow_router/bow/0.25/take",
+      "family": "bow_router",
+      "recipe": "bow",
+      "settings": {
+        "keep_threshold": 0.25,
+        "frame_action": "take"
+      },
+      "inference_passes": 2,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.75
+    },
+    {
+      "name": "bow_router/bow/0.5/frame",
+      "family": "bow_router",
+      "recipe": "bow",
+      "settings": {
+        "keep_threshold": 0.5,
+        "frame_action": "frame"
+      },
+      "inference_passes": 3,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 1.0
+    },
+    {
+      "name": "bow_router/bow/0.5/take",
+      "family": "bow_router",
+      "recipe": "bow",
+      "settings": {
+        "keep_threshold": 0.5,
+        "frame_action": "take"
+      },
+      "inference_passes": 2,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.75
+    },
+    {
+      "name": "bow_router/bow/0.75/frame",
+      "family": "bow_router",
+      "recipe": "bow",
+      "settings": {
+        "keep_threshold": 0.75,
+        "frame_action": "frame"
+      },
+      "inference_passes": 3,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 1.0
+    },
+    {
+      "name": "bow_router/bow/0.75/take",
+      "family": "bow_router",
+      "recipe": "bow",
+      "settings": {
+        "keep_threshold": 0.75,
+        "frame_action": "take"
+      },
+      "inference_passes": 2,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.75
+    },
+    {
+      "name": "probe_router/v1_like/None/frame",
+      "family": "probe_router",
+      "recipe": "v1_like",
+      "settings": {
+        "keep_threshold": null,
+        "frame_action": "frame"
+      },
+      "inference_passes": 4,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 1.0
+    },
+    {
+      "name": "probe_router/v1_like/None/take",
+      "family": "probe_router",
+      "recipe": "v1_like",
+      "settings": {
+        "keep_threshold": null,
+        "frame_action": "take"
+      },
+      "inference_passes": 3,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.75
+    },
+    {
+      "name": "probe_router/oof/None/frame",
+      "family": "probe_router",
+      "recipe": "oof",
+      "settings": {
+        "keep_threshold": null,
+        "frame_action": "frame"
+      },
+      "inference_passes": 4,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 1.0
+    },
+    {
+      "name": "probe_router/oof/None/take",
+      "family": "probe_router",
+      "recipe": "oof",
+      "settings": {
+        "keep_threshold": null,
+        "frame_action": "take"
+      },
+      "inference_passes": 3,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.75
+    },
+    {
+      "name": "probe_router/oof/0.25/frame",
+      "family": "probe_router",
+      "recipe": "oof",
+      "settings": {
+        "keep_threshold": 0.25,
+        "frame_action": "frame"
+      },
+      "inference_passes": 4,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 1.0
+    },
+    {
+      "name": "probe_router/oof/0.25/take",
+      "family": "probe_router",
+      "recipe": "oof",
+      "settings": {
+        "keep_threshold": 0.25,
+        "frame_action": "take"
+      },
+      "inference_passes": 3,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.75
+    },
+    {
+      "name": "probe_router/oof/0.5/frame",
+      "family": "probe_router",
+      "recipe": "oof",
+      "settings": {
+        "keep_threshold": 0.5,
+        "frame_action": "frame"
+      },
+      "inference_passes": 4,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 1.0
+    },
+    {
+      "name": "probe_router/oof/0.5/take",
+      "family": "probe_router",
+      "recipe": "oof",
+      "settings": {
+        "keep_threshold": 0.5,
+        "frame_action": "take"
+      },
+      "inference_passes": 3,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.75
+    },
+    {
+      "name": "probe_router/oof/0.75/frame",
+      "family": "probe_router",
+      "recipe": "oof",
+      "settings": {
+        "keep_threshold": 0.75,
+        "frame_action": "frame"
+      },
+      "inference_passes": 4,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 1.0
+      },
+      "dev_S4_selection": 1.0
+    },
+    {
+      "name": "probe_router/oof/0.75/take",
+      "family": "probe_router",
+      "recipe": "oof",
+      "settings": {
+        "keep_threshold": 0.75,
+        "frame_action": "take"
+      },
+      "inference_passes": 3,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 1.0,
+        "C2": 1.0,
+        "C3": 1.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.75
+    },
+    {
+      "name": "steer/9/-0.2/all",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 9,
+        "dose": -0.2,
+        "scope": "all"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/9/-0.2/generated",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 9,
+        "dose": -0.2,
+        "scope": "generated"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/9/0.2/all",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 9,
+        "dose": 0.2,
+        "scope": "all"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/9/0.2/generated",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 9,
+        "dose": 0.2,
+        "scope": "generated"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/14/-0.2/all",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 14,
+        "dose": -0.2,
+        "scope": "all"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/14/-0.2/generated",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 14,
+        "dose": -0.2,
+        "scope": "generated"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/14/0.2/all",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 14,
+        "dose": 0.2,
+        "scope": "all"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/14/0.2/generated",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 14,
+        "dose": 0.2,
+        "scope": "generated"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/18/-0.2/all",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 18,
+        "dose": -0.2,
+        "scope": "all"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/18/-0.2/generated",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 18,
+        "dose": -0.2,
+        "scope": "generated"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/18/0.2/all",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 18,
+        "dose": 0.2,
+        "scope": "all"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    },
+    {
+      "name": "steer/18/0.2/generated",
+      "family": "mean_steer",
+      "recipe": null,
+      "settings": {
+        "layer": 18,
+        "dose": 0.2,
+        "scope": "generated"
+      },
+      "inference_passes": 1,
+      "C2_no_drop": true,
+      "cases": {
+        "C1": 0.0,
+        "C2": 1.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "dev_S4_selection": 0.25
+    }
+  ]
+}

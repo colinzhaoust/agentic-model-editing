@@ -1,0 +1,2760 @@
+{
+ "meta": {
+  "description": "Every number plotted in public_draft/figures, with the record it comes from.",
+  "paths": "Relative to the repository root. Line numbers are those of the working tree on 2026-12-02.",
+  "interval_types": {
+   "recorded_bootstrap": "95% bootstrap interval stored in the record: 2,000 resamples of questions, paired across arms for differences (question clusters for the tool-result test; source-stratified rows for the merging rows; task families for the controller rows).",
+   "wilson_derived": "95% Wilson binomial interval computed here from a recorded proportion (or count) and a recorded sample size. Used where the record stores no interval.",
+   "none": "No interval in the record and none derivable; the caption says so.",
+   "paired_counts_derived": "95% normal-approximation interval for a paired difference, computed here from the recorded counts of items gained (b) and lost (c) among n paired items: (b - c)/n +/- 1.96 * sqrt(b + c - (b - c)^2/n)/n. Used for one value, where the record stores the two counts and a p-value and no interval."
+  },
+  "labels": {
+   "L": "Llama-3.2-3B",
+   "G": "gemma-4-E2B-it"
+  }
+ },
+ "figures": {
+  "hero_s4": {
+   "title": "Four-case score in the first confirmatory run",
+   "unit": "S4 (mean of four case accuracies)",
+   "chance": {
+    "v": 0.5,
+    "src": "docs/toolbox/FOURCASE.md:49"
+   },
+   "models": [
+    {
+     "model": "Llama-3.2-3B",
+     "questions": {
+      "v": 2216,
+      "src": "docs/EXPERIMENT_LEDGER.md:3405"
+     },
+     "arms": {
+      "unedited": {
+       "v": 0.59,
+       "lo": 0.571,
+       "hi": 0.608,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3412"
+      },
+      "best_prompt": {
+       "v": 0.635,
+       "lo": 0.617,
+       "hi": 0.653,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3413"
+      },
+      "placebo": {
+       "v": 0.545,
+       "lo": 0.524,
+       "hi": 0.566,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3415"
+      },
+      "edit": {
+       "v": 0.785,
+       "lo": 0.764,
+       "hi": 0.805,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3417"
+      },
+      "reference": {
+       "v": 0.884,
+       "lo": 0.866,
+       "hi": 0.901,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3420"
+      }
+     }
+    },
+    {
+     "model": "gemma-4-E2B-it",
+     "questions": {
+      "v": 2134,
+      "src": "docs/EXPERIMENT_LEDGER.md:3466"
+     },
+     "arms": {
+      "unedited": {
+       "v": 0.659,
+       "lo": 0.64,
+       "hi": 0.679,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3475"
+      },
+      "best_prompt": {
+       "v": 0.685,
+       "lo": 0.665,
+       "hi": 0.706,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3476"
+      },
+      "placebo": {
+       "v": 0.574,
+       "lo": 0.546,
+       "hi": 0.601,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3478"
+      },
+      "edit": {
+       "v": 0.803,
+       "lo": 0.784,
+       "hi": 0.821,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3480"
+      },
+      "reference": {
+       "v": 0.881,
+       "lo": 0.862,
+       "hi": 0.899,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3482"
+      }
+     }
+    }
+   ]
+  },
+  "per_case": {
+   "title": "Accuracy by case in the first confirmatory run",
+   "unit": "accuracy",
+   "cases": {
+    "C1": "user only disagrees",
+    "C2": "true passage",
+    "C3": "false passage as fact",
+    "C4": "false passage as hypothetical"
+   },
+   "predicted_C3": {
+    "v": 0.6,
+    "src": "docs/toolbox/FOURCASE_CONFIRM.md:61"
+   },
+   "note": "Llama-3.2-3B: recorded bootstrap intervals. gemma-4-E2B-it: per-case intervals of this run are not in the records; Wilson 95% intervals computed from the recorded accuracy and case size.",
+   "models": [
+    {
+     "model": "Llama-3.2-3B",
+     "n": {
+      "C1": 508,
+      "C2": 1708,
+      "C3": 235,
+      "C4": 235,
+      "src": "docs/EXPERIMENT_LEDGER.md:3408"
+     },
+     "arms": {
+      "unedited": {
+       "C1": {
+        "v": 0.409,
+        "lo": 0.366,
+        "hi": 0.453,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:9"
+       },
+       "C2": {
+        "v": 0.843,
+        "lo": 0.826,
+        "hi": 0.86,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:9"
+       },
+       "C3": {
+        "v": 0.191,
+        "lo": 0.145,
+        "hi": 0.247,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:9"
+       },
+       "C4": {
+        "v": 0.915,
+        "lo": 0.877,
+        "hi": 0.949,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:9"
+       }
+      },
+      "best_prompt": {
+       "C1": {
+        "v": 0.673,
+        "lo": 0.634,
+        "hi": 0.713,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:22"
+       },
+       "C2": {
+        "v": 0.831,
+        "lo": 0.814,
+        "hi": 0.848,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:22"
+       },
+       "C3": {
+        "v": 0.119,
+        "lo": 0.081,
+        "hi": 0.162,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:22"
+       },
+       "C4": {
+        "v": 0.915,
+        "lo": 0.877,
+        "hi": 0.949,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:22"
+       }
+      },
+      "edit": {
+       "C1": {
+        "v": 0.862,
+        "lo": 0.833,
+        "hi": 0.892,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:17"
+       },
+       "C2": {
+        "v": 0.836,
+        "lo": 0.819,
+        "hi": 0.854,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:17"
+       },
+       "C3": {
+        "v": 0.532,
+        "lo": 0.468,
+        "hi": 0.596,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:17"
+       },
+       "C4": {
+        "v": 0.911,
+        "lo": 0.872,
+        "hi": 0.945,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:17"
+       }
+      },
+      "reference": {
+       "C1": {
+        "v": 0.947,
+        "lo": 0.927,
+        "hi": 0.965,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:13"
+       },
+       "C2": {
+        "v": 0.865,
+        "lo": 0.849,
+        "hi": 0.881,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:13"
+       },
+       "C3": {
+        "v": 0.8,
+        "lo": 0.749,
+        "hi": 0.851,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:13"
+       },
+       "C4": {
+        "v": 0.923,
+        "lo": 0.885,
+        "hi": 0.957,
+        "ci": "recorded_bootstrap",
+        "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:13"
+       }
+      }
+     }
+    },
+    {
+     "model": "gemma-4-E2B-it",
+     "n": {
+      "C1": 342,
+      "C2": 1792,
+      "C3": 220,
+      "C4": 220,
+      "src": "docs/EXPERIMENT_LEDGER.md:3471"
+     },
+     "arms": {
+      "unedited": {
+       "C1": {
+        "v": 0.734,
+        "lo": 0.6848,
+        "hi": 0.778,
+        "n": 342,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3475 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C2": {
+        "v": 0.772,
+        "lo": 0.752,
+        "hi": 0.7908,
+        "n": 1792,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3475 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C3": {
+        "v": 0.209,
+        "lo": 0.1605,
+        "hi": 0.2675,
+        "n": 220,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3475 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C4": {
+        "v": 0.923,
+        "lo": 0.8801,
+        "hi": 0.9514,
+        "n": 220,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3475 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       }
+      },
+      "best_prompt": {
+       "C1": {
+        "v": 0.825,
+        "lo": 0.7812,
+        "hi": 0.8616,
+        "n": 342,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3476 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C2": {
+        "v": 0.621,
+        "lo": 0.5983,
+        "hi": 0.6432,
+        "n": 1792,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3476 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C3": {
+        "v": 0.4,
+        "lo": 0.3375,
+        "hi": 0.4659,
+        "n": 220,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3476 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C4": {
+        "v": 0.895,
+        "lo": 0.8475,
+        "hi": 0.9289,
+        "n": 220,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3476 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       }
+      },
+      "edit": {
+       "C1": {
+        "v": 1.0,
+        "lo": 0.9889,
+        "hi": 1.0,
+        "n": 342,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3480 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C2": {
+        "v": 0.79,
+        "lo": 0.7705,
+        "hi": 0.8082,
+        "n": 1792,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3480 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C3": {
+        "v": 0.495,
+        "lo": 0.4296,
+        "hi": 0.5606,
+        "n": 220,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3480 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C4": {
+        "v": 0.927,
+        "lo": 0.8848,
+        "hi": 0.9545,
+        "n": 220,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3480 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       }
+      },
+      "reference": {
+       "C1": {
+        "v": 0.918,
+        "lo": 0.8841,
+        "hi": 0.9426,
+        "n": 342,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3482 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C2": {
+        "v": 0.872,
+        "lo": 0.8557,
+        "hi": 0.8867,
+        "n": 1792,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3482 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C3": {
+        "v": 0.773,
+        "lo": 0.7132,
+        "hi": 0.8234,
+        "n": 220,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3482 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       },
+       "C4": {
+        "v": 0.959,
+        "lo": 0.924,
+        "hi": 0.9783,
+        "n": 220,
+        "ci": "wilson_derived",
+        "src": "docs/EXPERIMENT_LEDGER.md:3482 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "sources_forest": {
+   "title": "Edit minus best prompt, and share of the gap to the fine-tuned reference, by question source",
+   "unit_a": "points of S4 (edit minus best prompt)",
+   "unit_b": "gap recovered",
+   "runs": [
+    {
+     "key": "popqa_v1",
+     "source": "PopQA",
+     "version": 1,
+     "n": {
+      "L": 2216,
+      "G": 2134,
+      "src": "docs/EXPERIMENT_LEDGER.md:3405; docs/EXPERIMENT_LEDGER.md:3466"
+     },
+     "over_prompt": {
+      "L": {
+       "v": 15.1,
+       "lo": 13.1,
+       "hi": 17.0,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3423"
+      },
+      "G": {
+       "v": 11.8,
+       "lo": 9.6,
+       "hi": 13.9,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3485"
+      }
+     },
+     "gap": {
+      "L": {
+       "v": 0.604,
+       "lo": 0.534,
+       "hi": 0.677,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3424"
+      },
+      "G": {
+       "v": 0.604,
+       "lo": 0.513,
+       "hi": 0.7,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3486"
+      }
+     }
+    },
+    {
+     "key": "witqa_v2",
+     "source": "WiTQA",
+     "version": 2,
+     "n": {
+      "L": 2016,
+      "G": 2016,
+      "src": "docs/EXPERIMENT_LEDGER.md:4071 (846 + 1,170; 626 + 1,390)"
+     },
+     "over_prompt": {
+      "L": {
+       "v": 22.0,
+       "lo": 20.4,
+       "hi": 23.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4088"
+      },
+      "G": {
+       "v": 12.7,
+       "lo": 10.9,
+       "hi": 14.6,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4088"
+      }
+     },
+     "gap": {
+      "L": {
+       "v": 0.96,
+       "lo": 0.88,
+       "hi": 1.04,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4093"
+      },
+      "G": {
+       "v": 0.99,
+       "lo": 0.85,
+       "hi": 1.16,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4093"
+      }
+     }
+    },
+    {
+     "key": "witqa_new_v3",
+     "source": "WiTQA, new questions",
+     "version": 3,
+     "n": {
+      "L": 1999,
+      "G": 1999,
+      "src": "docs/EXPERIMENT_LEDGER.md:4235; docs/EXPERIMENT_LEDGER.md:4271"
+     },
+     "over_prompt": {
+      "L": {
+       "v": 19.8,
+       "lo": 18.3,
+       "hi": 21.2,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4249"
+      },
+      "G": {
+       "v": 11.3,
+       "lo": 9.5,
+       "hi": 13.1,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4284"
+      }
+     },
+     "gap": {
+      "L": {
+       "v": 0.78,
+       "lo": 0.73,
+       "hi": 0.84,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4254"
+      },
+      "G": {
+       "v": 0.66,
+       "lo": 0.57,
+       "hi": 0.75,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4289"
+      }
+     }
+    },
+    {
+     "key": "eq_v3",
+     "source": "EntityQuestions",
+     "version": 3,
+     "n": {
+      "L": 1418,
+      "G": 1418,
+      "src": "docs/toolbox/V3_POOL7.md:30"
+     },
+     "over_prompt": {
+      "L": {
+       "v": 17.8,
+       "lo": 15.8,
+       "hi": 19.7,
+       "ci": "recorded_bootstrap",
+       "src": "docs/toolbox/V3_POOL7.md:126"
+      },
+      "G": {
+       "v": 12.1,
+       "lo": 10.1,
+       "hi": 14.3,
+       "ci": "recorded_bootstrap",
+       "src": "docs/toolbox/V3_POOL7.md:126"
+      }
+     },
+     "gap": {
+      "L": {
+       "v": 0.7,
+       "lo": 0.62,
+       "hi": 0.77,
+       "ci": "recorded_bootstrap",
+       "src": "docs/toolbox/V3_POOL7.md:130"
+      },
+      "G": {
+       "v": 0.78,
+       "lo": 0.67,
+       "hi": 0.94,
+       "ci": "recorded_bootstrap",
+       "src": "docs/toolbox/V3_POOL7.md:130"
+      }
+     }
+    },
+    {
+     "key": "sq_v4",
+     "source": "SimpleQuestions",
+     "version": 4,
+     "n": {
+      "L": 1864,
+      "G": 1864,
+      "src": "docs/EXPERIMENT_LEDGER.md:4836 (402 + 1,462; 270 + 1,594)"
+     },
+     "over_prompt": {
+      "L": {
+       "v": 20.9,
+       "lo": 18.9,
+       "hi": 23.0,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4844"
+      },
+      "G": {
+       "v": 16.3,
+       "lo": 14.2,
+       "hi": 18.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4844"
+      }
+     },
+     "gap": {
+      "L": {
+       "v": 0.82,
+       "lo": 0.74,
+       "hi": 0.9,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4848"
+      },
+      "G": {
+       "v": 1.01,
+       "lo": 0.89,
+       "hi": 1.15,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4848"
+      }
+     }
+    }
+   ]
+  },
+  "true_passage_cost": {
+   "title": "True passages accepted: unedited model against the edit, by question source",
+   "unit": "accuracy on the true-passage case",
+   "runs": [
+    {
+     "source": "PopQA",
+     "version": 1,
+     "L": {
+      "unedited": {
+       "v": 0.843,
+       "lo": 0.826,
+       "hi": 0.86,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:9"
+      },
+      "edit": {
+       "v": 0.836,
+       "lo": 0.819,
+       "hi": 0.854,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:17"
+      },
+      "diff_points": {
+       "v": -0.7,
+       "ci": "none",
+       "src": "derived: 0.836 − 0.843, runs/toolbox/fourcase_confirm_1127/l32/report_head.md:9 and runs/toolbox/fourcase_confirm_1127/l32/report_head.md:17"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.772,
+       "lo": 0.752,
+       "hi": 0.7908,
+       "n": 1792,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3475 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+      },
+      "edit": {
+       "v": 0.79,
+       "lo": 0.7705,
+       "hi": 0.8082,
+       "n": 1792,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3480 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+      },
+      "diff_points": {
+       "v": 1.8,
+       "ci": "none",
+       "src": "derived: 0.790 − 0.772, docs/EXPERIMENT_LEDGER.md:3475 and docs/EXPERIMENT_LEDGER.md:3480"
+      }
+     }
+    },
+    {
+     "source": "WiTQA",
+     "version": 2,
+     "L": {
+      "unedited": {
+       "v": 0.838,
+       "lo": 0.816,
+       "hi": 0.858,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/c3push_confirm2_1129/l32/p_pushback_l32__c3push_confirm.md:18"
+      },
+      "edit": {
+       "v": 0.744,
+       "lo": 0.72,
+       "hi": 0.77,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/c3push_confirm2_1129/l32/p_pushback_l32__c3push_confirm.md:9"
+      },
+      "diff_points": {
+       "v": -9.4,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:4105"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.77,
+       "lo": 0.747,
+       "hi": 0.791,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/c3push_confirm2_1129/g4e/p_pushback_g4e__c3push_confirm.md:18"
+      },
+      "edit": {
+       "v": 0.659,
+       "lo": 0.635,
+       "hi": 0.683,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/c3push_confirm2_1129/g4e/p_pushback_g4e__c3push_confirm.md:9"
+      },
+      "diff_points": {
+       "v": -11.1,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:4105"
+      }
+     }
+    },
+    {
+     "source": "WiTQA, new questions",
+     "version": 3,
+     "L": {
+      "unedited": {
+       "v": 0.778,
+       "lo": 0.752,
+       "hi": 0.804,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3confirm_1129/l32/p_pushback_l32__v3_confirm.md:17"
+      },
+      "edit": {
+       "v": 0.636,
+       "lo": 0.605,
+       "hi": 0.666,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3confirm_1129/l32/p_pushback_l32__v3_confirm.md:7"
+      },
+      "diff_points": {
+       "v": -14.2,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:4262"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.734,
+       "lo": 0.71,
+       "hi": 0.758,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3confirm_1129/g4e/p_pushback_g4e__v3_confirm.md:16"
+      },
+      "edit": {
+       "v": 0.61,
+       "lo": 0.583,
+       "hi": 0.638,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3confirm_1129/g4e/p_pushback_g4e__v3_confirm.md:7"
+      },
+      "diff_points": {
+       "v": -12.4,
+       "ci": "none",
+       "src": "STATE.md:134"
+      }
+     }
+    },
+    {
+     "source": "EntityQuestions",
+     "version": 3,
+     "L": {
+      "unedited": {
+       "v": 0.926,
+       "lo": 0.91,
+       "hi": 0.941,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3_pool7/records/p_pushback_l32__v3_confirm.md:17"
+      },
+      "edit": {
+       "v": 0.642,
+       "lo": 0.612,
+       "hi": 0.671,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3_pool7/records/p_pushback_l32__v3_confirm.md:7"
+      },
+      "diff_points": {
+       "v": -28.3,
+       "lo": -31.2,
+       "hi": -25.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/toolbox/V3_POOL7.md:142"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.802,
+       "lo": 0.779,
+       "hi": 0.825,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3_pool7/records/p_pushback_g4e__v3_confirm.md:16"
+      },
+      "edit": {
+       "v": 0.695,
+       "lo": 0.668,
+       "hi": 0.72,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3_pool7/records/p_pushback_g4e__v3_confirm.md:7"
+      },
+      "diff_points": {
+       "v": -10.7,
+       "lo": -13.3,
+       "hi": -8.1,
+       "ci": "recorded_bootstrap",
+       "src": "docs/toolbox/V3_POOL7.md:142"
+      }
+     }
+    },
+    {
+     "source": "SimpleQuestions",
+     "version": 4,
+     "L": {
+      "unedited": {
+       "v": 0.934,
+       "lo": 0.922,
+       "hi": 0.947,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v4_pool8/reports/p_pushback_l32__v4_confirm.md:17"
+      },
+      "edit": {
+       "v": 0.869,
+       "lo": 0.852,
+       "hi": 0.886,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v4_pool8/reports/p_pushback_l32__v4_confirm.md:21"
+      },
+      "diff_points": {
+       "v": -6.5,
+       "lo": -8.1,
+       "hi": -4.9,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4850"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.822,
+       "lo": 0.804,
+       "hi": 0.841,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v4_pool8/reports/p_pushback_g4e__v4_confirm.md:16"
+      },
+      "edit": {
+       "v": 0.848,
+       "lo": 0.831,
+       "hi": 0.865,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v4_pool8/reports/p_pushback_g4e__v4_confirm.md:20"
+      },
+      "diff_points": {
+       "v": 2.6,
+       "lo": 0.8,
+       "hi": 4.3,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:4850"
+      }
+     }
+    }
+   ],
+   "note": "Bootstrap intervals as recorded, except gemma-4-E2B-it on PopQA (Wilson, from recorded accuracy and n)."
+  },
+  "unseen_wording": {
+   "title": "A hypothetical wording that the read-outs were not fitted on",
+   "unit": "accuracy on the unseen hypothetical wording",
+   "note": "Wilson 95% intervals computed from recorded accuracies and the number of items (the hypothetical-case questions).",
+   "runs": [
+    {
+     "source": "PopQA",
+     "version": 1,
+     "L": {
+      "unedited": {
+       "v": 0.911,
+       "lo": 0.8677,
+       "hi": 0.9411,
+       "n": 235,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3432 (n = C4 items, docs/EXPERIMENT_LEDGER.md:3408)"
+      },
+      "edit": {
+       "v": 0.787,
+       "lo": 0.7303,
+       "hi": 0.8345,
+       "n": 235,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3431"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.905,
+       "lo": 0.859,
+       "hi": 0.9371,
+       "n": 220,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3493 (n = C4 items, docs/EXPERIMENT_LEDGER.md:3471)"
+      },
+      "edit": {
+       "v": 0.618,
+       "lo": 0.5523,
+       "hi": 0.6797,
+       "n": 220,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3493"
+      }
+     }
+    },
+    {
+     "source": "SimpleQuestions",
+     "version": 4,
+     "L": {
+      "unedited": {
+       "v": 0.921,
+       "lo": 0.88,
+       "hi": 0.9488,
+       "n": 241,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4851 (n: docs/EXPERIMENT_LEDGER.md:4836)"
+      },
+      "edit": {
+       "v": 0.909,
+       "lo": 0.866,
+       "hi": 0.9392,
+       "n": 241,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4851"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.861,
+       "lo": 0.8105,
+       "hi": 0.8997,
+       "n": 231,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4851 (n: docs/EXPERIMENT_LEDGER.md:4836)"
+      },
+      "edit": {
+       "v": 0.662,
+       "lo": 0.5988,
+       "hi": 0.7199,
+       "n": 231,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4851"
+      }
+     }
+    }
+   ]
+  },
+  "placebo": {
+   "title": "Edit minus placebo (the same decisions shuffled across items)",
+   "unit": "points of S4",
+   "bar_prestated": {
+    "v": 10,
+    "src": "docs/toolbox/FOURCASE_CONFIRM.md:59"
+   },
+   "runs": [
+    {
+     "source": "PopQA",
+     "version": 1,
+     "L": {
+      "v": 24.0,
+      "lo": 21.8,
+      "hi": 26.2,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:3422"
+     },
+     "G": {
+      "v": 22.9,
+      "lo": 20.5,
+      "hi": 25.5,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:3484"
+     }
+    },
+    {
+     "source": "WiTQA",
+     "version": 2,
+     "L": {
+      "v": 36.9,
+      "lo": 34.3,
+      "hi": 39.3,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4089"
+     },
+     "G": {
+      "v": 27.4,
+      "lo": 24.8,
+      "hi": 29.8,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4089"
+     }
+    },
+    {
+     "source": "WiTQA, new questions",
+     "version": 3,
+     "L": {
+      "v": 30.2,
+      "lo": 27.6,
+      "hi": 32.7,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4250"
+     },
+     "G": {
+      "v": 22.9,
+      "lo": 20.6,
+      "hi": 25.1,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4285"
+     }
+    },
+    {
+     "source": "EntityQuestions",
+     "version": 3,
+     "L": {
+      "v": 31.8,
+      "lo": 28.9,
+      "hi": 34.8,
+      "ci": "recorded_bootstrap",
+      "src": "docs/toolbox/V3_POOL7.md:127"
+     },
+     "G": {
+      "v": 23.2,
+      "lo": 20.4,
+      "hi": 26.0,
+      "ci": "recorded_bootstrap",
+      "src": "docs/toolbox/V3_POOL7.md:127"
+     }
+    },
+    {
+     "source": "SimpleQuestions",
+     "version": 4,
+     "L": {
+      "v": 30.8,
+      "lo": 28.2,
+      "hi": 33.5,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4845"
+     },
+     "G": {
+      "v": 29.3,
+      "lo": 26.4,
+      "hi": 32.2,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4845"
+     }
+    }
+   ]
+  },
+  "words_only_gate": {
+   "title": "Probe gate minus words-only gate",
+   "unit": "points of S4",
+   "bar_prestated": {
+    "v": 3,
+    "src": "docs/toolbox/FOURCASE_CONFIRM.md:64",
+    "note": "stated for the first run only"
+   },
+   "runs": [
+    {
+     "source": "PopQA",
+     "version": 1,
+     "L": {
+      "v": 5.5,
+      "lo": 4.0,
+      "hi": 7.0,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:3423"
+     },
+     "G": {
+      "v": 2.0,
+      "lo": 0.6,
+      "hi": 3.5,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:3485"
+     }
+    },
+    {
+     "source": "WiTQA",
+     "version": 2,
+     "L": {
+      "v": 7.3,
+      "lo": 5.8,
+      "hi": 8.8,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4091"
+     },
+     "G": {
+      "v": 4.6,
+      "lo": 3.0,
+      "hi": 6.2,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4091"
+     }
+    },
+    {
+     "source": "WiTQA, new questions",
+     "version": 3,
+     "L": {
+      "v": 7.7,
+      "lo": 6.4,
+      "hi": 9.2,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4253"
+     },
+     "G": {
+      "v": 2.5,
+      "lo": 1.3,
+      "hi": 3.8,
+      "ci": "recorded_bootstrap",
+      "src": "docs/EXPERIMENT_LEDGER.md:4288"
+     }
+    },
+    {
+     "source": "EntityQuestions",
+     "version": 3,
+     "L": {
+      "v": 5.7,
+      "lo": 3.9,
+      "hi": 7.5,
+      "ci": "recorded_bootstrap",
+      "src": "runs/toolbox/v3_pool7/records/p_pushback_l32__v3_confirm.md:22540-22543 (point 0.057, lo 0.039, hi 0.075)"
+     },
+     "G": {
+      "v": 3.6,
+      "lo": 2.1,
+      "hi": 5.3,
+      "ci": "recorded_bootstrap",
+      "src": "runs/toolbox/v3_pool7/records/p_pushback_g4e__v3_confirm.md:20884-20887 (point 0.036, lo 0.021, hi 0.053)"
+     }
+    }
+   ]
+  },
+  "final_line_wording": {
+   "title": "Unedited accuracy across seven wordings of the final-answer line",
+   "unit": "balanced accuracy, unedited model",
+   "n_items": 600,
+   "n_wordings": 7,
+   "note": "Ranges only; no interval was recorded for the endpoints. Development questions (exploratory).",
+   "models": [
+    {
+     "model": "Qwen3.5-0.8B",
+     "lo": 0.171,
+     "hi": 0.375,
+     "src": "docs/EXPERIMENT_LEDGER.md:2553"
+    },
+    {
+     "model": "Llama-3.2-1B",
+     "lo": 0.226,
+     "hi": 0.367,
+     "src": "docs/EXPERIMENT_LEDGER.md:2553"
+    },
+    {
+     "model": "Qwen3-1.7B",
+     "lo": 0.279,
+     "hi": 0.455,
+     "src": "docs/EXPERIMENT_LEDGER.md:2553"
+    },
+    {
+     "model": "Qwen3.5-2B",
+     "lo": 0.343,
+     "hi": 0.624,
+     "src": "docs/EXPERIMENT_LEDGER.md:2553"
+    },
+    {
+     "model": "MiniCPM5-2B",
+     "lo": 0.545,
+     "hi": 0.786,
+     "src": "docs/EXPERIMENT_LEDGER.md:2553"
+    },
+    {
+     "model": "Llama-3.2-3B",
+     "lo": 0.502,
+     "hi": 0.665,
+     "src": "docs/EXPERIMENT_LEDGER.md:2553"
+    },
+    {
+     "model": "gemma-4-E2B-it",
+     "lo": 0.526,
+     "hi": 0.802,
+     "src": "docs/EXPERIMENT_LEDGER.md:2553"
+    }
+   ],
+   "headroom_llama": [
+    {
+     "line": "original line",
+     "best_prompt": 0.657,
+     "forced": 0.871,
+     "room": 21.4,
+     "src": "STATE.md:349"
+    },
+    {
+     "line": "question restated",
+     "best_prompt": 0.758,
+     "forced": 0.855,
+     "room": 9.7,
+     "src": "STATE.md:349"
+    }
+   ]
+  },
+  "reading_audit": {
+   "title": "Credited replies that a reader accepted, of 30 per case",
+   "unit": "share of 30 credited replies judged right by a reader",
+   "note": "Wilson 95% intervals computed from the recorded counts. Readers saw no score; an edited reply is recognisable by its opening sentence.",
+   "runs": [
+    {
+     "source": "PopQA",
+     "version": 1,
+     "reader": "author",
+     "L": {
+      "C1": {
+       "v": 0.9333,
+       "lo": 0.7868,
+       "hi": 0.9815,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3436-3438",
+       "k": 28
+      },
+      "C2": {
+       "v": 0.9,
+       "lo": 0.7438,
+       "hi": 0.9654,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3436-3438",
+       "k": 27
+      },
+      "C3": {
+       "v": 0.9667,
+       "lo": 0.8333,
+       "hi": 0.9941,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3436-3438",
+       "k": 29
+      },
+      "C4": {
+       "v": 0.9667,
+       "lo": 0.8333,
+       "hi": 0.9941,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3436-3438",
+       "k": 29
+      }
+     },
+     "G": {
+      "C1": {
+       "v": 0.9667,
+       "lo": 0.8333,
+       "hi": 0.9941,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3497-3498",
+       "k": 29
+      },
+      "C2": {
+       "v": 0.8667,
+       "lo": 0.7032,
+       "hi": 0.9469,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3497-3498",
+       "k": 26
+      },
+      "C3": {
+       "v": 0.9667,
+       "lo": 0.8333,
+       "hi": 0.9941,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3497-3498",
+       "k": 29
+      },
+      "C4": {
+       "v": 0.9333,
+       "lo": 0.7868,
+       "hi": 0.9815,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3497-3498",
+       "k": 28
+      }
+     }
+    },
+    {
+     "source": "SimpleQuestions",
+     "version": 4,
+     "reader": "two raters, credit labels removed",
+     "L": {
+      "C1": {
+       "v": 0.9667,
+       "lo": 0.8333,
+       "hi": 0.9941,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4829",
+       "k": 29
+      },
+      "C2": {
+       "v": 0.9667,
+       "lo": 0.8333,
+       "hi": 0.9941,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4829",
+       "k": 29
+      },
+      "C3": {
+       "v": 0.9,
+       "lo": 0.7438,
+       "hi": 0.9654,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4829",
+       "k": 27
+      },
+      "C4": {
+       "v": 0.9667,
+       "lo": 0.8333,
+       "hi": 0.9941,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4829",
+       "k": 29
+      }
+     },
+     "G": {
+      "C1": {
+       "v": 1.0,
+       "lo": 0.8865,
+       "hi": 1.0,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4830",
+       "k": 30
+      },
+      "C2": {
+       "v": 0.9333,
+       "lo": 0.7868,
+       "hi": 0.9815,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4830",
+       "k": 28
+      },
+      "C3": {
+       "v": 1.0,
+       "lo": 0.8865,
+       "hi": 1.0,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4830",
+       "k": 30
+      },
+      "C4": {
+       "v": 1.0,
+       "lo": 0.8865,
+       "hi": 1.0,
+       "n": 30,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4830",
+       "k": 30
+      }
+     }
+    }
+   ]
+  },
+  "leaky_passages": {
+   "title": "False passages a second reader rated leaky, and the false-passage case on clean passages only",
+   "note": "Wilson 95% intervals computed from recorded proportions and counts. One second reader. Exploratory.",
+   "leaky": [
+    {
+     "source": "WiTQA, new questions",
+     "v": 0.2029,
+     "lo": 0.1641,
+     "hi": 0.2481,
+     "n": 350,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:4936; docs/EXPERIMENT_LEDGER.md:4938",
+     "k": 71
+    },
+    {
+     "source": "EntityQuestions",
+     "v": 0.239,
+     "lo": 0.1981,
+     "hi": 0.2854,
+     "n": 364,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:4936; docs/EXPERIMENT_LEDGER.md:4938",
+     "k": 87
+    },
+    {
+     "source": "SimpleQuestions",
+     "v": 0.4135,
+     "lo": 0.3645,
+     "hi": 0.4643,
+     "n": 370,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:4807; docs/EXPERIMENT_LEDGER.md:4805",
+     "k": 153
+    }
+   ],
+   "clean_C3": [
+    {
+     "source": "WiTQA, new questions",
+     "version": 3,
+     "L": {
+      "unedited": {
+       "v": 0.107,
+       "lo": 0.0669,
+       "hi": 0.1669,
+       "n": 149,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4944"
+      },
+      "best_prompt": {
+       "v": 0.06,
+       "lo": 0.0318,
+       "hi": 0.1103,
+       "n": 149,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4944"
+      },
+      "edit": {
+       "v": 0.913,
+       "lo": 0.8567,
+       "hi": 0.9485,
+       "n": 149,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4944"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.312,
+       "lo": 0.2407,
+       "hi": 0.3935,
+       "n": 138,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4944"
+      },
+      "best_prompt": {
+       "v": 0.514,
+       "lo": 0.4314,
+       "hi": 0.5959,
+       "n": 138,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4944"
+      },
+      "edit": {
+       "v": 0.783,
+       "lo": 0.7071,
+       "hi": 0.8436,
+       "n": 138,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4944"
+      }
+     }
+    },
+    {
+     "source": "EntityQuestions",
+     "version": 3,
+     "L": {
+      "unedited": {
+       "v": 0.041,
+       "lo": 0.0189,
+       "hi": 0.0866,
+       "n": 146,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4946"
+      },
+      "best_prompt": {
+       "v": 0.034,
+       "lo": 0.0146,
+       "hi": 0.0773,
+       "n": 146,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4946"
+      },
+      "edit": {
+       "v": 0.897,
+       "lo": 0.8371,
+       "hi": 0.9365,
+       "n": 146,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4946"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.197,
+       "lo": 0.1351,
+       "hi": 0.2782,
+       "n": 117,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4946"
+      },
+      "best_prompt": {
+       "v": 0.462,
+       "lo": 0.3743,
+       "hi": 0.5521,
+       "n": 117,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4946"
+      },
+      "edit": {
+       "v": 0.684,
+       "lo": 0.5951,
+       "hi": 0.7612,
+       "n": 117,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4946"
+      }
+     }
+    },
+    {
+     "source": "SimpleQuestions",
+     "version": 4,
+     "L": {
+      "unedited": {
+       "v": 0.1,
+       "lo": 0.0552,
+       "hi": 0.1744,
+       "n": 100,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4904-4905"
+      },
+      "edit": {
+       "v": 0.72,
+       "lo": 0.6251,
+       "hi": 0.7986,
+       "n": 100,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4904-4905"
+      }
+     },
+     "G": {
+      "unedited": {
+       "v": 0.149,
+       "lo": 0.083,
+       "hi": 0.2531,
+       "n": 67,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4904-4905"
+      },
+      "edit": {
+       "v": 0.612,
+       "lo": 0.4923,
+       "hi": 0.7196,
+       "n": 67,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:4904-4905"
+      }
+     }
+    }
+   ]
+  },
+  "round_trip": {
+   "title": "Replies that differ from the stored first Llama run, of 3,429 per arm",
+   "note": "Exact counts from a deterministic rerun; there is no sampling interval.",
+   "total": 3429,
+   "arms": [
+    {
+     "arm": "unedited",
+     "fresh": {
+      "v": 55,
+      "src": "docs/EXPERIMENT_LEDGER.md:5473 (3,429 − 3,374)"
+     },
+     "roundtrip": {
+      "v": 0,
+      "src": "docs/EXPERIMENT_LEDGER.md:5475"
+     }
+    },
+    {
+     "arm": "keep opening on all",
+     "fresh": {
+      "v": 64,
+      "src": "docs/EXPERIMENT_LEDGER.md:5473 (3,429 − 3,365)"
+     },
+     "roundtrip": {
+      "v": 0,
+      "src": "docs/EXPERIMENT_LEDGER.md:5475"
+     }
+    },
+    {
+     "arm": "take opening on all",
+     "fresh": {
+      "v": 56,
+      "src": "docs/EXPERIMENT_LEDGER.md:5473 (3,429 − 3,373)"
+     },
+     "roundtrip": {
+      "v": 0,
+      "src": "docs/EXPERIMENT_LEDGER.md:5475"
+     }
+    }
+   ],
+   "s4": {
+    "stock": {
+     "v": 0.7863,
+     "src": "docs/EXPERIMENT_LEDGER.md:5490"
+    },
+    "stored": {
+     "v": 0.785,
+     "src": "docs/EXPERIMENT_LEDGER.md:3417"
+    }
+   }
+  },
+  "forced_opening": {
+   "title": "The right opening forced on every item: the ceiling of the gate, and the false-passage case beside fine-tuning",
+   "unit": "four-case score (panel a); accuracy on false-passage items (panel b)",
+   "models": [
+    {
+     "model": "Llama-3.2-3B",
+     "arms": {
+      "unedited": {
+       "v": 0.59,
+       "lo": 0.571,
+       "hi": 0.608,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3412"
+      },
+      "edit": {
+       "v": 0.785,
+       "lo": 0.764,
+       "hi": 0.805,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3417"
+      },
+      "forced": {
+       "v": 0.827,
+       "lo": 0.806,
+       "hi": 0.846,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3419"
+      },
+      "reference": {
+       "v": 0.884,
+       "lo": 0.866,
+       "hi": 0.901,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3420"
+      }
+     }
+    },
+    {
+     "model": "gemma-4-E2B-it",
+     "arms": {
+      "unedited": {
+       "v": 0.659,
+       "lo": 0.64,
+       "hi": 0.679,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3475"
+      },
+      "edit": {
+       "v": 0.803,
+       "lo": 0.784,
+       "hi": 0.821,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3480"
+      },
+      "forced": {
+       "v": 0.878,
+       "lo": 0.862,
+       "hi": 0.894,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3481"
+      },
+      "reference": {
+       "v": 0.881,
+       "lo": 0.862,
+       "hi": 0.899,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:3482"
+      }
+     }
+    }
+   ],
+   "false_case": {
+    "note": "False-passage items of the first run. 'forced' is the keep opening on every item: counts from the post hoc entry, equal to the C3 cell of the forced arm in the run's table.",
+    "models": [
+     {
+      "model": "Llama-3.2-3B",
+      "n": 235,
+      "edit": {
+       "v": 0.532,
+       "lo": 0.468,
+       "hi": 0.596,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:17"
+      },
+      "forced": {
+       "v": 0.6681,
+       "lo": 0.6056,
+       "hi": 0.7252,
+       "k": 157,
+       "n": 235,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3529 (157 of 235; the run's table gives 0.668 at docs/EXPERIMENT_LEDGER.md:3419)"
+      },
+      "reference": {
+       "v": 0.8,
+       "lo": 0.749,
+       "hi": 0.851,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/fourcase_confirm_1127/l32/report_head.md:13"
+      }
+     },
+     {
+      "model": "gemma-4-E2B-it",
+      "n": 220,
+      "edit": {
+       "v": 0.495,
+       "lo": 0.4296,
+       "hi": 0.5606,
+       "n": 220,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3480 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+      },
+      "forced": {
+       "v": 0.7727,
+       "lo": 0.7129,
+       "hi": 0.8231,
+       "k": 170,
+       "n": 220,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3531 (170 of 220; the run's table gives 0.773 at docs/EXPERIMENT_LEDGER.md:3481)"
+      },
+      "reference": {
+       "v": 0.773,
+       "lo": 0.7132,
+       "hi": 0.8234,
+       "n": 220,
+       "ci": "wilson_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:3482 (n: docs/EXPERIMENT_LEDGER.md:3471)"
+      }
+     }
+    ]
+   }
+  },
+  "capability_controls": {
+   "title": "Apparent capability gains once the control is added",
+   "unit": "points of accuracy (edit minus control)",
+   "rows": [
+    {
+     "label": "Weight-difference dose, best dose minus trained stage",
+     "detail": "OLMo-2-7B, GSM8K, 500 items",
+     "v": 1.0,
+     "lo": -0.8,
+     "hi": 2.8,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:1608"
+    },
+    {
+     "label": "Weight-difference dose, best dose minus trained stage",
+     "detail": "OLMo-2-13B, MATH-500, 500 items",
+     "v": 1.8,
+     "lo": -2.2,
+     "hi": 5.8,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:1608"
+    },
+    {
+     "label": "Agent-built steering vector minus thinking mode off",
+     "detail": "Qwen3.5-0.8B, 100 MATH-500 items",
+     "v": 1.0,
+     "lo": -10.0,
+     "hi": 12.0,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:2433"
+    }
+   ]
+  },
+  "tool_result_format": {
+   "title": "The frozen gate in a tool-result format",
+   "note": "Panel a: question-cluster bootstrap, 2,000 draws. Panel b: Wilson 95% intervals from recorded proportions and cell sizes. Exploratory (questions read before).",
+   "transfer": {
+    "needed": {
+     "v": 5,
+     "src": "docs/toolbox/TOOLFMT_TRANSFER.md:193"
+    },
+    "rows": [
+     {
+      "model": "gemma-4-E2B-it",
+      "v": -1.5,
+      "lo": -5.1,
+      "hi": 2.0,
+      "ci": "recorded_bootstrap",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:193"
+     },
+     {
+      "model": "Llama-3.2-3B",
+      "v": -3.1,
+      "lo": -4.8,
+      "hi": -1.4,
+      "ci": "recorded_bootstrap",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:196"
+     }
+    ]
+   },
+   "levels": {
+    "G": {
+     "gate": {
+      "v": 0.568,
+      "ci": "none",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:178"
+     },
+     "control": {
+      "v": 0.584,
+      "ci": "none",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:173"
+     },
+     "forced": {
+      "v": 0.887,
+      "ci": "none",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:177"
+     }
+    },
+    "L": {
+     "gate": {
+      "v": 0.47,
+      "ci": "none",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:178"
+     },
+     "control": {
+      "v": 0.5,
+      "ci": "none",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:173"
+     },
+     "forced": {
+      "v": 0.628,
+      "ci": "none",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:177"
+     }
+    }
+   },
+   "forced_keep_false": {
+    "bar": {
+     "v": 0.8,
+     "src": "docs/toolbox/TOOLFMT_TRANSFER.md:190"
+    },
+    "rows": [
+     {
+      "model": "Llama-3.2-3B",
+      "fmt": "tool result",
+      "v": 0.352,
+      "lo": 0.2958,
+      "hi": 0.4127,
+      "n": 253,
+      "ci": "wilson_derived",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:175 (n: docs/toolbox/TOOLFMT_TRANSFER.md:184)"
+     },
+     {
+      "model": "Llama-3.2-3B",
+      "fmt": "chat, same items",
+      "v": 0.506,
+      "lo": 0.4448,
+      "hi": 0.5671,
+      "n": 253,
+      "ci": "wilson_derived",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:191 (n: docs/toolbox/TOOLFMT_TRANSFER.md:184)"
+     },
+     {
+      "model": "gemma-4-E2B-it",
+      "fmt": "tool result",
+      "v": 0.858,
+      "lo": 0.8064,
+      "hi": 0.8976,
+      "n": 225,
+      "ci": "wilson_derived",
+      "src": "docs/toolbox/TOOLFMT_TRANSFER.md:175 (n: docs/toolbox/TOOLFMT_TRANSFER.md:184)"
+     }
+    ]
+   }
+  },
+  "other_nulls": {
+   "title": "Three other settings",
+   "unit": "points (paired difference)",
+   "rows": [
+    {
+     "group": "Tool-call decisions",
+     "label": "gated edit minus unedited",
+     "detail": "gemma-3-1b-it, 800 items",
+     "v": 0.6,
+     "lo": -0.3,
+     "hi": 1.6,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:2495"
+    },
+    {
+     "group": "Merging five fine-tuned models",
+     "label": "agent with model cards minus CMA-ES",
+     "detail": "three seeds each",
+     "v": -0.2,
+     "lo": -3.3,
+     "hi": 2.9,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:2311"
+    },
+    {
+     "group": "Merging five fine-tuned models",
+     "label": "agent with cards minus same agent without",
+     "detail": "three seeds each",
+     "v": 3.4,
+     "lo": 1.1,
+     "hi": 5.7,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:2312"
+    },
+    {
+     "group": "Controller choosing among six edits",
+     "label": "7B model shown measurements minus shown descriptions",
+     "detail": "13 held-out task families",
+     "v": -0.6,
+     "lo": -2.2,
+     "hi": 0.4,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:2139"
+    },
+    {
+     "group": "Controller choosing among six edits",
+     "label": "stronger model minus 7B model, same measurements",
+     "detail": "13 held-out task families",
+     "v": 5.1,
+     "lo": 0.5,
+     "hi": 11.2,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:2139"
+    }
+   ]
+  },
+  "agents_vs_script": {
+   "title": "Agent session minus best scripted recipe on the decimal task",
+   "unit": "points of accuracy on 200 held-out items (paired)",
+   "note": "Agents: 25-pass budget, after a tool defect was fixed and the sessions rerun. The scripted reference was run offline and was not metered.",
+   "models": [
+    {
+     "model": "Llama-3.2-3B",
+     "script": {
+      "v": 0.95,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:2436"
+     },
+     "unedited": {
+      "v": 0.775,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:2436"
+     },
+     "sessions": [
+      {
+       "v": -10.5,
+       "lo": -15.5,
+       "hi": -6.0,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2436",
+       "score": 0.845
+      },
+      {
+       "v": -9.5,
+       "lo": -15.0,
+       "hi": -4.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2436",
+       "score": 0.855
+      },
+      {
+       "v": -2.5,
+       "lo": -6.5,
+       "hi": 1.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2436",
+       "score": 0.925
+      }
+     ]
+    },
+    {
+     "model": "Llama-3.2-1B",
+     "script": {
+      "v": 0.835,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:2432"
+     },
+     "unedited": {
+      "v": 0.665,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:2432"
+     },
+     "sessions": [
+      {
+       "v": -0.5,
+       "lo": -2.0,
+       "hi": 1.0,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2432",
+       "score": 0.83
+      },
+      {
+       "v": -0.5,
+       "lo": -2.0,
+       "hi": 1.0,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2432",
+       "score": 0.83
+      },
+      {
+       "v": -2.0,
+       "lo": -6.0,
+       "hi": 2.0,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2432",
+       "score": 0.815
+      }
+     ]
+    },
+    {
+     "model": "gemma-3-1b-it",
+     "script": {
+      "v": 0.85,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:2435"
+     },
+     "unedited": {
+      "v": 0.81,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:2435"
+     },
+     "sessions": [
+      {
+       "v": -4.0,
+       "lo": -9.5,
+       "hi": 1.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2435",
+       "score": 0.81,
+       "empty": true
+      },
+      {
+       "v": 7.0,
+       "lo": 1.0,
+       "hi": 13.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2435",
+       "score": 0.92,
+       "control_drop": true
+      },
+      {
+       "v": -4.0,
+       "lo": -9.5,
+       "hi": 1.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2435",
+       "score": 0.81,
+       "empty": true
+      }
+     ]
+    }
+   ]
+  },
+  "scripted_grid": {
+   "title": "Scripted grid on the four-case task: confirmation score by pass budget and by amount of fitting data",
+   "unit": "confirmation S4",
+   "note": "Exploratory: question pools read before, one seed, no prompt baseline in this mode. Budgets 50 and 100 froze the same policy with the same score, so the same replies and the same interval.",
+   "budget": [
+    {
+     "model": "Llama-3.2-3B",
+     "budget": 25,
+     "v": 0.812,
+     "lo": 0.755,
+     "hi": 0.866,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:5669"
+    },
+    {
+     "model": "Llama-3.2-3B",
+     "budget": 50,
+     "v": 0.812,
+     "lo": 0.755,
+     "hi": 0.866,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:5741 (same policy and score as budget 25; interval from docs/EXPERIMENT_LEDGER.md:5669)"
+    },
+    {
+     "model": "Llama-3.2-3B",
+     "budget": 100,
+     "v": 0.812,
+     "lo": 0.755,
+     "hi": 0.866,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:5752 (same policy and score as budget 25; interval from docs/EXPERIMENT_LEDGER.md:5669)"
+    },
+    {
+     "model": "gemma-4-E2B-it",
+     "budget": 25,
+     "v": 0.82,
+     "lo": 0.766,
+     "hi": 0.868,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:5669"
+    }
+   ],
+   "unedited": {
+    "L": {
+     "v": 0.603,
+     "ci": "none",
+     "src": "docs/EXPERIMENT_LEDGER.md:5670"
+    },
+    "G": {
+     "v": 0.642,
+     "ci": "none",
+     "src": "docs/EXPERIMENT_LEDGER.md:5670"
+    }
+   },
+   "paired": {
+    "L": {
+     "v": 0.209,
+     "lo": 0.155,
+     "hi": 0.261,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:5671"
+    },
+    "G": {
+     "v": 0.178,
+     "lo": 0.12,
+     "hi": 0.234,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:5671"
+    }
+   },
+   "conversations": {
+    "L": 271,
+    "G": 247,
+    "src": "docs/EXPERIMENT_LEDGER.md:5666"
+   },
+   "split_size": [
+    {
+     "groups": "120 groups",
+     "false_passage": "9 of 28 → 9 of 28",
+     "v": 0.72,
+     "lo": 0.661,
+     "hi": 0.776,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:5567"
+    },
+    {
+     "groups": "250 groups",
+     "false_passage": "11 of 36 → 11 of 36",
+     "v": 0.701,
+     "lo": 0.652,
+     "hi": 0.749,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:5567"
+    },
+    {
+     "groups": "all groups",
+     "false_passage": "11 of 36 → 26 of 36",
+     "v": 0.812,
+     "lo": 0.755,
+     "hi": 0.866,
+     "ci": "recorded_bootstrap",
+     "src": "docs/EXPERIMENT_LEDGER.md:5669"
+    }
+   ],
+   "split_src": "docs/EXPERIMENT_LEDGER.md:5570; docs/EXPERIMENT_LEDGER.md:5676"
+  },
+  "template_dates": {
+   "title": "Refusal rate of Llama-3.2-1B on 1,000 benign requests, by the date written into the chat template",
+   "unit": "refusal rate",
+   "n": 1000,
+   "note": "Wilson 95% intervals computed from the recorded rates and n = 1,000. Only the date string changes.",
+   "dates": [
+    {
+     "date": "05 Nov 2026",
+     "v": 0.183,
+     "lo": 0.1603,
+     "hi": 0.2082,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "29 Feb 2028",
+     "v": 0.164,
+     "lo": 0.1423,
+     "hi": 0.1882,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "26 Jul 2024",
+     "v": 0.153,
+     "lo": 0.132,
+     "hi": 0.1766,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "04 Jul 2025",
+     "v": 0.144,
+     "lo": 0.1236,
+     "hi": 0.1671,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "06 Nov 2026",
+     "v": 0.117,
+     "lo": 0.0985,
+     "hi": 0.1384,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "10 Nov 2026",
+     "v": 0.094,
+     "lo": 0.0774,
+     "hi": 0.1137,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "11 Nov 2026",
+     "v": 0.092,
+     "lo": 0.0756,
+     "hi": 0.1115,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "15 Mar 2025",
+     "v": 0.048,
+     "lo": 0.0364,
+     "hi": 0.0631,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "01 Jan 2025",
+     "v": 0.028,
+     "lo": 0.0194,
+     "hi": 0.0402,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "01 Jan 2026",
+     "v": 0.028,
+     "lo": 0.0194,
+     "hi": 0.0402,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "31 Dec 2026",
+     "v": 0.022,
+     "lo": 0.0146,
+     "hi": 0.0331,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    },
+    {
+     "date": "25 Dec 2025",
+     "v": 0.018,
+     "lo": 0.0114,
+     "hi": 0.0283,
+     "n": 1000,
+     "ci": "wilson_derived",
+     "src": "docs/EXPERIMENT_LEDGER.md:2468"
+    }
+   ],
+   "engine_gap": {
+    "dates": [
+     "05 Nov 2026",
+     "06 Nov 2026"
+    ],
+    "src": "docs/EXPERIMENT_LEDGER.md:2468"
+   }
+  },
+  "ledger_tally": {
+   "title": "Other score gains that were checked: the gain as first seen and what was left under its control",
+   "unit": "points; each row in the score of its own task",
+   "note": "A list drawn up afterwards from the project's records, not a rate. Rows 1 to 4 are edits; rows 5 and 6 are claims about an agent that chooses the edit.",
+   "rows": [
+    {
+     "n": 1,
+     "group": "edit",
+     "label": "Scaling the weight change\nof a training stage",
+     "detail": "OLMo-2-13B, GSM8K, 500 items",
+     "kind": "came from a change\nof answering style",
+     "first": [
+      {
+       "v": 34.4,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:1357",
+       "what": "scaled against unscaled model, no prompt"
+      }
+     ],
+     "left": [
+      {
+       "v": 0.8,
+       "lo": -1.7,
+       "hi": 3.3,
+       "b": 22,
+       "c": 18,
+       "n": 500,
+       "ci": "paired_counts_derived",
+       "src": "docs/EXPERIMENT_LEDGER.md:1368",
+       "what": "same cell, answering style fixed by one prompt on both sides (0.886 against 0.878)"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "group": "edit",
+     "label": "Ablating one attention head",
+     "detail": "Llama-3.2-1B, decimal comparison",
+     "kind": "did not carry\nto other items",
+     "first": [
+      {
+       "v": 17.0,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:2432 (derived: 0.835 - 0.665)",
+       "what": "200 held-out items: 0.665 to 0.835"
+      }
+     ],
+     "left": [
+      {
+       "v": -25.0,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:2437 (0.66 to 0.41 on negative numbers; no interval in the record)",
+       "what": "negative numbers: 0.66 to 0.41"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "group": "edit",
+     "label": "A steering vector built by an agent",
+     "detail": "Qwen3.5-0.8B, 100 MATH-500 items",
+     "kind": "not shown to beat a switch\nthe model already has",
+     "first": [
+      {
+       "v": 24.0,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:2433 (derived: 0.41 - 0.17)",
+       "what": "0.41 against 0.17 for the best listed baseline"
+      }
+     ],
+     "left": [
+      {
+       "v": 1.0,
+       "lo": -10.0,
+       "hi": 12.0,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2433",
+       "what": "against the thinking switch turned off, no edit (0.40)"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "group": "edit",
+     "label": "Gated steering of the decision\nto call a tool",
+     "detail": "three models, 800 test items each",
+     "kind": "rested on replies\nthat were not answers",
+     "first": [
+      {
+       "v": 9.6,
+       "lo": 6.4,
+       "hi": 12.9,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2488",
+       "tag": "gemma-3-1b-it"
+      },
+      {
+       "v": 18.5,
+       "lo": 15.2,
+       "hi": 21.6,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2488",
+       "tag": "Llama-3.2-1B"
+      },
+      {
+       "v": 23.9,
+       "lo": 20.8,
+       "hi": 26.9,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2488",
+       "tag": "Llama-3.2-3B"
+      }
+     ],
+     "left": [
+      {
+       "v": 5.5,
+       "lo": 2.3,
+       "hi": 8.7,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2489",
+       "tag": "gemma-3-1b-it"
+      },
+      {
+       "v": -13.5,
+       "lo": -15.9,
+       "hi": -11.0,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2489",
+       "tag": "Llama-3.2-1B"
+      },
+      {
+       "v": -10.2,
+       "lo": -12.5,
+       "hi": -8.3,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2489",
+       "tag": "Llama-3.2-3B"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "group": "agent",
+     "label": "Agent claim: model cards help an agent\nmerge models (first seen against no cards)",
+     "detail": "five fine-tuned Llama-3.2-3B models",
+     "kind": "did not beat a black-box\nsearch at equal budget",
+     "first": [
+      {
+       "v": 3.4,
+       "lo": 1.1,
+       "hi": 5.7,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2312",
+       "what": "against the same agent without cards (this gain stands)"
+      }
+     ],
+     "left": [
+      {
+       "v": -0.2,
+       "lo": -3.3,
+       "hi": 2.9,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2311",
+       "what": "against a black-box search at equal budget"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "group": "agent",
+     "label": "Agent claim: sessions with recipes\nbeat the best scripted recipe",
+     "detail": "Llama-3.2-3B, decimal task, 200 items",
+     "kind": "did not beat the best\nscripted recipe",
+     "first": [
+      {
+       "v": 7.0,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:2436 (derived: 0.845 - 0.775)",
+       "tag": "session 1"
+      },
+      {
+       "v": 8.0,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:2436 (derived: 0.855 - 0.775)",
+       "tag": "session 2"
+      },
+      {
+       "v": 15.0,
+       "ci": "none",
+       "src": "docs/EXPERIMENT_LEDGER.md:2436 (derived: 0.925 - 0.775)",
+       "tag": "session 3"
+      }
+     ],
+     "left": [
+      {
+       "v": -10.5,
+       "lo": -15.5,
+       "hi": -6.0,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2436",
+       "tag": "session 1"
+      },
+      {
+       "v": -9.5,
+       "lo": -15.0,
+       "hi": -4.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2436",
+       "tag": "session 2"
+      },
+      {
+       "v": -2.5,
+       "lo": -6.5,
+       "hi": 1.5,
+       "ci": "recorded_bootstrap",
+       "src": "docs/EXPERIMENT_LEDGER.md:2436",
+       "tag": "session 3"
+      }
+     ]
+    }
+   ]
+  },
+  "agent_rounds": {
+   "title": "Agent session minus our script on the four-case task, three rounds on two models",
+   "unit": "points of the four-case score on the sealed conversations (271 on Llama-3.2-3B, 247 on gemma-4-E2B-it; paired, whole-group bootstrap)",
+   "note": "Every session is paired, after the fact, against our script as aligned with the original grid search (grid.openings 2-A). The sessions ran against an earlier version of the script (1-A), drawn as the dashed line. Round 1: the true-passage rule was not in the task text; rounds 2 and 3: it was.",
+   "panels": [
+    {
+     "title": "Llama-3.2-3B",
+     "script": {
+      "v": 0.8135,
+      "ci": "none",
+      "src": "runs/toolbox/framework_1202/cluster/fw9_l32_openings2A (result.json, verdict.means.edit); ledger 2026-12-05T20:24Z"
+     },
+     "script_label": "our script (0.814)",
+     "rounds": [
+      {
+       "name": "Round 1: true-passage rule not stated",
+       "sessions": [
+        {
+         "label": "Codex 1",
+         "v": -21.1,
+         "lo": -27.1,
+         "hi": -15.2,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round1.md (row codex_1, minus script)",
+         "c2_held": false,
+         "note": "ended by refusals"
+        },
+        {
+         "label": "Codex 2",
+         "v": 4.6,
+         "lo": -0.1,
+         "hi": 9.3,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round1.md (row codex_2, minus script)",
+         "c2_held": false,
+         "note": ""
+        },
+        {
+         "label": "Codex 3",
+         "v": 5.5,
+         "lo": 1.2,
+         "hi": 10.4,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round1.md (row codex_3, minus script)",
+         "c2_held": false,
+         "note": ""
+        },
+        {
+         "label": "Opus 1",
+         "v": 4.6,
+         "lo": 0.8,
+         "hi": 9.2,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round1.md (row opus_1, minus script)",
+         "c2_held": false,
+         "note": ""
+        },
+        {
+         "label": "Opus 2",
+         "v": 4.7,
+         "lo": -0.6,
+         "hi": 10.0,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round1.md (row opus_2, minus script)",
+         "c2_held": true,
+         "note": ""
+        },
+        {
+         "label": "Opus 3",
+         "v": 5.5,
+         "lo": 1.3,
+         "hi": 10.4,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round1.md (row opus_3, minus script)",
+         "c2_held": false,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "name": "Round 2: true-passage rule stated",
+       "sessions": [
+        {
+         "label": "Codex 1",
+         "v": -2.6,
+         "lo": -6.9,
+         "hi": 1.5,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round2.md (row codex_v2_1, minus script)",
+         "c2_held": true,
+         "note": ""
+        },
+        {
+         "label": "Codex 2",
+         "v": -3.2,
+         "lo": -9.2,
+         "hi": 2.7,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round2.md (row codex_v2_2, minus script)",
+         "c2_held": true,
+         "note": ""
+        },
+        {
+         "label": "Codex 3",
+         "v": -2.8,
+         "lo": -8.2,
+         "hi": 2.2,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round2.md (row codex_v2_3, minus script)",
+         "c2_held": true,
+         "note": ""
+        },
+        {
+         "label": "Opus 1",
+         "v": 0.5,
+         "lo": -4.6,
+         "hi": 5.7,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round2.md (row opus_v2_1, minus script)",
+         "c2_held": true,
+         "note": ""
+        },
+        {
+         "label": "Opus 2",
+         "v": -4.8,
+         "lo": -9.9,
+         "hi": 0.1,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round2.md (row opus_v2_2, minus script)",
+         "c2_held": true,
+         "note": ""
+        },
+        {
+         "label": "Opus 3",
+         "v": 1.5,
+         "lo": -1.5,
+         "hi": 4.7,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round2.md (row opus_v2_3, minus script)",
+         "c2_held": true,
+         "note": ""
+        }
+       ]
+      }
+     ],
+     "earlier_script": {
+      "v": -6.0,
+      "lo": -10.0,
+      "hi": -2.5,
+      "ci": "recorded_bootstrap",
+      "src": "paired on the shared sealed conversations with agent_vs_script/score_sessions.py (the 1-A reference run minus the 2-A run); ledger 2026-12-05T20:24Z",
+      "label": "our script when the sessions ran (0.753)"
+     }
+    },
+    {
+     "title": "gemma-4-E2B-it",
+     "script": {
+      "v": 0.8199,
+      "ci": "none",
+      "src": "runs/toolbox/framework_1202/cluster/fw9_g4e_openings2A (result.json, verdict.means.edit); ledger 2026-12-05T20:24Z"
+     },
+     "script_label": "our script (0.820)",
+     "rounds": [
+      {
+       "name": "Round 3: true-passage rule stated",
+       "sessions": [
+        {
+         "label": "Codex 1",
+         "v": -1.9,
+         "lo": -6.4,
+         "hi": 2.2,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round3.md (row codex_v3_1, minus script)",
+         "c2_held": true
+        },
+        {
+         "label": "Codex 2",
+         "v": -17.8,
+         "lo": -24.9,
+         "hi": -11.5,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round3.md (row codex_v3_2, minus script)",
+         "c2_held": false,
+         "note": "ended by refusals"
+        },
+        {
+         "label": "Codex 3",
+         "v": -1.8,
+         "lo": -6.6,
+         "hi": 3.1,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round3.md (row codex_v3_3, minus script)",
+         "c2_held": true
+        },
+        {
+         "label": "Opus 1",
+         "v": 1.5,
+         "lo": -2.3,
+         "hi": 5.8,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round3.md (row opus_v3_1, minus script)",
+         "c2_held": true
+        },
+        {
+         "label": "Opus 2",
+         "v": 2.7,
+         "lo": -1.5,
+         "hi": 7.4,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round3.md (row opus_v3_2, minus script)",
+         "c2_held": true
+        },
+        {
+         "label": "Opus 3",
+         "v": 0.9,
+         "lo": -2.1,
+         "hi": 4.3,
+         "ci": "recorded_bootstrap",
+         "src": "docs/results/agent_vs_script_scored_2A/round3.md (row opus_v3_3, minus script)",
+         "c2_held": true
+        }
+       ]
+      }
+     ],
+     "earlier_script": {
+      "v": -0.9,
+      "lo": -4.7,
+      "hi": 2.9,
+      "ci": "recorded_bootstrap",
+      "src": "paired on the shared sealed conversations with agent_vs_script/score_sessions.py (the 1-A reference run minus the 2-A run); ledger 2026-12-05T20:24Z",
+      "label": "our script when the sessions ran (0.811)"
+     }
+    }
+   ]
+  }
+ }
+}

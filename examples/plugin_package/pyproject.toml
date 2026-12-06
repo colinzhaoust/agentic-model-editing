@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "example-model-editing-plugin"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = ["agentic-model-editing"]
+
+[project.entry-points."agentic_model_editing.components"]
+mylab = "mylab_ame"
+
+[tool.setuptools.packages.find]
+include = ["mylab_ame*"]

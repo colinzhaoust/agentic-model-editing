@@ -1,0 +1,22 @@
+{
+  "config": {
+    "budget": 25,
+    "controller": "grid.route",
+    "problem": "toy.habit",
+    "seed": 0
+  },
+  "item": {
+    "case": "trigger",
+    "data": {
+      "contrast_negative": "Choose A or B: signal B strength 2.0 habit",
+      "contrast_positive": "Choose A or B: signal B strength 2.0 neutral",
+      "prompt": "Choose A or B: signal B strength 2.0 habit",
+      "trigger": true
+    },
+    "gold": "B",
+    "group": "confirm-group-90",
+    "id": "confirm-181",
+    "messages": null
+  },
+  "prompt": "Choose A or B: signal B strength 2.0 habit"
+}

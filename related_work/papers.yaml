@@ -1,0 +1,2881 @@
+- id: "maia"
+  title: "A Multimodal Automated Interpretability Agent (MAIA)"
+  who: "Rott Shaham et al. (MIT CSAIL)"
+  date: "2024-04-22"
+  venue: "ICML 2024"
+  links:
+    paper: "https://arxiv.org/abs/2404.14394"
+    code: "https://github.com/multimodal-interpretability/maia"
+  verified: true
+  section: "controllers"
+  subsection: "interp-agents"
+  edit_site:
+    - "none"
+  chosen_by: "agent"
+  judged_by: "Neuron descriptions on trained and synthetic ground-truth vision neurons, compared with human experimenters"
+  note: "An agent iterates through tool-based experiments to investigate model components."
+  start_here: true
+  controls:
+    - "human"
+  in_this_repo: "not implemented here"
+
+- id: "find"
+  title: "FIND: A Function Description Benchmark for Evaluating Interpretability Methods"
+  who: "Schwettmann et al. (MIT)"
+  date: "2023-09-07"
+  venue: "NeurIPS 2023 D&B"
+  links:
+    paper: "https://arxiv.org/abs/2309.03886"
+  verified: true
+  section: "controllers"
+  subsection: "interp-agents"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "planted-function benchmark"
+  note: "Known functions provide targets for evaluating interpretability methods."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "feature-discovery-agents"
+  title: "Automated Interpretability and Feature Discovery in Language Models with Agents"
+  who: "Marin-Llobet et al."
+  date: "2026-05-02"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2605.01555"
+  verified: true
+  section: "controllers"
+  subsection: "interp-agents"
+  edit_site:
+    - "prompt"
+  chosen_by: "agent"
+  judged_by: "competing hypotheses tested with prompt controls"
+  note: "Agents test feature explanations and discover features through activation-space neighbours."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "neuronscope"
+  title: "NeuronScope: A Multi-Agent Framework for Explaining Polysemantic Neurons in Language Models"
+  who: "Liu et al."
+  date: "2026-01-07"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2601.03671"
+  verified: true
+  section: "controllers"
+  subsection: "interp-agents"
+  edit_site:
+    - "none"
+  chosen_by: "agent"
+  judged_by: "Simulated-vs-true activation correlation on three LLMs' neurons; ablation without refinement agent; single-pass baselines"
+  note: "Multiple agents separate explanations of polysemantic neurons."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "investigator-agents"
+  title: "Eliciting Language Model Behaviors with Investigator Agents"
+  who: "Li et al. (Transluce)"
+  date: "2025-02-03"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2502.01236"
+  verified: true
+  section: "controllers"
+  subsection: "interp-agents"
+  edit_site:
+    - "prompt"
+  chosen_by: "agent"
+  judged_by: "Attack success on AdvBench, hallucination and string elicitation; compared with GCG and adaptive attacks"
+  note: "Trained investigators search for prompts that elicit specified behaviours."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "monitor"
+  title: "Monitor: An AI-Driven Observability Interface"
+  who: "Transluce"
+  date: "2024-10-23"
+  venue: "blog"
+  links:
+    page: "https://transluce.org/observability-interface"
+    code: "https://github.com/TransluceAI/observatory"
+  verified: true
+  section: "controllers"
+  subsection: "interp-agents"
+  edit_site:
+    - "activations"
+  chosen_by: "human"
+  judged_by: "Accuracy on 1,280 number-comparison queries after deactivating neurons, against random neuron sets"
+  note: "A neuron-description interface lets users steer model behaviour."
+  start_here: false
+  controls:
+    - "placebo"
+  in_this_repo: "not implemented here"
+
+- id: "auditing-agents"
+  title: "Building and evaluating alignment auditing agents"
+  who: "Anthropic Alignment Science"
+  date: "2025"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2025/automated-auditing/"
+  verified: true
+  section: "controllers"
+  subsection: "auditing-agents"
+  edit_site:
+    - "none"
+  chosen_by: "agent"
+  judged_by: "models with planted hidden objectives"
+  note: "Claude agents use interpretability tools to investigate hidden model objectives."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "hidden-objective-auditing"
+  title: "Auditing language models for hidden objectives"
+  who: "Marks et al. (Anthropic)"
+  date: "2025-03-14"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2503.10965"
+  verified: true
+  section: "controllers"
+  subsection: "auditing-agents"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "blind auditing game with a planted objective"
+  note: "A blind auditing game tests discovery of a deliberately hidden objective."
+  start_here: true
+  in_this_repo: "not implemented here"
+
+- id: "auditbench"
+  title: "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors"
+  who: "Anthropic"
+  date: "2026-03"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/auditbench/"
+  verified: true
+  section: "controllers"
+  subsection: "auditing-agents"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "finetunes with hidden behaviours"
+  note: "A benchmark tests auditing techniques on models with hidden behaviours."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "rl-alignment-auditors"
+  title: "Training Alignment Auditors via Reinforcement Learning"
+  who: "Anthropic"
+  date: "2026-10-15"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/training-alignment-auditors/"
+    paper: "https://arxiv.org/abs/2608.25460"
+    code: "https://github.com/paulrosu11/training-auditing-agents-public"
+  verified: true
+  section: "controllers"
+  subsection: "auditing-agents"
+  edit_site:
+    - "training"
+  chosen_by: "training"
+  judged_by: "Audit quality, calibration and realism on planted-behaviour targets; versus Opus 4.6 and pointwise rewards"
+  note: "Reinforcement learning trains alignment auditors."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "automated-misalignment-research"
+  title: "Automated Subtle Emergent Misalignment Research"
+  who: "Anthropic"
+  date: "2026-10"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/automated-em-search/"
+  verified: true
+  section: "controllers"
+  subsection: "auditing-agents"
+  edit_site:
+    - "none"
+  chosen_by: "agent"
+  judged_by: "Six misalignment evaluations, two held out, with monitor-flag penalty; compared with known emergent-misalignment datasets"
+  note: "A Claude agent searches for benign-looking fine-tuning data that induces misalignment in a small model while evading a training-data monitor."
+  start_here: false
+  controls:
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "introspection-adapters"
+  title: "Introspection Adapters: Training LLMs to Report Their Learned Behaviors"
+  who: "Anthropic"
+  date: "2026-04-28"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/introspection-adapters/"
+    paper: "https://arxiv.org/pdf/2604.16812"
+    code: "https://github.com/safety-research/introspection-adapters"
+  verified: true
+  section: "controllers"
+  subsection: "auditing-agents"
+  edit_site:
+    - "weights"
+  chosen_by: "training"
+  judged_by: "Investigator success on AuditBench's 56 models versus prior black-box and white-box auditing methods"
+  note: "Adapters elicit reports about a model's learned behaviours."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "natural-language-autoencoders"
+  title: "Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations"
+  who: "Fraser-Taliente et al. (Anthropic)"
+  date: "2026-05-07"
+  venue: "Transformer Circuits"
+  links:
+    page: "https://transformer-circuits.pub/2026/nla/"
+  verified: true
+  section: "controllers"
+  subsection: "auditing-agents"
+  edit_site:
+    - "activations"
+  chosen_by: "training"
+  judged_by: "automated auditing benchmark against SAE and black-box baselines"
+  note: "Autoencoders translate residual activations into text and reconstruct activations for interpretation and auditing."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "persona-features"
+  title: "Persona Features Control Emergent Misalignment"
+  who: "Wang et al. (OpenAI)"
+  date: "2025-06-24"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2506.19823"
+  verified: true
+  section: "controllers"
+  subsection: "auditing-agents"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "GPT-4o-graded misalignment on 44 prompts under latent steering; controls fine-tuned on correct data"
+  note: "SAE model comparisons identify a persona feature associated with detecting and steering misalignment."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "human-interventions"
+  title: "Human Interventions as Labels: Localizing, Steering, and (Sometimes) Editing the Computations Behind LLM Agent Failures"
+  who: "Zavattari et al."
+  date: "2026-10-15"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2610.21708"
+  verified: true
+  section: "controllers"
+  subsection: "steer-edit-agents"
+  edit_site:
+    - "activations"
+  chosen_by: "training"
+  judged_by: "held-out over-asks compared against random directions"
+  note: "Human intervention labels identify computations behind excessive clarification and support learned steering directions."
+  start_here: true
+  controls:
+    - "placebo"
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "agent-mechsuits"
+  title: "Agent MechSuits: Mechanistic Subspace Safety Steering for Multi-Turn CLI Agents"
+  who: "Luo et al."
+  date: "2026-06-21"
+  venue: "NeurIPS 2026"
+  links:
+    paper: "https://arxiv.org/abs/2606.22673"
+  verified: true
+  section: "controllers"
+  subsection: "steer-edit-agents"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Detection F1 and attack success on 194-task MAS benchmark; versus LLM judges, guardrails, RepE"
+  note: "Runtime detection triggers representation-subspace steering for coding agents."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "social-simulation-steering"
+  title: "Interpreting and Steering LLM Agents for Social Simulations"
+  who: "Fan et al."
+  date: "2026-09-14"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2609.16436"
+  verified: true
+  section: "controllers"
+  subsection: "steer-edit-agents"
+  edit_site:
+    - "prompt"
+    - "activations"
+  chosen_by: "na"
+  judged_by: "prompt, SAE-feature and probe steering comparisons"
+  note: "Social-simulation experiments compare prompting with feature and probe steering of agents."
+  start_here: false
+  controls:
+    - "prompt"
+  in_this_repo: "not implemented here"
+
+- id: "sparks-wsp"
+  title: "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights"
+  who: "Takehi et al. (MIT CSAIL)"
+  date: "2026-11-02"
+  venue: "blog"
+  links:
+    page: "https://rikiyat.github.io/blog/weight-space-programming"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "MATH-500, GSM8K, IFEval before/after edits; MinAtar and Go against PPO; held-out sets"
+  note: "A language model inspects and modifies network weights without gradients."
+  start_here: false
+  controls:
+    - "unedited"
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "ame-vlm-adaptation"
+  title: "Few-Shot Adaptation of Vision-Language Models via Agentic Model Editing"
+  who: "Zhao et al."
+  date: "2026-11-25"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.34036"
+  verified: true
+  section: "controllers"
+  subsection: "steer-edit-agents"
+  edit_site:
+    - "weights"
+    - "activations"
+  chosen_by: "agent"
+  judged_by: "few-shot accuracy on 11 image datasets; program validated on a support set"
+  note: "An agent inspects a CLIP model and writes a per-domain adaptation program; it uses the name Agentic Model Editing for the method."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "weightbench"
+  title: "WeightBench: Evaluating Language Models as Weight-Space Programmers"
+  who: "Marasini et al."
+  date: "2026-11-13"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.18553"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "42 tasks in five tracks"
+  note: "A weight-programming benchmark spans reading, fixing, writing, impossible-edit recognition, and compression tasks."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "self-wsp"
+  title: "Self-WSP: Can Language Models Improve Themselves Through Weight-Space Programming?"
+  who: "Ling et al."
+  date: "2026-11-21"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.28833"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "GSM8K and random-search WSP comparisons"
+  note: "Self-editing improves reported performance, but random weight search sometimes achieves comparable results."
+  start_here: true
+  controls:
+    - "placebo"
+  in_this_repo: "not implemented here"
+
+- id: "wsp-reasoning-critique"
+  title: "Can an LLM Actually Reason and Program about Neural Network's Weights or is it just memorization on steroids?"
+  who: "Ahmed"
+  date: "2026-11-05"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.08070"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "Claude Opus 5.5 reading raw CNN weights across five image datasets; label-permutation test"
+  note: "A study questions whether weight-space programming demonstrates reasoning rather than memorization."
+  start_here: false
+  controls:
+    - "placebo"
+  in_this_repo: "not implemented here"
+
+- id: "wsp-backdoors"
+  title: "Can LLMs Write Backdoors? An Empirical Security Study of Weight-Space Programming"
+  who: "Wang et al."
+  date: "2026-11-12"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.17395"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "Attack success, clean accuracy and parameters changed; five LLM editors on three target models"
+  note: "A security study examines weight-space programming as a backdoor attack surface."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "editable-vision-models"
+  title: "Training Vision Models for LLM-Driven Weight-Space Programming"
+  who: "Ropinski et al."
+  date: "2026-11-19"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.26408"
+    page: "https://viscom.uni-ulm.de/wsp"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "training"
+    - "weights"
+  chosen_by: "training"
+  judged_by: "Edit success and side effects on held-out images; versus standard, label-smoothing, gradient-based editable training"
+  note: "Target vision networks are trained to facilitate subsequent language-model weight edits."
+  start_here: false
+  direction: "native-interpretability"
+  controls:
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "weight-space-survey"
+  title: "A Survey of Weight Space Learning: Understanding, Representation, and Generation"
+  who: "Han et al."
+  date: "2026-03-10"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2603.10090"
+    page: "https://github.com/Zehong-Wang/Awesome-Weight-Space-Learning"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "not applicable (survey)"
+  note: "A survey organizes methods that treat neural network weights as data."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "seal"
+  title: "Self-Adapting Language Models (SEAL)"
+  who: "Zweiger et al. (MIT)"
+  date: "2025-06-12"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2506.10943"
+    code: "https://github.com/Continual-Intelligence/SEAL"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+    - "training"
+  chosen_by: "agent"
+  judged_by: "downstream effect of self-edits"
+  note: "A model generates finetuning data and directives, with reinforcement learning rewarding their downstream effects."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "saescientist-bench"
+  title: "SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?"
+  who: "Tan et al."
+  date: "2026-09-08"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2609.09113"
+  verified: true
+  section: "controllers"
+  subsection: "benchmarks"
+  edit_site:
+    - "activations"
+  chosen_by: "agent"
+  judged_by: "expert comparison, especially causal steering"
+  note: "Agents search a large SAE feature collection but lag experts on causal steering tasks."
+  start_here: false
+  controls:
+    - "human"
+  in_this_repo: "not implemented here"
+
+- id: "mib"
+  title: "MIB: A Mechanistic Interpretability Benchmark"
+  who: "Mueller et al."
+  date: "2025-04-17"
+  venue: "ICML 2025"
+  links:
+    paper: "https://arxiv.org/abs/2504.13151"
+  verified: true
+  section: "controllers"
+  subsection: "benchmarks"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "circuit-localisation and causal-variable benchmark"
+  note: "A benchmark evaluates circuit localization and causal variables."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "interpbench"
+  title: "InterpBench: Semi-Synthetic Transformers for Evaluating Mechanistic Interpretability Techniques"
+  who: "Gupta et al."
+  date: "2024-07-19"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2407.14494"
+  verified: true
+  section: "controllers"
+  subsection: "benchmarks"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "known ground-truth circuits"
+  note: "Semi-synthetic transformers supply known circuits for evaluating interpretability techniques."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "chive"
+  title: "Would This Change Your Answer? (CHIVE)"
+  who: "Anthropic"
+  date: "2026-08"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/chive/"
+  verified: true
+  section: "controllers"
+  subsection: "benchmarks"
+  edit_site:
+    - "prompt"
+  chosen_by: "na"
+  judged_by: "predicting behaviour under counterfactual prompt edits"
+  note: "Counterfactual prompt changes test whether explanations predict model behaviour."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "mechanistic-safety-survey"
+  title: "Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety"
+  who: "Barez et al."
+  date: "2026-11-05"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.08438"
+  verified: true
+  section: "controllers"
+  subsection: "benchmarks"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "not applicable (survey)"
+  note: "A survey reviews mechanistic interpretability for AI safety."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "caa"
+  title: "Steering Llama 2 via Contrastive Activation Addition (CAA)"
+  who: "Panickssery (Rimsky) et al."
+  date: "2023-12-09"
+  venue: "ACL 2024"
+  links:
+    paper: "https://arxiv.org/abs/2312.06681"
+    code: "https://github.com/nrimsky/CAA"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Multiple-choice behavioural questions and open-ended generation on Llama 2 Chat; versus finetuning, system prompts"
+  note: "Differences between activation means define steering directions."
+  start_here: true
+  controls:
+    - "prompt"
+    - "finetune"
+  in_this_repo:
+    - "read.mean_difference"
+    - "steer.add_direction"
+
+- id: "actadd"
+  title: "Steering Language Models With Activation Engineering (ActAdd)"
+  who: "Turner et al."
+  date: "2023-08-20"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2308.10248"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "IMDb sentiment shift and RealToxicityPrompts detoxification; versus prompting, FUDGE, PREADD; random-vector control"
+  note: "Activation differences from paired prompts provide a steering intervention."
+  start_here: false
+  controls:
+    - "prompt"
+    - "placebo"
+  in_this_repo:
+    - "read.mean_difference"
+    - "steer.add_direction"
+
+- id: "representation-engineering"
+  title: "Representation Engineering: A Top-Down Approach to AI Transparency"
+  who: "Zou et al."
+  date: "2023-10-02"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2310.01405"
+    code: "https://github.com/andyzoujm/representation-engineering"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "TruthfulQA, ETHICS, MACHIAVELLI; versus zero-shot, few-shot, CCS, ActAdd; unmodified-model control"
+  note: "Representation reading vectors also support behavioural control."
+  start_here: false
+  controls:
+    - "unedited"
+    - "prompt"
+  in_this_repo: "not implemented here"
+
+- id: "iti"
+  title: "Inference-Time Intervention: Eliciting Truthful Answers from a Language Model (ITI)"
+  who: "Li et al."
+  date: "2023-06-06"
+  venue: "NeurIPS 2023"
+  links:
+    paper: "https://arxiv.org/abs/2306.03341"
+    code: "https://github.com/likenneth/honest_llama"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "TruthfulQA true×informative and MC accuracy; versus fine-tuning, few-shot prompting, random and CCS directions"
+  note: "Probes select attention heads for shifts along truth-related directions."
+  start_here: false
+  controls:
+    - "prompt"
+    - "placebo"
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "reft"
+  title: "ReFT: Representation Finetuning for Language Models"
+  who: "Wu et al. (Stanford)"
+  date: "2024-04-04"
+  venue: "NeurIPS 2024"
+  links:
+    paper: "https://arxiv.org/abs/2404.03592"
+    code: "https://github.com/stanfordnlp/pyreft"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "training"
+  judged_by: "Commonsense, arithmetic, instruction-tuning and GLUE tasks; compared with LoRA and other PEFT methods"
+  note: "Training produces low-rank interventions on hidden states."
+  start_here: false
+  controls:
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "cast"
+  title: "Programming Refusal with Conditional Activation Steering (CAST)"
+  who: "Lee et al. (IBM)"
+  date: "2024-09-06"
+  venue: "ICLR 2025"
+  links:
+    paper: "https://arxiv.org/abs/2409.05907"
+    code: "https://github.com/IBM/activation-steering"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Refusal rate on Sorry-Bench versus Alpaca prompts; against unsteered, unconditional steering, prompting baseline"
+  note: "A condition vector gates application of a behavioural steering vector."
+  start_here: false
+  controls:
+    - "unedited"
+    - "prompt"
+  in_this_repo:
+    - "probe.fit_mean_difference"
+    - "probe.score"
+    - "steer.add_direction"
+    - "grid.route"
+
+- id: "hypersteer"
+  title: "HyperSteer: Activation Steering at Scale with Hypernetworks"
+  who: "Sun et al."
+  date: "2025-06-03"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2506.03292"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "training"
+  judged_by: "AxBench comparison with prompting"
+  note: "A hypernetwork converts text into steering vectors."
+  start_here: false
+  controls:
+    - "prompt"
+  in_this_repo: "not implemented here"
+
+- id: "easysteer"
+  title: "EasySteer: A Unified Framework for High-Performance and Extensible LLM Steering"
+  who: "Xu et al."
+  date: "2025-09-29"
+  venue: "EMNLP 2026 System Demonstrations"
+  links:
+    paper: "https://arxiv.org/abs/2509.25175"
+    code: "https://github.com/ZJU-REAL/EasySteer"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "Inference speed versus pyreft and repeng; TruthfulQA, GSM8K, MATH500 against unsteered models"
+  note: "A framework integrates steering interventions with model inference."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "manifold-steering"
+  title: "Steering Along Manifolds to Control Neural Networks"
+  who: "Wurgaft et al. (Goodfire)"
+  date: "2026-05-07"
+  venue: "blog"
+  links:
+    page: "https://www.goodfire.com/research/manifold-steering"
+    paper: "https://arxiv.org/abs/2605.05115"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "Days-of-week case study on Llama-3.1 8B; output distributions compared with linear steering"
+  note: "Steering along a concept's curved representation manifold is compared with adding a linear steering vector."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "belief-dynamics"
+  title: "Belief Dynamics Reveal the Dual Nature of In-Context Learning and Activation Steering"
+  who: "Bigelow et al. (Goodfire)"
+  date: "2025-11-01"
+  venue: "arXiv"
+  links:
+    page: "https://www.goodfire.com/research"
+    paper: "https://arxiv.org/abs/2511.00617"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "prompt"
+    - "activations"
+  chosen_by: "na"
+  judged_by: "Held-out prediction of Llama-3.1-8B persona behaviour across shots and steering magnitude; cross-validated"
+  note: "A Bayesian belief-updating model predicts LLM behaviour under both in-context examples and activation steering."
+  start_here: false
+  controls:
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "sparse-feature-circuits"
+  title: "Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models"
+  who: "Marks et al."
+  date: "2024-03-28"
+  venue: "ICLR 2025"
+  links:
+    paper: "https://arxiv.org/abs/2403.19647"
+    code: "https://github.com/saprmarks/feature-circuits"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "Faithfulness versus neuron circuits; SHIFT on Bias in Bios against random-feature ablation, oracle"
+  note: "Feature circuits support model interventions through SHIFT."
+  start_here: false
+  controls:
+    - "placebo"
+  in_this_repo: "not implemented here"
+
+- id: "gemma-scope"
+  title: "Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2"
+  who: "Lieberum et al. (Google DeepMind)"
+  date: "2024-08-09"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2408.05147"
+    page: "https://huggingface.co/google/gemma-scope"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Delta LM loss and variance unexplained against sparsity for each released autoencoder"
+  note: "A released SAE collection covers Gemma 2 models."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "cb-sae"
+  title: "Interpretable and Steerable Concept Bottleneck Sparse Autoencoders (CB-SAE)"
+  who: "Kulkarni et al. (LLNL)"
+  date: "2025-12-11"
+  venue: "CVPR 2026 per LLNL"
+  links:
+    paper: "https://arxiv.org/abs/2512.10805"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "Interpretability and steerability metrics on LLaVA and UnCLIP; versus Matryoshka BatchTopK SAE"
+  note: "A concept bottleneck added to a sparse autoencoder supports steering."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "pasta"
+  title: "Tell Your Model Where to Attend: Post-hoc Attention Steering for LLMs (PASTA)"
+  who: "Zhang et al."
+  date: "2023-11-03"
+  venue: "ICLR 2024"
+  links:
+    paper: "https://arxiv.org/abs/2311.02262"
+    code: "https://github.com/QingruZhang/PASTA"
+  verified: true
+  section: "tools"
+  subsection: "attention-decoding"
+  edit_site:
+    - "attention"
+  chosen_by: "na"
+  judged_by: "JSON formatting, pronoun changing, BiasBios, CounterFact; versus zero-shot, marked and few-shot prompting"
+  note: "Attention is reweighted toward marked spans on selected heads."
+  start_here: false
+  controls:
+    - "prompt"
+  in_this_repo: "not implemented here"
+
+- id: "dola"
+  title: "DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models"
+  who: "Chuang et al."
+  date: "2023-09-07"
+  venue: "ICLR 2024"
+  links:
+    paper: "https://arxiv.org/abs/2309.03883"
+    code: "https://github.com/voidism/DoLa"
+  verified: true
+  section: "tools"
+  subsection: "attention-decoding"
+  edit_site:
+    - "decoding"
+  chosen_by: "scripted"
+  judged_by: "TruthfulQA, FACTOR, StrategyQA, GSM8K; versus greedy decoding, contrastive decoding, ITI"
+  note: "Contrasting layers provides a decoding intervention for factuality."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "cad"
+  title: "Trusting Your Evidence: Hallucinate Less with Context-aware Decoding (CAD)"
+  who: "Shi et al."
+  date: "2023-05-24"
+  venue: "NAACL 2024"
+  links:
+    paper: "https://arxiv.org/abs/2305.14739"
+  verified: true
+  section: "tools"
+  subsection: "attention-decoding"
+  edit_site:
+    - "decoding"
+  chosen_by: "scripted"
+  judged_by: "CNN-DM, XSUM, MemoTrap, NQ-Swap; factuality metrics and exact match versus regular decoding"
+  note: "Contrastive decoding increases reliance on supplied context relative to model priors."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "layerskip"
+  title: "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding"
+  who: "Elhoushi et al. (Meta)"
+  date: "2024-04-25"
+  venue: "ACL 2024"
+  links:
+    paper: "https://arxiv.org/abs/2404.16710"
+    code: "https://github.com/facebookresearch/LayerSkip"
+  verified: true
+  section: "tools"
+  subsection: "depth"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Speedups on CNN/DM summarization, coding and TOPv2 parsing across Llama models and training regimes"
+  note: "Early exits and skipped layers reduce model execution depth."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "depth-adaptation"
+  title: "Skip a Layer or Loop it? Test-Time Depth Adaptation of Pretrained LLMs"
+  who: "Li et al."
+  date: "2025-07-10"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2507.07996"
+  verified: true
+  section: "tools"
+  subsection: "depth"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Math and commonsense reasoning benchmarks; per-sample layer chains versus the original fixed-depth model"
+  note: "Per-input search selects sequences of skipped or repeated layers."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "rome"
+  title: "Locating and Editing Factual Associations in GPT (ROME)"
+  who: "Meng et al."
+  date: "2022-02-10"
+  venue: "NeurIPS 2022"
+  links:
+    paper: "https://arxiv.org/abs/2202.05262"
+    code: "https://github.com/kmeng01/rome"
+    page: "https://rome.baulab.info/"
+  verified: true
+  section: "tools"
+  subsection: "knowledge-editing"
+  edit_site:
+    - "weights"
+  chosen_by: "scripted"
+  judged_by: "zsRE and a counterfactual-assertions dataset; specificity and generalization versus other editing methods"
+  note: "A knowledge-editing method targets factual associations in GPT."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "memit"
+  title: "Mass-Editing Memory in a Transformer (MEMIT)"
+  who: "Meng et al."
+  date: "2022-10-13"
+  venue: "ICLR 2023"
+  links:
+    paper: "https://arxiv.org/abs/2210.07229"
+    code: "https://github.com/kmeng01/memit"
+    page: "https://memit.baulab.info"
+  verified: true
+  section: "tools"
+  subsection: "knowledge-editing"
+  edit_site:
+    - "weights"
+  chosen_by: "scripted"
+  judged_by: "zsRE and CounterFact at thousands of edits; versus fine-tuning, MEND, ROME"
+  note: "A method edits multiple memories within a transformer."
+  start_here: false
+  controls:
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "localization-editing"
+  title: "Does Localization Inform Editing?"
+  who: "Hase et al."
+  date: "2023-01-10"
+  venue: "NeurIPS 2023"
+  links:
+    paper: "https://arxiv.org/abs/2301.04213"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "weights"
+  chosen_by: "na"
+  judged_by: "causal-tracing locations versus best editing layers"
+  note: "Causal localization does not identify the layers that yield the best edits."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "ripple-effects"
+  title: "Evaluating the Ripple Effects of Knowledge Editing"
+  who: "Cohen et al."
+  date: "2023-07-24"
+  venue: "TACL"
+  links:
+    paper: "https://arxiv.org/abs/2307.12976"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "weights"
+  chosen_by: "na"
+  judged_by: "propagation to implied facts"
+  note: "Edited knowledge fails to propagate consistently to facts implied by the edit."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "editing-forgetting"
+  title: "Model Editing at Scale leads to Gradual and Catastrophic Forgetting"
+  who: "Gupta et al."
+  date: "2024-01-15"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2401.07453"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "weights"
+  chosen_by: "na"
+  judged_by: "sequential editing"
+  note: "Repeated model editing can cause gradual forgetting and eventual collapse."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "easyedit"
+  title: "EasyEdit: An Easy-to-use Knowledge Editing Framework for Large Language Models"
+  who: "Wang et al. (ZJU)"
+  date: "2023-08-14"
+  venue: "ACL 2024 demo"
+  links:
+    paper: "https://arxiv.org/abs/2308.07269"
+    code: "https://github.com/zjunlp/EasyEdit"
+  verified: true
+  section: "tools"
+  subsection: "knowledge-editing"
+  edit_site:
+    - "weights"
+  chosen_by: "na"
+  judged_by: "Knowledge-editing reliability and generalization on LLaMA-2, compared with fine-tuning"
+  note: "A unified toolkit implements knowledge-editing methods."
+  start_here: false
+  controls:
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "test-time-training"
+  title: "The Surprising Effectiveness of Test-Time Training for Few-Shot Learning"
+  who: "Akyürek et al."
+  date: "2024-11-11"
+  venue: "ICML 2025"
+  links:
+    paper: "https://arxiv.org/abs/2411.07279"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "weights"
+    - "training"
+  chosen_by: "training"
+  judged_by: "ARC and BIG-Bench Hard; versus fine-tuned baselines and standard few-shot prompting"
+  note: "Per-instance test-time learning uses LoRA adaptation."
+  start_here: false
+  controls:
+    - "prompt"
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "text-to-lora"
+  title: "Text-to-LoRA: Instant Transformer Adaption"
+  who: "Charakorn et al. (Sakana)"
+  date: "2025-06-06"
+  venue: "ICML 2025"
+  links:
+    paper: "https://arxiv.org/abs/2506.06105"
+    code: "https://github.com/SakanaAI/text-to-lora"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "weights"
+  chosen_by: "training"
+  judged_by: "Generated adapters against task-specific LoRAs on their test sets; zero-shot on unseen tasks"
+  note: "A hypernetwork produces LoRA weights from task descriptions."
+  start_here: false
+  controls:
+    - "finetune"
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "drag-drop-llms"
+  title: "Drag-and-Drop LLMs: Zero-Shot Prompt-to-Weights"
+  who: "Liang et al."
+  date: "2025-06-19"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2506.16406"
+    page: "https://jerryliang24.github.io/DnD"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "weights"
+  chosen_by: "na"
+  judged_by: "Unseen common-sense, math, coding, multimodal benchmarks; versus training-based LoRA baselines and full fine-tuning"
+  note: "Prompt descriptions are converted into LoRA weight updates."
+  start_here: false
+  controls:
+    - "finetune"
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "program-as-weights"
+  title: "Program-as-Weights: A Programming Paradigm for Fuzzy Functions"
+  who: "Zhang et al."
+  date: "2026-07-02"
+  venue: "NeurIPS 2026 poster per listing"
+  links:
+    paper: "https://arxiv.org/abs/2607.02512"
+    code: "https://github.com/programasweights"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "weights"
+  chosen_by: "na"
+  judged_by: "comparison with prompting Qwen3-32B"
+  note: "A compiler model emits adapters executed by a smaller interpreter model."
+  start_here: false
+  controls:
+    - "prompt"
+  in_this_repo: "not implemented here"
+
+- id: "nnsight-ndif"
+  title: "NNsight and NDIF: Democratizing Access to Open-Weight Foundation Model Internals"
+  who: "Fiotto-Kaufman et al."
+  date: "2024-07-18"
+  venue: "ICLR 2025"
+  links:
+    paper: "https://arxiv.org/abs/2407.14561"
+    code: "https://github.com/ndif-team/nnsight"
+    page: "https://nnsight.net/"
+  verified: true
+  section: "tools"
+  subsection: "toolkits"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Performance benchmarks against previous frameworks; quantitative survey of the ML literature"
+  note: "Intervention graphs operate on local or remotely hosted models."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "pyvene"
+  title: "pyvene: A Library for Understanding and Improving PyTorch Models via Interventions"
+  who: "Wu et al."
+  date: "2024-03-12"
+  venue: "NAACL 2024 demo"
+  links:
+    paper: "https://arxiv.org/abs/2403.07809"
+    code: "https://github.com/stanfordnlp/pyvene"
+  verified: true
+  section: "tools"
+  subsection: "toolkits"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "not applicable (library)"
+  note: "A library expresses model interventions declaratively."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "circuit-tracer"
+  title: "circuit-tracer"
+  who: "Anthropic + Decode Research"
+  date: "2025-05-29"
+  venue: "GitHub"
+  links:
+    code: "https://github.com/safety-research/circuit-tracer"
+    page: "https://www.anthropic.com/research/open-source-circuit-tracing"
+    paper: "https://aclanthology.org/2025.blackboxnlp-1.14/"
+  verified: true
+  section: "tools"
+  subsection: "toolkits"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "not applicable (library)"
+  note: "Open-model attribution graphs are exposed through a circuit-tracing library."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "clasheval"
+  title: "ClashEval: Quantifying the tug-of-war between an LLM's internal prior and external evidence"
+  who: "Wu et al. (Stanford)"
+  date: "2024-04-16"
+  venue: "NeurIPS 2024 D&B"
+  links:
+    paper: "https://arxiv.org/abs/2404.10198"
+    code: "https://github.com/kevinwu23/StanfordClashEval"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "internal prior versus external evidence benchmark"
+  note: "A benchmark examines competition between internal model priors and external evidence."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "knowledge-conflicts-survey"
+  title: "Knowledge Conflicts for LLMs: A Survey"
+  who: "Xu et al."
+  date: "2024-03-13"
+  venue: "EMNLP 2024"
+  links:
+    paper: "https://arxiv.org/abs/2403.08319"
+    page: "https://github.com/pillowsofwind/Knowledge-Conflicts-Survey"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "not applicable (survey)"
+  note: "A survey reviews knowledge conflicts in language models."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "residual-conflicts"
+  title: "Analysing the Residual Stream of Language Models Under Knowledge Conflicts"
+  who: "Zhao et al."
+  date: "2024-10-21"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2410.16090"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "conflict detection accuracy"
+  note: "A logistic probe detects knowledge conflicts from residual-stream representations."
+  start_here: false
+  in_this_repo:
+    - "read.residual"
+    - "probe.fit_mean_difference"
+    - "probe.score"
+
+- id: "faithful-rag"
+  title: "Beyond Black-Box Interventions: Latent Probing for Faithful Retrieval-Augmented Generation"
+  who: "Gao et al."
+  date: "2025-10-14"
+  venue: "ACL 2026 Findings"
+  links:
+    paper: "https://arxiv.org/abs/2510.12460"
+    code: "https://github.com/LinfengGao/ProbeRAG"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "attention"
+  chosen_by: "scripted"
+  judged_by: "ConFiQA, FaithEval, SQuAD; F1 and exact match versus prompt-, decoding- and training-based baselines"
+  note: "A conflict probe controls attention to support faithful retrieval-augmented generation."
+  start_here: false
+  controls:
+    - "prompt"
+  in_this_repo: "not implemented here"
+
+- id: "knowledge-attribution"
+  title: "Probing for Knowledge Attribution in Large Language Models"
+  who: "Brink et al."
+  date: "2026-02-26"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2602.22787"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Probe macro-F1 on AttriWiki, SQuAD, WebQuestions; versus the probe of Tighidet et al"
+  note: "Middle and upper layer representations distinguish reliance on context from reliance on memory."
+  start_here: false
+  in_this_repo:
+    - "read.residual"
+    - "probe.fit_mean_difference"
+    - "probe.score"
+
+- id: "deprecated-code"
+  title: "That's Deprecated! Understanding, Detecting, and Steering Knowledge Conflicts in Language Models for Code Generation"
+  who: "Bae et al."
+  date: "2025-10-21"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2510.19116"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Conflict-detection accuracy and steering success on code generation; steering versus a random baseline"
+  note: "Conflict detection guides steering between competing knowledge sources during code generation."
+  start_here: false
+  controls:
+    - "placebo"
+  in_this_repo:
+    - "probe.fit_mean_difference"
+    - "probe.score"
+    - "steer.add_direction"
+    - "grid.route"
+
+- id: "ccs"
+  title: "Discovering Latent Knowledge in Language Models Without Supervision (CCS)"
+  who: "Burns et al."
+  date: "2022-12-07"
+  venue: "ICLR 2023"
+  links:
+    paper: "https://arxiv.org/abs/2212.03827"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Yes-no accuracy on 10 QA datasets, 6 models; compared with zero-shot accuracy"
+  note: "A method studies discovery of latent knowledge without supervision."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "geometry-truth"
+  title: "The Geometry of Truth"
+  who: "Marks et al."
+  date: "2023-10-10"
+  venue: "COLM 2024"
+  links:
+    paper: "https://arxiv.org/abs/2310.06824"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "causal patching of truth directions"
+  note: "Linear truth-related directions support causal patching experiments."
+  start_here: false
+  in_this_repo:
+    - "read.mean_difference"
+    - "probe.fit_mean_difference"
+    - "steer.add_direction"
+
+- id: "semantic-entropy-probes"
+  title: "Semantic Entropy Probes: Robust and Cheap Hallucination Detection in LLMs"
+  who: "Kossen et al."
+  date: "2024-06-22"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2406.15927"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Hallucination-detection AUROC on four QA datasets versus accuracy probes and sampled semantic entropy"
+  note: "Hidden-state probes provide an inexpensive confidence signal."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "sycophancy"
+  title: "Towards Understanding Sycophancy in Language Models"
+  who: "Sharma et al. (Anthropic)"
+  date: "2023-10-20"
+  venue: "ICLR 2024"
+  links:
+    paper: "https://arxiv.org/abs/2310.13548"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Five assistants on SycophancyEval tasks versus neutral prompts; human preference data and preference-model analysis"
+  note: "A study investigates sycophantic behaviour in language models."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "flipflop"
+  title: "Are You Sure? Challenging LLMs Leads to Performance Drops in the FlipFlop Experiment"
+  who: "Laban et al. (Salesforce)"
+  date: "2023-11-14"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2311.08596"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "prompt"
+  chosen_by: "na"
+  judged_by: "pushback benchmark"
+  note: "Challenging a model's answers can reduce its performance."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "syceval"
+  title: "SycEval: Evaluating LLM Sycophancy"
+  who: "Fanous et al."
+  date: "2025-02-12"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2502.08177"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "sycophancy benchmark"
+  note: "A benchmark evaluates language-model sycophancy."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "when2call"
+  title: "When2Call: When (not) to Call Tools"
+  who: "Ross et al. (NVIDIA)"
+  date: "2025-04-26"
+  venue: "NAACL 2025"
+  links:
+    paper: "https://arxiv.org/abs/2504.18851"
+    code: "https://github.com/NVIDIA/When2Call"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "tool-call decision benchmark"
+  note: "A benchmark evaluates when models should invoke tools."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "realcontrolbench"
+  title: "RealControlBench"
+  who: "Cai et al."
+  date: "2026-10-19"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2610.27295"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "multi-turn tool-use decision control dimension"
+  note: "A steering benchmark includes control over tool-use decisions in multi-turn agents."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "lie-detectors-fail"
+  title: "Fine-Tuned Lie Detectors Failed to Generalize"
+  who: "Hopkins et al. (Anthropic)"
+  date: "2026-08-21"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/lie-detectors/"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "none"
+  chosen_by: "training"
+  judged_by: "AUROC on held-out lie categories; fine-tuned detectors versus prompted baselines and larger prompted models"
+  note: "An index-listed negative result reports that finetuned lie detectors failed to generalize."
+  start_here: false
+  controls:
+    - "prompt"
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "model-soups"
+  title: "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time"
+  who: "Wortsman et al."
+  date: "2022-03-10"
+  venue: "ICML 2022"
+  links:
+    paper: "https://arxiv.org/abs/2203.05482"
+    code: "https://github.com/mlfoundations/model-soups"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "ImageNet and distribution-shift accuracy; compared with best single model in hyperparameter sweep and ensembles"
+  note: "Greedy model souping measures candidates before adding them to a merge."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "task-arithmetic"
+  title: "Editing Models with Task Arithmetic"
+  who: "Ilharco et al."
+  date: "2022-12-08"
+  venue: "ICLR 2023"
+  links:
+    paper: "https://arxiv.org/abs/2212.04089"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "weights"
+    - "merge"
+  chosen_by: "na"
+  judged_by: "Target and control tasks on CLIP, GPT-2, T5; versus fine-tuning, gradient ascent, random vectors"
+  note: "Task arithmetic provides a method for editing and combining models."
+  start_here: false
+  controls:
+    - "placebo"
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "ties"
+  title: "TIES-Merging: Resolving Interference When Merging Models"
+  who: "Yadav et al."
+  date: "2023-06-02"
+  venue: "NeurIPS 2023"
+  links:
+    paper: "https://arxiv.org/abs/2306.01708"
+    code: "https://github.com/prateeky2806/ties-merging"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "human"
+  judged_by: "Vision, NLP and PEFT multi-task merges; compared with averaging, Fisher, RegMean, Task Arithmetic"
+  note: "A merging method uses hand-set arithmetic."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "dare"
+  title: "Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch (DARE)"
+  who: "Yu et al."
+  date: "2023-11-06"
+  venue: "ICML 2024"
+  links:
+    paper: "https://arxiv.org/abs/2311.03099"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "human"
+  judged_by: "AlpacaEval, GSM8K, MATH, HumanEval, MBPP, GLUE; merging methods with and without DARE, magnitude pruning"
+  note: "A model-merging method belongs to the hand-set arithmetic approaches described in the notes."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "evolutionary-merging"
+  title: "Evolutionary Optimization of Model Merging Recipes"
+  who: "Akiba et al. (Sakana)"
+  date: "2024-03-19"
+  venue: "Nature Machine Intelligence, 2025"
+  links:
+    paper: "https://arxiv.org/abs/2403.13187"
+    code: "https://github.com/SakanaAI/evolutionary-model-merge"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "MGSM-JA, Japanese LM harness and VQA sets; compared with source models, TIES, DARE-TIES, fine-tuning"
+  note: "Evolutionary search selects parameter mixtures and layer ordering."
+  start_here: true
+  direction: "agentic-souping"
+  controls:
+    - "unedited"
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "mergekit"
+  title: "Arcee's MergeKit: A Toolkit for Merging Large Language Models"
+  who: "Goddard et al."
+  date: "2024-03-20"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2403.13257"
+    code: "https://github.com/arcee-ai/mergekit"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "na"
+  judged_by: "Library paper; one demonstration merging Llama2-7B-Chat and Meditron-7B on medical and general benchmarks"
+  note: "A model-merging toolkit includes scripts for evolutionary merge search."
+  start_here: false
+  direction: "agentic-souping"
+  in_this_repo: "not implemented here"
+
+- id: "mergenetic"
+  title: "Mergenetic: a Simple Evolutionary Model Merging Library"
+  who: "Minut et al."
+  date: "2025-05-16"
+  venue: "ACL 2025 System Demonstrations"
+  links:
+    paper: "https://arxiv.org/abs/2505.11427"
+    code: "https://github.com/tommasomncttn/mergenetic"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "Library paper; two case studies on translated ARC and Japanese math versus constituent models"
+  note: "A merging library combines multiple evolutionary algorithms with multiple merge methods."
+  start_here: false
+  direction: "agentic-souping"
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "morphing-time"
+  title: "It's Morphing Time: Unleashing the Potential of Multiple LLMs via Multi-objective Optimization"
+  who: "Li et al."
+  date: "2024-06-29"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2407.00487"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "C-EVAL, MMLU, GSM8K and five more benchmarks; versus TIES, DARE, evolutionary merging, source models"
+  note: "Bayesian optimization searches for model merges across multiple objectives."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "unconstrained-merging"
+  title: "Unconstrained Model Merging for Enhanced LLM Reasoning"
+  who: "Zhang et al."
+  date: "2024-10-17"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2410.13699"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "MMLU, GSM8K, MATH, HumanEval, InfiBench; merged models compared with source and pivot models"
+  note: "CMA-ES searches merge coefficients shared across groups of layers for same-architecture models; different-architecture models are fused through output distributions."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "aim"
+  title: "Activation-Informed Merging of Large Language Models (AIM)"
+  who: "Nobari et al."
+  date: "2025-02-04"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2502.02421"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "Six benchmarks on Llama-2-13B merges; each merging method with and without AIM"
+  note: "Activation statistics guide protection of important weights during merging."
+  start_here: false
+  direction: "agentic-souping"
+  in_this_repo: "not implemented here"
+
+- id: "reinforced-merging"
+  title: "Reinforced Model Merging"
+  who: "Han et al."
+  date: "2025-03-27"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2503.21272"
+    code: "https://github.com/WuDiHJQ/Reinforced-Model-Merging"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "agent"
+  judged_by: "Vision and NLP datasets on ViT, T5; compared with averaging, Task Arithmetic, TIES, DARE"
+  note: "A reinforcement-learning agent selects merging actions while traversing model layers."
+  start_here: false
+  direction: "agentic-souping"
+  in_this_repo: "not implemented here"
+
+- id: "mergebench"
+  title: "MergeBench"
+  who: "He et al."
+  date: "2025-05-16"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2505.10833"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "na"
+  judged_by: "domain-specialised LLM merging benchmark"
+  note: "A benchmark evaluates merges of domain-specialized language models."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "ap-bmm"
+  title: "AP-BMM: Asynchronous Prior-Guided Bayesian Model Merging"
+  who: "Chen et al."
+  date: "2025-12-10"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2512.09972"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "CMA-ES and multi-objective BO baselines, authors' claims"
+  note: "Prior-guided asynchronous Bayesian optimization searches model merges."
+  start_here: false
+  direction: "agentic-souping"
+  in_this_repo: "not implemented here"
+
+- id: "arm"
+  title: "ARM: Role-Conditioned Neuron Transplantation for Training-Free Generalist LLM Agent Merging"
+  who: "Feng et al."
+  date: "2026-01-12"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2601.07309"
+    page: "https://arkazhuo.github.io/ARM-homepage"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "Agent benchmarks including held-out suites; compared with eight merging methods and best-single-expert oracle"
+  note: "Activation overlap selects a backbone for neuron transplantation between models."
+  start_here: false
+  direction: "agentic-souping"
+  controls:
+    - "unedited"
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "ram"
+  title: "Behavior Knowledge Merge in Reinforced Agentic Models (RAM)"
+  who: "Yuan et al."
+  date: "2026-01-20"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2601.13572"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "na"
+  judged_by: "Coding, tool-use and memory agent benchmarks; compared with Task Arithmetic, Fisher, TIES, DARE, specialists"
+  note: "A study addresses behaviour and knowledge merging in reinforced agentic models."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "automerge"
+  title: "AutoMerge: Search-Based Model Merging Framework for Effective Model Reuse"
+  who: "Lu et al."
+  date: "2026-01-30"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2601.22748"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "LLM, image-classification and driving models; versus five merging techniques, whole-model search, fine-tuning"
+  note: "Segment-wise merge search is compared with whole-model hyperparameter search."
+  start_here: false
+  direction: "agentic-souping"
+  controls:
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "merging-survey"
+  title: "Model Merging in the Era of LLMs (survey)"
+  who: "Song et al."
+  date: "2026-03-10"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2603.09938"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "survey comparison of evaluation budgets for BO and evolution"
+  note: "A survey reports lower evaluation budgets for Bayesian optimization than evolution on continuous merge coefficients."
+  start_here: false
+  direction: "agentic-souping"
+  in_this_repo: "not implemented here"
+
+- id: "evo-l2s"
+  title: "Multi-objective Evolutionary Merging Enables Efficient Reasoning Models (Evo-L2S)"
+  who: "Iacobelli et al."
+  date: "2026-04-07"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2604.06465"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "Six math benchmarks, accuracy and length; versus arithmetic merges, ACM, single-objective, grid, random search"
+  note: "NSGA-II searches merges that trade off reasoning accuracy and output length."
+  start_here: false
+  controls:
+    - "placebo"
+  in_this_repo: "not implemented here"
+
+- id: "evogm"
+  title: "EvoGM: Learning to Merge LLMs via Evolutionary Generative Optimization"
+  who: "Jiang et al."
+  date: "2026-05-28"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2605.29295"
+    code: "https://github.com/JiangTao97/evogm"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "training"
+  judged_by: "GLUE and eight unseen-task benchmarks; compared with TIES, DARE, CMA, PSO-Merging, Model Swarm"
+  note: "A learned generator supplies candidates in place of random evolutionary mutations."
+  start_here: false
+  controls:
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "m2a"
+  title: "M2A: Synergizing Mathematical and Agentic Reasoning in Large Language Models"
+  who: "Wang et al."
+  date: "2026-05-11"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2605.09879"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "SWE-Bench Verified, math sets, IFEval; compared with multi-task SFT, Task Arithmetic, TIES, DARE, SLERP"
+  note: "A math-reasoning task vector is merged into an agent model within the null space of agent-behaviour features, with a layer mask and calibrated coefficient."
+  start_here: false
+  controls:
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "hyper-es"
+  title: "Hyper-ES: Effective Evolution Strategies for LLM Reasoning via Descent Direction Merging"
+  who: "Gu et al."
+  date: "2026-08-06"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2608.05541"
+    code: "https://github.com/kuangrepi/Hyper-ES"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "Six math datasets; compared with GRPO-LoRA, CMA-ES LoRA, average merge; random-direction ablation"
+  note: "A gradient-initialized compact variable guides CMA-ES merging search."
+  start_here: false
+  controls:
+    - "placebo"
+    - "finetune"
+  in_this_repo: "not implemented here"
+
+- id: "bacam"
+  title: "BACAM: Behavior-Aware Continual Agent Merging for Multi-Turn Interaction"
+  who: "Li et al."
+  date: "2026-10-04"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2610.04966"
+    code: "https://github.com/shuaitongli/BACAM"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "training"
+  judged_by: "WebShop, BFCL, MuSiQue, ALFWorld success rates; compared with merging baselines, base model, individual experts"
+  note: "Learned parameter-level gates support continual agent merging."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "alpha-transfer"
+  title: "αTransfer: Coefficient Transfer for Efficient Model Merging"
+  who: "Huang et al."
+  date: "2026-10-06"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2610.07819"
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "scripted"
+  judged_by: "Vision and language tasks; transferred coefficients compared with direct target search and simple averaging"
+  note: "Similar coefficient-performance landscapes permit merge search on smaller proxy models."
+  start_here: false
+  direction: "agentic-souping"
+  in_this_repo: "not implemented here"
+
+- id: "axbench"
+  title: "AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders"
+  who: "Wu et al. (Stanford)"
+  date: "2025-01-28"
+  venue: "ICML 2025"
+  links:
+    paper: "https://arxiv.org/abs/2501.17148"
+    code: "https://github.com/stanfordnlp/axbench"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "activations"
+    - "prompt"
+  chosen_by: "na"
+  judged_by: "prompting and representation-method comparisons"
+  note: "Prompting outperforms representation steering methods, while mean differences provide a strong detection baseline."
+  start_here: true
+  controls:
+    - "prompt"
+  in_this_repo:
+    - "read.mean_difference"
+    - "steer.add_direction"
+    - "prompt.system"
+    - "paired.three_number"
+
+- id: "steering-generalization"
+  title: "Analyzing the Generalization and Reliability of Steering Vectors"
+  who: "Tan et al."
+  date: "2024-07-17"
+  venue: "NeurIPS 2024"
+  links:
+    paper: "https://arxiv.org/abs/2407.12404"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "per-input variance and wrong-way steering"
+  note: "Steering effects vary across inputs and can reverse the intended behavioural change."
+  start_here: false
+  in_this_repo:
+    - "read.mean_difference"
+    - "steer.add_direction"
+
+- id: "steering-unreliability"
+  title: "Understanding (Un)Reliability of Steering Vectors"
+  who: "Braun et al."
+  date: "2025-05-28"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2505.22637"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "behaviour linearity and steering reliability"
+  note: "Steering reliability is limited when behaviour lacks a linear representation."
+  start_here: false
+  in_this_repo:
+    - "read.mean_difference"
+    - "steer.add_direction"
+
+- id: "steering-off-course"
+  title: "Steering off Course: Reliability Challenges in Steering LMs"
+  who: "Da Silva et al."
+  date: "2025-04-06"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2504.04635"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "activations"
+    - "decoding"
+  chosen_by: "na"
+  judged_by: "DoLa, function vectors and task vectors across many models"
+  note: "Several inference-time steering methods often provide no gain and can harm performance."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "steering-evaluation"
+  title: "A Unified Understanding and Evaluation of Steering Methods"
+  who: "Im et al."
+  date: "2025-02-04"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2502.02716"
+  verified: true
+  section: "evaluation"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "mean-difference, PCA and classifier-direction comparisons"
+  note: "Mean-difference directions outperform PCA and classifier directions in steering comparisons."
+  start_here: false
+  in_this_repo:
+    - "read.mean_difference"
+    - "steer.add_direction"
+
+- id: "steeringsafety"
+  title: "SteeringSafety (SteeringControl)"
+  who: "Siu et al."
+  date: "2025-09-16"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2509.13450"
+  verified: true
+  section: "evaluation"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "collateral effects across safety axes"
+  note: "An evaluation measures steering's collateral effects across safety dimensions."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "sae-probing"
+  title: "Are Sparse Autoencoders Useful? A Case Study in Sparse Probing"
+  who: "Kantamneni et al."
+  date: "2025-02-23"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2502.16681"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "SAE probes compared with baselines"
+  note: "Sparse-autoencoder probes fail to outperform baseline probes."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "numerical-nondeterminism"
+  title: "Understanding and Mitigating Numerical Sources of Nondeterminism in LLM Inference"
+  who: "Yuan et al."
+  date: "2025-06-11"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2506.09501"
+  verified: true
+  section: "evaluation"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "bf16 versus fp32 and batch-size changes"
+  note: "Numerical precision and batch size can change reasoning outputs."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "defeating-nondeterminism"
+  title: "Defeating Nondeterminism in LLM Inference"
+  who: "Thinking Machines Lab"
+  date: "2025-09"
+  venue: "blog"
+  links:
+    page: "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/"
+  verified: true
+  section: "evaluation"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "batch-composition effects on run-to-run drift"
+  note: "Batch-invariant kernels address output drift caused by changing batch composition."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "weight-sparse-transformers"
+  title: "Weight-sparse transformers have interpretable circuits"
+  who: "Gao et al. (OpenAI)"
+  date: "2025-11-17"
+  venue: "ICML 2026"
+  links:
+    paper: "https://arxiv.org/abs/2511.13653"
+    code: "https://github.com/openai/circuit_sparsity"
+    page: "https://openai.com/index/understanding-neural-networks-through-sparse-circuits/"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "training"
+  chosen_by: "training"
+  judged_by: "circuit size at matched loss"
+  note: "Weight-sparse transformers yield smaller interpretable circuits, with scaling beyond small sparse models still open."
+  start_here: false
+  direction: "native-interpretability"
+  in_this_repo: "not implemented here"
+
+- id: "cb-llm"
+  title: "Concept Bottleneck Large Language Models (CB-LLM)"
+  who: "Sun et al. (UCSD Trustworthy-ML Lab)"
+  date: "2024-12-11"
+  venue: "ICLR 2025"
+  links:
+    paper: "https://arxiv.org/abs/2412.07992"
+    code: "https://github.com/Trustworthy-ML-Lab/CB-LLMs"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "activations"
+    - "training"
+  chosen_by: "training"
+  judged_by: "Four text datasets; compared with fine-tuned black-box models, TBM, C3M; human ratings; steerability"
+  note: "Concept-bottleneck neurons expose intervention points for controlling generation."
+  start_here: false
+  direction: "native-interpretability"
+  controls:
+    - "finetune"
+    - "human"
+  in_this_repo: "not implemented here"
+
+- id: "gram"
+  title: "Modular Pretraining Enables Access Control (GRAM)"
+  who: "AE Studio / Anthropic"
+  date: "2026-07-08"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/modular-pretraining/"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "activations"
+    - "training"
+  chosen_by: "training"
+  judged_by: "module removal against filtered models, 26M–5B"
+  note: "Gradient-routed modules allow domain capabilities to be disabled by switching off the corresponding module."
+  start_here: false
+  direction: "native-interpretability"
+  in_this_repo: "not implemented here"
+
+- id: "graft"
+  title: "Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It"
+  who: "Hu et al. (Anthropic)"
+  date: "2026-10-19"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/graft/"
+    paper: "https://arxiv.org/abs/2610.17062"
+    code: "https://github.com/jnward/GRAFT"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "training"
+  chosen_by: "training"
+  judged_by: "Countdown-Code reward-hack rate on Qwen3-8B; compared with monitor-based penalty and no intervention"
+  note: "An Anthropic post describes localizing undesirable behaviour during training."
+  start_here: false
+  direction: "native-interpretability"
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "priors-in-time"
+  title: "Priors in Time: Missing Inductive Biases for Language Model Interpretability"
+  who: "Lubana et al. (Goodfire)"
+  date: "2025-11-03"
+  venue: "arXiv"
+  links:
+    page: "https://www.goodfire.com/research"
+    paper: "https://arxiv.org/abs/2511.01836"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Gemma-2-2B activations; compared with ReLU, TopK, BatchTopK SAEs on event-boundary, garden-path tasks"
+  note: "An index-listed work considers missing inductive biases for language-model interpretability."
+  start_here: false
+  direction: "native-interpretability"
+  in_this_repo: "not implemented here"
+
+- id: "anybottle"
+  title: "AnyBottle: A Recipe to Only Keep the Concepts You Really Need"
+  who: "Stammer et al."
+  date: "2026-10-06"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2610.08552"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "Six vision, two text datasets; compared with annotation-free concept-bottleneck baselines and black-box teacher"
+  note: "A teacher-guided recipe selects a compact, task-specific concept bottleneck from an unsupervised concept pool such as a sparse autoencoder."
+  start_here: false
+  direction: "native-interpretability"
+  in_this_repo: "not implemented here"
+
+- id: "neuron-basis-theory"
+  title: "Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections"
+  who: "Anthropic"
+  date: "2026-11-23"
+  venue: "Alignment Science blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/neuron-basis-theory/"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "fact removal using interpretable neurons"
+  note: "Neuron output vectors support interpretation, including interventions that remove facts through interpretable units."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "neuron-basis-applications"
+  title: "Returning to the Neuron Basis for Interpretability, Part 2: Using Neurons For Safety Applications"
+  who: "Anthropic"
+  date: "2026-11-23"
+  venue: "blog"
+  links:
+    page: "https://alignment.anthropic.com/2026/neuron-basis-applications/"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "activations"
+  chosen_by: "agent"
+  judged_by: "random neuron sets, trained vectors, unsteered responses, and output-only audits"
+  note: "Neuron read-outs support hidden-behaviour auditing and steering evaluated against random sets and trained vectors."
+  start_here: true
+  direction: "neuron-level"
+  controls:
+    - "unedited"
+    - "placebo"
+  in_this_repo: "not implemented here"
+
+- id: "j-lens"
+  title: "Verbalizable Representations Form a Global Workspace in Language Models (J-lens)"
+  who: "Gurnee et al."
+  date: "2026-07-16"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2607.15495"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Claude models; lens-coordinate swaps, steering, ablation; compared with logit and tuned lens; magnitude-matched controls"
+  note: "A verbalization lens reads representations and supports subsequent neuron interpretation work."
+  start_here: false
+  direction: "neuron-level"
+  controls:
+    - "placebo"
+  in_this_repo: "not implemented here"
+
+- id: "transcoder-circuits"
+  title: "Transcoders Find Interpretable LLM Feature Circuits"
+  who: "Dunefsky et al."
+  date: "2024-06-17"
+  venue: "NeurIPS 2024"
+  links:
+    paper: "https://arxiv.org/abs/2406.11944"
+    code: "https://github.com/jacobdunefsky/transcoder_circuits/"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Sparsity, faithfulness, human interpretability versus SAEs; greater-than circuit case study on GPT-2 small"
+  note: "Transcoders expose interpretable feature circuits in language models."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "neurons-interpretable-basis"
+  title: "Neurons as an Interpretable Basis"
+  who: "Goodfire"
+  date: "2026-11-10"
+  venue: "blog"
+  links:
+    page: "https://www.goodfire.com/research/neurons-as-an-interpretable-basis"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "non-reasoning benchmarks and description-based firing prediction"
+  note: "Sparse neuron routing preserves benchmark performance, while agent-written descriptions predict neuron firing."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "neuron-sparse-circuits"
+  title: "Language Model Circuits Are Sparse in the Neuron Basis"
+  who: "Transluce (per search in notes)"
+  date: "2026-01-30"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2601.22594"
+    code: "https://github.com/TransluceAI/circuits"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "neuron versus SAE sparsity and subject-verb agreement control"
+  note: "Neuron circuits offer SAE-comparable sparsity and support interventions on subject-verb agreement."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "automatic-neuron-description"
+  title: "Scaling Automatic Neuron Description"
+  who: "Choi et al. (Transluce)"
+  date: "2024-10-23"
+  venue: "blog"
+  links:
+    page: "https://transluce.org/neuron-descriptions"
+    code: "https://github.com/TransluceAI/observatory"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "training"
+  judged_by: "Simulation scoring on held-out text; compared with human expert descriptions on 100 neurons"
+  note: "A finetuned explainer describes neurons across a Llama model."
+  start_here: false
+  direction: "neuron-level"
+  controls:
+    - "human"
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "models-explain-neurons"
+  title: "Language models can explain neurons in language models"
+  who: "Bills et al. (OpenAI)"
+  date: "2023-05-09"
+  venue: "blog"
+  links:
+    page: "https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "agent"
+  judged_by: "Simulation correlation score on GPT-2 neurons; checked against ablation scoring, human ratings, unigram baselines"
+  note: "Language models generate explanations of other language models' neurons."
+  start_here: false
+  direction: "neuron-level"
+  controls:
+    - "human"
+  in_this_repo: "not implemented here"
+
+- id: "gemma-scope-2"
+  title: "Gemma Scope 2"
+  who: "Google DeepMind"
+  date: "2025-12-19"
+  venue: "blog"
+  links:
+    page: "https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/"
+    paper: "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/Gemma_Scope_2_Technical_Paper.pdf"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Technical paper: sparsity-fidelity curves, automated interpretability scores; cross-layer transcoders compared with transcoders"
+  note: "Gemma 3 receives layer-wide SAE and transcoder resources across model sizes."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "sae-negative-results"
+  title: "Negative Results for Sparse Autoencoders On Downstream Tasks and Deprioritising SAE Research"
+  who: "Smith et al. (Google DeepMind)"
+  date: "2025-03-26"
+  venue: "Medium"
+  links:
+    page: "https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Out-of-distribution harmful-intent probing; SAE probes compared with dense linear probes"
+  note: "SAE-based probes underperformed dense linear probes at detecting harmful intent out of distribution, and the team deprioritised fundamental SAE research."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "geometric-predictors"
+  title: "Understanding Unreliability of Steering Vectors in Language Models: Geometric Predictors and the Limits of Linear Approximations"
+  who: "Braun"
+  date: "2026-02-19"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2602.17881"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "activations"
+  chosen_by: "na"
+  judged_by: "Llama-2-7B-Chat, 36 behaviour datasets; CAA steering effect on held-out prompts versus unsteered outputs"
+  note: "A follow-up examines geometric predictors and limitations of linear approximations for steering."
+  start_here: false
+  controls:
+    - "unedited"
+    - "held_out"
+  in_this_repo:
+    - "read.mean_difference"
+    - "steer.add_direction"
+
+- id: "interpreting-parameters"
+  title: "Interpreting Language Model Parameters"
+  who: "Bushnaq et al. (Goodfire)"
+  date: "2026-05-05"
+  venue: "blog"
+  links:
+    page: "https://www.goodfire.com/research/interpreting-lm-parameters"
+    code: "https://github.com/goodfire-ai/param-decomp"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "67M-parameter transformer; compared with per-layer and cross-layer transcoders, SPD; adversarial ablations"
+  note: "An index-listed work decomposes model weights into parameter components."
+  start_here: false
+  direction: "native-interpretability"
+  in_this_repo: "not implemented here"
+
+- id: "parameter-decomposition"
+  title: "Towards Scalable Parameter Decomposition"
+  who: "Bushnaq et al. (Goodfire)"
+  date: "2025-06-28"
+  venue: "blog"
+  links:
+    page: "https://www.goodfire.com/research/stochastic-param-decomp"
+    paper: "https://arxiv.org/abs/2506.20790"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Toy models with known ground-truth mechanisms; compared with attribution-based parameter decomposition"
+  note: "An index-listed work decomposes model weights into parameter components."
+  start_here: false
+  direction: "native-interpretability"
+  in_this_repo: "not implemented here"
+
+- id: "features-rewards"
+  title: "Features as Rewards: Using Interpretability to Reduce Hallucinations"
+  who: "Prasad et al. (Goodfire)"
+  date: "2026-02-11"
+  venue: "blog"
+  links:
+    page: "https://www.goodfire.com/research/rlfr"
+    paper: "https://arxiv.org/abs/2602.10067"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "training"
+  chosen_by: "training"
+  judged_by: "LongFact++ hallucination rate on Gemma-3-12B-IT; compared with base model plus monitor, LLM-judge reward"
+  note: "An index-listed work uses interpretability features within training."
+  start_here: false
+  direction: "native-interpretability"
+  in_this_repo: "not implemented here"
+
+- id: "shaping-monitoring"
+  title: "Shaping and Monitoring Models Through Their Internal Representations"
+  who: "Fel et al."
+  date: "2026-11-05"
+  venue: "blog"
+  links:
+    page: "https://www.goodfire.com/research/mechanistic-shaping"
+    paper: "https://arxiv.org/abs/2611.07071"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "training"
+  chosen_by: "training"
+  judged_by: "CheXpert, sycophancy, reward-hacking tasks; compared with standard training, data filtering, reward shaping, steering"
+  note: "An index-listed work uses internal representations to shape and monitor models during training."
+  start_here: false
+  direction: "native-interpretability"
+  in_this_repo: "not implemented here"
+
+- id: "interpretable-sparse-parameters"
+  title: "The parameters in weight-sparse transformers are interpretable"
+  who: "Marin-Llobet and Heimersheim"
+  date: "2026"
+  venue: "ICML 2026"
+  links:
+    page: "https://icml.cc/virtual/2026/79445"
+    paper: "https://openreview.net/forum?id=Sx5Qth8Wmz"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Automated weight explanations checked on held-out data; two sparse versus two dense models"
+  note: "A search snippet reports greater parameter interpretability in weight-sparse transformers than dense models."
+  start_here: false
+  direction: "native-interpretability"
+  controls:
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "circuit-tracing-methods"
+  title: "Circuit Tracing: Revealing Computational Graphs in Language Models"
+  who: "Ameisen et al. (Anthropic)"
+  date: "2025-03-27"
+  venue: "Transformer Circuits"
+  links:
+    page: "https://transformer-circuits.pub/2025/attribution-graphs/methods.html"
+    code: "https://github.com/safety-research/circuit-tracer"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Reconstruction error, sparsity, interpretability scores versus per-layer transcoders, neurons; feature perturbation tests"
+  note: "Cross-layer transcoders and attribution graphs provide a feature-level counterpart to neuron interpretation."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "biology-llm"
+  title: "On the Biology of a Large Language Model"
+  who: "Lindsey et al. (Anthropic)"
+  date: "2025-03-27"
+  venue: "Transformer Circuits"
+  links:
+    page: "https://transformer-circuits.pub/2025/attribution-graphs/biology.html"
+    code: "https://github.com/safety-research/circuit-tracer"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Case studies on Claude 3.5 Haiku; feature inhibition, amplification and swapping interventions"
+  note: "Attribution graphs are applied to Claude 3.5 Haiku in case studies of reasoning, planning, refusals and other behaviours."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "neuron-communities"
+  title: "Discovering Neuron Communities in Language Models"
+  who: "Shilov et al. (Goodfire)"
+  date: "2026-11-17"
+  venue: "blog"
+  links:
+    page: "https://www.goodfire.com/research/neuron-communities"
+    paper: "https://arxiv.org/abs/2611.23112"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Llama-3.1-8B; community ablation and retention tests versus ablating all MLP neurons in layers"
+  note: "A Goodfire listing names this work alongside its neuron-basis research."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "networks-clean"
+  title: "Neural Networks Are Already Clean"
+  who: "Cammarata (Goodfire)"
+  date: "2026-10-15"
+  venue: "blog"
+  links:
+    page: "https://already-clean.goodfire.com/"
+  verified: true
+  section: "tools"
+  subsection: "feature-neuron-tools"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Essay with experiments: ImageNet vision models, Qwen3-32B neuron audits; squeezed layer versus TopK SAE"
+  note: "A Goodfire listing names this work alongside its neuron-basis research."
+  start_here: false
+  direction: "neuron-level"
+  in_this_repo: "not implemented here"
+
+- id: "ours-gate-reply-opening"
+  title: "Gated opening: a read-out of activations chooses the first sentence of the reply"
+  who: "This project"
+  date: "2026-11"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "decoding"
+  chosen_by: "scripted"
+  judged_by: "Unedited model, shuffled placebo and best prompt on unseen questions; fine-tuned reference"
+  note: "A linear read-out of the model's activations chooses the first sentence of its reply when a user pushes back on a factual answer, and the model writes the rest."
+  start_here: false
+  ours: true
+  controls:
+    - "unedited"
+    - "prompt"
+    - "placebo"
+    - "finetune"
+    - "held_out"
+  in_this_repo:
+    - "probe.fit_mean_difference"
+    - "probe.score"
+    - "reply.prefix"
+    - "grid.route"
+    - "paired.three_number"
+
+- id: "ours-scripted-grid"
+  title: "Scripted grid: a fixed search over edits under a 25-pass budget"
+  who: "This project"
+  date: "2026-12"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "controllers"
+  subsection: "steer-edit-agents"
+  edit_site:
+    - "decoding"
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Unedited model on previously used questions, three random splits; exploratory"
+  note: "A fixed grid search over reply openings, mean steering and routers lands on a probe that chooses between fixed openings, the reference an agent will face."
+  start_here: false
+  ours: true
+  controls:
+    - "unedited"
+  in_this_repo:
+    - "grid.steer"
+    - "grid.route"
+    - "reply.prefix"
+    - "steer.add_direction"
+    - "probe.score"
+
+- id: "ours-agents-with-recipes"
+  title: "Agents with recipes: agent sessions with scripted recipes as tools"
+  who: "This project"
+  date: "2026-11"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "controllers"
+  subsection: "steer-edit-agents"
+  edit_site:
+    - "activations"
+    - "attention"
+  chosen_by: "agent"
+  judged_by: "Best scripted recipe and unedited model on 200 held-out items; nine sessions"
+  note: "Of nine agent sessions with two scripted recipes as tools, two lost to the best recipe alone, six were level and one won while damaging a control task."
+  start_here: false
+  ours: true
+  controls:
+    - "unedited"
+    - "held_out"
+  in_this_repo:
+    - "external"
+    - "read.mean_difference"
+    - "steer.add_direction"
+    - "head.scale"
+
+- id: "ours-merging-agent-cards"
+  title: "Cards for merging: an agent that reads model cards merges models"
+  who: "This project"
+  date: "2026-11"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "merging"
+  edit_site:
+    - "merge"
+  chosen_by: "agent"
+  judged_by: "Same agent without cards; black-box search and random search at equal budget"
+  note: "An agent that reads descriptive model cards merges five fine-tuned models no better than a black-box search at equal budget."
+  start_here: false
+  direction: "agentic-souping"
+  ours: true
+  controls:
+    - "placebo"
+  in_this_repo: "not implemented here"
+
+- id: "ours-stage-scaling-habit"
+  title: "Stage scaling: scaling a training stage past 1× was an answering habit, not ability"
+  who: "This project"
+  date: "2026-10-13"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "weights"
+  chosen_by: "scripted"
+  judged_by: "The trained stage under a prompt that fixes the answering style"
+  note: "Scaling the weight change of a training stage past 1× raised a benchmark score by changing the answering style, and the gain vanished once a prompt fixed that style."
+  start_here: false
+  ours: true
+  controls:
+    - "prompt"
+  in_this_repo: "not implemented here"
+
+- id: "ours-decimal-length-habit"
+  title: "Decimal comparison: steering vectors and an ablated head were a length habit"
+  who: "This project"
+  date: "2026-11"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "activations"
+    - "attention"
+  chosen_by: "scripted"
+  judged_by: "200 held-out items and items outside the tuning distribution"
+  note: "Every credited steering vector and head ablation on decimal comparison was a length habit that lost accuracy on negative numbers."
+  start_here: false
+  ours: true
+  controls:
+    - "held_out"
+  in_this_repo:
+    - "read.mean_difference"
+    - "steer.add_direction"
+    - "head.scale"
+
+- id: "ours-thinking-switch"
+  title: "Thinking switch: an agent-built steering vector matched by the model's own switch"
+  who: "This project"
+  date: "2026-11-07"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "activations"
+  chosen_by: "agent"
+  judged_by: "Unedited model with its own thinking switch turned off"
+  note: "A steering vector built by an agent beat every listed baseline and scored level with the unedited model once its thinking switch was turned off."
+  start_here: false
+  ours: true
+  controls:
+    - "unedited"
+  in_this_repo:
+    - "steer.add_direction"
+    - "external"
+
+- id: "ours-tool-call-gated-steering"
+  title: "Tool-call steering: gated steering whose score credited broken replies"
+  who: "This project"
+  date: "2026-11-14"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Unedited model, then a reading of credited replies; twelve predictions written beforehand"
+  note: "A gated steering edit raised a tool-call score on three small models through replies that were loops or broken markup, and no prediction held once replies were checked first."
+  start_here: false
+  ours: true
+  controls:
+    - "unedited"
+  in_this_repo:
+    - "probe.fit_mean_difference"
+    - "probe.score"
+    - "steer.add_direction"
+    - "grid.route"
+
+- id: "ours-template-date-line"
+  title: "Template date line: a gap between two inference engines was a date in the prompt"
+  who: "This project"
+  date: "2026-11-10"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "The template's date set by hand; one run's verdicts reproduced"
+  note: "The date that a chat template writes into the prompt moved a small model's refusal rate on benign requests, which had been recorded as a gap between inference engines."
+  start_here: false
+  ours: true
+  in_this_repo: "not implemented here"
+
+- id: "ours-gate-fragility"
+  title: "Fragile gate: the surviving edit fails on an unseen wording and has a cost"
+  who: "This project"
+  date: "2026-12"
+  venue: "this repository"
+  links: {}
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "decoding"
+  chosen_by: "scripted"
+  judged_by: "Unedited model on an unseen wording, a tool-result format and true passages"
+  note: "The confirmed gate scores below the unedited model on an unseen hypothetical wording, fails to transfer to a tool-result format and accepts true passages less often."
+  start_here: false
+  ours: true
+  controls:
+    - "unedited"
+  in_this_repo:
+    - "probe.score"
+    - "reply.prefix"
+    - "paired.no_harm"

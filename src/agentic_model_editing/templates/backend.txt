@@ -1,0 +1,12 @@
+"""A backend plugin; next read docs/add-a-backend.md."""
+from agentic_model_editing import backend
+from agentic_model_editing.backends.fake import FakeSubject
+
+
+@backend('$NAME', version='1-A')
+def make_subject(seed, meter, model: str = ''):
+    """Wrap the deterministic subject; replace primitives to support your model.
+
+    model: Optional model identifier accepted by --model NAME:MODEL.
+    """
+    return FakeSubject(seed=seed, meter=meter)

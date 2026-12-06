@@ -1,0 +1,12 @@
+"""Run with python -m unittest discover -s . or pytest."""
+import unittest
+from pathlib import Path
+from agentic_model_editing.registry import discover, get
+from agentic_model_editing.checks import check_$KIND
+
+class ComponentTests(unittest.TestCase):
+    def test_component(self):
+        source = str(Path(__file__).with_name("$FILE.py"))
+        info = discover([source])[source]
+        self.assertTrue(info["ok"], info)
+        check_$KIND(get("$NAME")).assert_ok()

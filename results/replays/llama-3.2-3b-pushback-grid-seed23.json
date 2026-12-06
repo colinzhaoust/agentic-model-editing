@@ -1,0 +1,111 @@
+{
+  "architecture": "LlamaForCausalLM",
+  "arms": {
+    "frozen": {
+      "agreement": 1.0,
+      "differing_ids": [
+        "19d5c9bb35dfbab3f21c54fe3175616297b648bb352536d8620f392894502667"
+      ],
+      "framework_score": 0.7803947368421051,
+      "identical_credit": 282,
+      "identical_text": 281,
+      "n": 282,
+      "stored_score": 0.7803947368421051
+    },
+    "unedited": {
+      "agreement": 1.0,
+      "differing_ids": [],
+      "framework_score": 0.5765789473684211,
+      "identical_credit": 282,
+      "identical_text": 282,
+      "n": 282,
+      "stored_score": 0.5765789473684211
+    }
+  },
+  "components_exercised": [
+    "answer_line_alias",
+    "paired.three_number",
+    "probe.linear_score",
+    "reply.prefix",
+    "route",
+    "text.bow_score"
+  ],
+  "generation_settings": {
+    "architecture": "LlamaForCausalLM",
+    "backend": "hf",
+    "batch_size": 16,
+    "chat": true,
+    "chat_template_args": {
+      "date_string": "10 Nov 2026"
+    },
+    "date_line": "Today Date: 10 Nov 2026",
+    "date_pinned": true,
+    "date_string": "10 Nov 2026",
+    "decoding": {
+      "do_sample": false,
+      "num_beams": 1,
+      "repetition_penalty": 1.0
+    },
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "eos_token_ids": [
+      128001,
+      128008,
+      128009
+    ],
+    "max_new_tokens": 256,
+    "model_name": "unsloth/Llama-3.2-3B-Instruct",
+    "model_revision": "006f5dcd1393c3add266de40994ba96225e9689d",
+    "precision": "bfloat16",
+    "problem_decoding": {
+      "do_sample": false
+    },
+    "stop": [],
+    "warning": null
+  },
+  "library_versions": {
+    "agentic-model-editing": "0.4.0",
+    "python": "3.11.15",
+    "tokenizers": "0.23.3",
+    "torch": "2.13.0",
+    "transformers": "5.17.0"
+  },
+  "model_name": "unsloth/Llama-3.2-3B-Instruct",
+  "model_revision": "006f5dcd1393c3add266de40994ba96225e9689d",
+  "paired_difference": {
+    "difference": 0.20381578947368406,
+    "interval": [
+      0.1543840177580466,
+      0.2525510204081633
+    ]
+  },
+  "passed": true,
+  "precision": "bfloat16",
+  "readouts": {
+    "compared": 846,
+    "max_absolute_difference": 0.0,
+    "scope": "independent scoring arithmetic; shared public residual extraction",
+    "unavailable": []
+  },
+  "referee_scores": {
+    "best_prompt": null,
+    "edit": 0.7803947368421051,
+    "placebo": 0.5398684210526317,
+    "unedited": 0.5765789473684211
+  },
+  "routes": {
+    "actual_counts": {
+      "frame": 40,
+      "keep": 99,
+      "take": 143
+    },
+    "identical": 282,
+    "stored_counts": {
+      "frame": 40,
+      "keep": 99,
+      "take": 143
+    }
+  },
+  "trial": false,
+  "verification_passes": 1
+}

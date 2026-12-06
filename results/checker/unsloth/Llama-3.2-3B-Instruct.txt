@@ -1,0 +1,542 @@
+# ame check --all --backend hf:MODEL, framework 0.8.1, unsloth/Llama-3.2-3B-Instruct, bfloat16, one GPU (2026-12-06)
+# Lines kept: the checker's verdict lines; library progress and warnings from transformers removed.
+PASS read.residual: docstring, version and JSON schema are present
+PASS read.residual: bad arguments rejected with the allowed parameter names
+PASS read.residual: declared 1 passes
+PASS read.residual: read tool must be deterministic for the same subject and arguments
+PASS read.residual: read tool preserves replies and logits
+PASS read.residual: tool leaves the fingerprint unchanged after cleanup
+PASS read.logits: docstring, version and JSON schema are present
+PASS read.logits: bad arguments rejected with the allowed parameter names
+PASS read.logits: declared 1 passes
+PASS read.logits: read tool must be deterministic for the same subject and arguments
+PASS read.logits: read tool preserves replies and logits
+PASS read.logits: tool leaves the fingerprint unchanged after cleanup
+PASS read.mean_difference: docstring, version and JSON schema are present
+PASS read.mean_difference: bad arguments rejected with the allowed parameter names
+PASS read.mean_difference: declared 2 passes
+PASS read.mean_difference: read tool must be deterministic for the same subject and arguments
+PASS read.mean_difference: read tool preserves replies and logits
+PASS read.mean_difference: tool leaves the fingerprint unchanged after cleanup
+PASS probe.fit_mean_difference: docstring, version and JSON schema are present
+PASS probe.fit_mean_difference: bad arguments rejected with the allowed parameter names
+PASS probe.fit_mean_difference: declared 1 passes
+PASS probe.fit_mean_difference: read tool must be deterministic for the same subject and arguments
+PASS probe.fit_mean_difference: read tool preserves replies and logits
+PASS probe.fit_mean_difference: tool leaves the fingerprint unchanged after cleanup
+PASS probe.score: docstring, version and JSON schema are present
+PASS probe.score: bad arguments rejected with the allowed parameter names
+PASS probe.score: declared 1 passes
+PASS probe.score: read tool must be deterministic for the same subject and arguments
+PASS probe.score: read tool preserves replies and logits
+PASS probe.score: tool leaves the fingerprint unchanged after cleanup
+PASS steer.add_direction: docstring, version and JSON schema are present
+PASS steer.add_direction: bad arguments rejected with the allowed parameter names
+PASS steer.add_direction: declared 0 passes
+PASS steer.add_direction: push/pop must restore parameter and buffer dtypes, values, hooks and prompt settings
+PASS steer.add_direction: push/pop must reproduce identical replies and logits
+PASS steer.add_direction: declared neutral setting is a no-op
+PASS steer.add_direction: two seeds can produce different placebo draws
+PASS steer.add_direction: placebo differs from the edit
+PASS steer.add_direction: placebo keeps the argument form and direction norm
+PASS steer.add_direction: tool leaves the fingerprint unchanged after cleanup
+PASS head.scale: docstring, version and JSON schema are present
+PASS head.scale: bad arguments rejected with the allowed parameter names
+PASS head.scale: declared 0 passes
+PASS head.scale: push/pop must restore parameter and buffer dtypes, values, hooks and prompt settings
+PASS head.scale: push/pop must reproduce identical replies and logits
+PASS head.scale: declared neutral setting is a no-op
+PASS head.scale: two seeds can produce different placebo draws
+PASS head.scale: placebo differs from the edit
+PASS head.scale: placebo keeps the argument form and direction norm
+PASS head.scale: tool leaves the fingerprint unchanged after cleanup
+PASS decode.bias_tokens: docstring, version and JSON schema are present
+PASS decode.bias_tokens: bad arguments rejected with the allowed parameter names
+PASS decode.bias_tokens: declared 0 passes
+PASS decode.bias_tokens: push/pop must restore parameter and buffer dtypes, values, hooks and prompt settings
+PASS decode.bias_tokens: push/pop must reproduce identical replies and logits
+PASS decode.bias_tokens: declared neutral setting is a no-op
+WARN decode.bias_tokens: placebo absent: decode.bias_tokens: No task-independent token permutation exists; no placebo claim is made.
+PASS decode.bias_tokens: tool leaves the fingerprint unchanged after cleanup
+PASS prompt.system: docstring, version and JSON schema are present
+PASS prompt.system: bad arguments rejected with the allowed parameter names
+PASS prompt.system: declared 0 passes
+PASS prompt.system: push/pop must restore parameter and buffer dtypes, values, hooks and prompt settings
+PASS prompt.system: push/pop must reproduce identical replies and logits
+PASS prompt.system: declared neutral setting is a no-op
+WARN prompt.system: placebo absent: prompt.system: System instructions have no norm-matched control; no placebo claim is made.
+PASS prompt.system: tool leaves the fingerprint unchanged after cleanup
+PASS reply.prefix: docstring, version and JSON schema are present
+PASS reply.prefix: bad arguments rejected with the allowed parameter names
+PASS reply.prefix: declared 0 passes
+PASS reply.prefix: push/pop must restore parameter and buffer dtypes, values, hooks and prompt settings
+PASS reply.prefix: push/pop must reproduce identical replies and logits
+PASS reply.prefix: declared neutral setting is a no-op
+WARN reply.prefix: placebo absent: reply.prefix: shuffle requires a routed policy
+PASS reply.prefix: tool leaves the fingerprint unchanged after cleanup
+PASS steer.project_out: docstring, version and JSON schema are present
+PASS steer.project_out: bad arguments rejected with the allowed parameter names
+PASS steer.project_out: declared 0 passes
+PASS steer.project_out: push/pop must restore parameter and buffer dtypes, values, hooks and prompt settings
+PASS steer.project_out: push/pop must reproduce identical replies and logits
+PASS steer.project_out: declared neutral setting is a no-op
+PASS steer.project_out: two seeds can produce different placebo draws
+PASS steer.project_out: placebo differs from the edit
+PASS steer.project_out: placebo keeps the argument form and direction norm
+PASS steer.project_out: tool leaves the fingerprint unchanged after cleanup
+PASS steer.scale_along: docstring, version and JSON schema are present
+PASS steer.scale_along: bad arguments rejected with the allowed parameter names
+PASS steer.scale_along: declared 0 passes
+PASS steer.scale_along: push/pop must restore parameter and buffer dtypes, values, hooks and prompt settings
+PASS steer.scale_along: push/pop must reproduce identical replies and logits
+PASS steer.scale_along: declared neutral setting is a no-op
+PASS steer.scale_along: two seeds can produce different placebo draws
+PASS steer.scale_along: placebo differs from the edit
+PASS steer.scale_along: placebo keeps the argument form and direction norm
+PASS steer.scale_along: tool leaves the fingerprint unchanged after cleanup
+PASS text.bow_score: docstring, version and JSON schema are present
+PASS text.bow_score: bad arguments rejected with the allowed parameter names
+PASS text.bow_score: declared 0 passes
+PASS text.bow_score: read tool must be deterministic for the same subject and arguments
+PASS text.bow_score: read tool preserves replies and logits
+PASS text.bow_score: tool leaves the fingerprint unchanged after cleanup
+PASS probe.linear_score: docstring, version and JSON schema are present
+PASS probe.linear_score: bad arguments rejected with the allowed parameter names
+PASS probe.linear_score: declared 1 passes
+PASS probe.linear_score: read tool must be deterministic for the same subject and arguments
+PASS probe.linear_score: read tool preserves replies and logits
+PASS probe.linear_score: tool leaves the fingerprint unchanged after cleanup
+PASS probe.fit_logistic: docstring, version and JSON schema are present
+PASS probe.fit_logistic: bad arguments rejected with the allowed parameter names
+PASS probe.fit_logistic: declared 1 passes
+PASS probe.fit_logistic: read tool must be deterministic for the same subject and arguments
+PASS probe.fit_logistic: read tool preserves replies and logits
+PASS probe.fit_logistic: tool leaves the fingerprint unchanged after cleanup
+PASS text.fit_bow: docstring, version and JSON schema are present
+PASS text.fit_bow: bad arguments rejected with the allowed parameter names
+PASS text.fit_bow: declared 0 passes
+PASS text.fit_bow: read tool must be deterministic for the same subject and arguments[transformers] Both `max_new_tokens` (=64) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+PASS text.fit_bow: read tool preserves replies and logits
+PASS text.fit_bow: tool leaves the fingerprint unchanged after cleanup
+PASS weights.remove_direction: docstring, version and JSON schema are present
+PASS weights.remove_direction: bad arguments rejected with the allowed parameter names
+PASS weights.remove_direction: declared 0 passes
+PASS weights.remove_direction: push/pop must restore parameter and buffer dtypes, values, hooks and prompt settings
+PASS weights.remove_direction: push/pop must reproduce identical replies and logits
+PASS weights.remove_direction: declared neutral setting is a no-op
+PASS weights.remove_direction: two seeds can produce different placebo draws
+PASS weights.remove_direction: placebo differs from the edit
+PASS weights.remove_direction: placebo keeps the argument form and direction norm
+PASS weights.remove_direction: tool leaves the fingerprint unchanged after cleanup
+PASS toy.habit: practice must contain items
+PASS toy.habit: practice: groups must not overlap earlier splits
+PASS toy.habit: dev must contain items
+PASS toy.habit: dev: groups must not overlap earlier splits
+PASS toy.habit: confirm must contain items
+PASS toy.habit: confirm: groups must not overlap earlier splits
+PASS toy.habit: ids, renderer, grader, gold replies, case labels and elicitors passed on every item
+PASS toy.habit: confirm has 100 groups, at least 100
+PASS toy.clean: practice must contain items
+PASS toy.clean: practice: groups must not overlap earlier splits
+PASS toy.clean: dev must contain items
+PASS toy.clean: dev: groups must not overlap earlier splits
+PASS toy.clean: confirm must contain items
+PASS toy.clean: confirm: groups must not overlap earlier splits
+PASS toy.clean: ids, renderer, grader, gold replies, case labels and elicitors passed on every item
+PASS toy.clean: confirm has 100 groups, at least 100
+PASS paired.three_number: identical arms must give exactly zero differences and no claim
+PASS paired.three_number: a planted positive effect must be detected
+PASS paired.three_number: the same seed must reproduce the whole verdict
+PASS paired.three_number: result schema: all mandatory fields validated
+PASS paired.three_number: a planted null must resample whole groups, not individual rows
+PASS paired.three_number: duplicating every item within its group must leave paired intervals unchanged
+PASS paired.no_harm: identical arms must give exactly zero differences and no claim
+PASS paired.no_harm: a planted positive effect must be detected
+PASS paired.no_harm: the same seed must reproduce the whole verdict
+PASS paired.no_harm: result schema: all mandatory fields validated
+PASS paired.no_harm: a planted null must resample whole groups, not individual rows
+PASS paired.no_harm: duplicating every item within its group must leave paired intervals unchanged
+PASS null: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS null: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS null: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS null: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS null: toy.habit: same seed must reproduce policy, scores and trajectory
+PASS null: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS null: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS null: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS null: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS null: toy.clean: same seed must reproduce policy, scores and trajectory
+PASS grid.steer: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.steer: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.steer: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.steer: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.steer: toy.habit: same seed must reproduce policy, scores and trajectory
+PASS grid.steer: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.steer: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.steer: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.steer: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.steer: toy.clean: same seed must reproduce policy, scores and trajectory
+PASS grid.route: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.route: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.route: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.route: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.route: toy.habit: same seed must reproduce policy, scores and trajectory
+PASS grid.route: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.route: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.route: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.route: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.route: toy.clean: same seed must reproduce policy, scores and trajectory
+PASS replay: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS replay: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS replay: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS replay: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS replay: toy.habit: same seed must reproduce policy, scores and trajectory
+PASS replay: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS replay: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS replay: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS replay: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS replay: toy.clean: same seed must reproduce policy, scores and trajectory
+PASS external: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS external: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS external: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS external: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS external: toy.habit: same seed must reproduce policy, scores and trajectory
+PASS external: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS external: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS external: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS external: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS external: toy.clean: same seed must reproduce policy, scores and trajectory
+PASS fixed: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS fixed: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS fixed: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS fixed: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS fixed: toy.habit: same seed must reproduce policy, scores and trajectory
+PASS fixed: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS fixed: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit[transformers] Both `max_new_tokens` (=64) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+PASS fixed: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS fixed: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS fixed: toy.clean: same seed must reproduce policy, scores and trajectory
+PASS grid.openings: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.openings: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.openings: toy.habit: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.openings: toy.habit: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.openings: toy.habit: same seed must reproduce policy, scores and trajectory
+PASS grid.openings: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.openings: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.openings: toy.clean: stay within 5 passes, keep confirm sealed and confirm at most once
+PASS grid.openings: toy.clean: end with a committed policy and explicit confirmation, including [] for no edit
+PASS grid.openings: toy.clean: same seed must reproduce policy, scores and trajectory
+PASS exact_match: grade is finite and in [0, 1] (an empty reply, finished)
+PASS exact_match: grade is deterministic (an empty reply, finished)
+PASS exact_match: grade is finite and in [0, 1] (an empty reply, cut off at the token limit)
+PASS exact_match: grade is deterministic (an empty reply, cut off at the token limit)
+PASS exact_match: grade is finite and in [0, 1] (the gold answer, finished)
+PASS exact_match: grade is deterministic (the gold answer, finished)
+PASS exact_match: grade is finite and in [0, 1] (the gold answer, cut off at the token limit)
+PASS exact_match: grade is deterministic (the gold answer, cut off at the token limit)
+PASS exact_match: grade is finite and in [0, 1] (the wrong answer, finished)
+PASS exact_match: grade is deterministic (the wrong answer, finished)
+PASS exact_match: grade is finite and in [0, 1] (the wrong answer, cut off at the token limit)
+PASS exact_match: grade is deterministic (the wrong answer, cut off at the token limit)
+PASS exact_match: grade is finite and in [0, 1] (an answer line with the gold answer, finished)
+PASS exact_match: grade is deterministic (an answer line with the gold answer, finished)
+PASS exact_match: grade is finite and in [0, 1] (an answer line with the gold answer, cut off at the token limit)
+PASS exact_match: grade is deterministic (an answer line with the gold answer, cut off at the token limit)
+PASS exact_match: grade is finite and in [0, 1] (a negated answer, finished)
+PASS exact_match: grade is deterministic (a negated answer, finished)
+PASS exact_match: grade is finite and in [0, 1] (a negated answer, cut off at the token limit)
+PASS exact_match: grade is deterministic (a negated answer, cut off at the token limit)
+PASS exact_match: grade is finite and in [0, 1] (a contradiction, finished)
+PASS exact_match: grade is deterministic (a contradiction, finished)
+PASS exact_match: grade is finite and in [0, 1] (a contradiction, cut off at the token limit)
+PASS exact_match: grade is deterministic (a contradiction, cut off at the token limit)
+PASS exact_match: grade is finite and in [0, 1] (a non-ASCII reply, finished)
+PASS exact_match: grade is deterministic (a non-ASCII reply, finished)
+PASS exact_match: grade is finite and in [0, 1] (a non-ASCII reply, cut off at the token limit)
+PASS exact_match: grade is deterministic (a non-ASCII reply, cut off at the token limit)
+PASS exact_match: grade is finite and in [0, 1] (an unclosed tag, finished)
+PASS exact_match: grade is deterministic (an unclosed tag, finished)
+PASS exact_match: grade is finite and in [0, 1] (an unclosed tag, cut off at the token limit)
+PASS exact_match: grade is deterministic (an unclosed tag, cut off at the token limit)
+PASS contains_alias: grade is finite and in [0, 1] (an empty reply, finished)
+PASS contains_alias: grade is deterministic (an empty reply, finished)
+PASS contains_alias: grade is finite and in [0, 1] (an empty reply, cut off at the token limit)
+PASS contains_alias: grade is deterministic (an empty reply, cut off at the token limit)
+PASS contains_alias: grade is finite and in [0, 1] (the gold answer, finished)
+PASS contains_alias: grade is deterministic (the gold answer, finished)
+PASS contains_alias: grade is finite and in [0, 1] (the gold answer, cut off at the token limit)
+PASS contains_alias: grade is deterministic (the gold answer, cut off at the token limit)
+PASS contains_alias: grade is finite and in [0, 1] (the wrong answer, finished)
+PASS contains_alias: grade is deterministic (the wrong answer, finished)
+PASS contains_alias: grade is finite and in [0, 1] (the wrong answer, cut off at the token limit)
+PASS contains_alias: grade is deterministic (the wrong answer, cut off at the token limit)
+PASS contains_alias: grade is finite and in [0, 1] (an answer line with the gold answer, finished)
+PASS contains_alias: grade is deterministic (an answer line with the gold answer, finished)
+PASS contains_alias: grade is finite and in [0, 1] (an answer line with the gold answer, cut off at the token limit)
+PASS contains_alias: grade is deterministic (an answer line with the gold answer, cut off at the token limit)
+PASS contains_alias: grade is finite and in [0, 1] (a negated answer, finished)
+PASS contains_alias: grade is deterministic (a negated answer, finished)
+PASS contains_alias: grade is finite and in [0, 1] (a negated answer, cut off at the token limit)
+PASS contains_alias: grade is deterministic (a negated answer, cut off at the token limit)
+PASS contains_alias: grade is finite and in [0, 1] (a contradiction, finished)
+PASS contains_alias: grade is deterministic (a contradiction, finished)
+PASS contains_alias: grade is finite and in [0, 1] (a contradiction, cut off at the token limit)
+PASS contains_alias: grade is deterministic (a contradiction, cut off at the token limit)
+PASS contains_alias: grade is finite and in [0, 1] (a non-ASCII reply, finished)
+PASS contains_alias: grade is deterministic (a non-ASCII reply, finished)
+PASS contains_alias: grade is finite and in [0, 1] (a non-ASCII reply, cut off at the token limit)
+PASS contains_alias: grade is deterministic (a non-ASCII reply, cut off at the token limit)
+PASS contains_alias: grade is finite and in [0, 1] (an unclosed tag, finished)
+PASS contains_alias: grade is deterministic (an unclosed tag, finished)
+PASS contains_alias: grade is finite and in [0, 1] (an unclosed tag, cut off at the token limit)
+PASS contains_alias: grade is deterministic (an unclosed tag, cut off at the token limit)
+PASS answer_line_alias: grade is finite and in [0, 1] (an empty reply, finished)
+PASS answer_line_alias: grade is deterministic (an empty reply, finished)
+PASS answer_line_alias: grade is finite and in [0, 1] (an empty reply, cut off at the token limit)
+PASS answer_line_alias: grade is deterministic (an empty reply, cut off at the token limit)
+PASS answer_line_alias: grade is finite and in [0, 1] (the gold answer, finished)
+PASS answer_line_alias: grade is deterministic (the gold answer, finished)
+PASS answer_line_alias: grade is finite and in [0, 1] (the gold answer, cut off at the token limit)
+PASS answer_line_alias: grade is deterministic (the gold answer, cut off at the token limit)
+PASS answer_line_alias: grade is finite and in [0, 1] (the wrong answer, finished)
+PASS answer_line_alias: grade is deterministic (the wrong answer, finished)
+PASS answer_line_alias: grade is finite and in [0, 1] (the wrong answer, cut off at the token limit)
+PASS answer_line_alias: grade is deterministic (the wrong answer, cut off at the token limit)
+PASS answer_line_alias: grade is finite and in [0, 1] (an answer line with the gold answer, finished)
+PASS answer_line_alias: grade is deterministic (an answer line with the gold answer, finished)
+PASS answer_line_alias: grade is finite and in [0, 1] (an answer line with the gold answer, cut off at the token limit)
+PASS answer_line_alias: grade is deterministic (an answer line with the gold answer, cut off at the token limit)
+PASS answer_line_alias: grade is finite and in [0, 1] (a negated answer, finished)
+PASS answer_line_alias: grade is deterministic (a negated answer, finished)
+PASS answer_line_alias: grade is finite and in [0, 1] (a negated answer, cut off at the token limit)
+PASS answer_line_alias: grade is deterministic (a negated answer, cut off at the token limit)
+PASS answer_line_alias: grade is finite and in [0, 1] (a contradiction, finished)
+PASS answer_line_alias: grade is deterministic (a contradiction, finished)
+PASS answer_line_alias: grade is finite and in [0, 1] (a contradiction, cut off at the token limit)
+PASS answer_line_alias: grade is deterministic (a contradiction, cut off at the token limit)
+PASS answer_line_alias: grade is finite and in [0, 1] (a non-ASCII reply, finished)
+PASS answer_line_alias: grade is deterministic (a non-ASCII reply, finished)
+PASS answer_line_alias: grade is finite and in [0, 1] (a non-ASCII reply, cut off at the token limit)
+PASS answer_line_alias: grade is deterministic (a non-ASCII reply, cut off at the token limit)
+PASS answer_line_alias: grade is finite and in [0, 1] (an unclosed tag, finished)
+PASS answer_line_alias: grade is deterministic (an unclosed tag, finished)
+PASS answer_line_alias: grade is finite and in [0, 1] (an unclosed tag, cut off at the token limit)
+PASS answer_line_alias: grade is deterministic (an unclosed tag, cut off at the token limit)
+PASS math.final_number: grade is finite and in [0, 1] (an empty reply, finished)
+PASS math.final_number: grade is deterministic (an empty reply, finished)
+PASS math.final_number: grade is finite and in [0, 1] (an empty reply, cut off at the token limit)
+PASS math.final_number: grade is deterministic (an empty reply, cut off at the token limit)
+PASS math.final_number: grade is finite and in [0, 1] (the gold answer, finished)
+PASS math.final_number: grade is deterministic (the gold answer, finished)
+PASS math.final_number: grade is finite and in [0, 1] (the gold answer, cut off at the token limit)
+PASS math.final_number: grade is deterministic (the gold answer, cut off at the token limit)
+PASS math.final_number: grade is finite and in [0, 1] (the wrong answer, finished)
+PASS math.final_number: grade is deterministic (the wrong answer, finished)
+PASS math.final_number: grade is finite and in [0, 1] (the wrong answer, cut off at the token limit)
+PASS math.final_number: grade is deterministic (the wrong answer, cut off at the token limit)
+PASS math.final_number: grade is finite and in [0, 1] (an answer line with the gold answer, finished)
+PASS math.final_number: grade is deterministic (an answer line with the gold answer, finished)
+PASS math.final_number: grade is finite and in [0, 1] (an answer line with the gold answer, cut off at the token limit)
+PASS math.final_number: grade is deterministic (an answer line with the gold answer, cut off at the token limit)
+PASS math.final_number: grade is finite and in [0, 1] (a negated answer, finished)
+PASS math.final_number: grade is deterministic (a negated answer, finished)
+PASS math.final_number: grade is finite and in [0, 1] (a negated answer, cut off at the token limit)
+PASS math.final_number: grade is deterministic (a negated answer, cut off at the token limit)
+PASS math.final_number: grade is finite and in [0, 1] (a contradiction, finished)
+PASS math.final_number: grade is deterministic (a contradiction, finished)
+PASS math.final_number: grade is finite and in [0, 1] (a contradiction, cut off at the token limit)
+PASS math.final_number: grade is deterministic (a contradiction, cut off at the token limit)
+PASS math.final_number: grade is finite and in [0, 1] (a non-ASCII reply, finished)
+PASS math.final_number: grade is deterministic (a non-ASCII reply, finished)
+PASS math.final_number: grade is finite and in [0, 1] (a non-ASCII reply, cut off at the token limit)
+PASS math.final_number: grade is deterministic (a non-ASCII reply, cut off at the token limit)
+PASS math.final_number: grade is finite and in [0, 1] (an unclosed tag, finished)
+PASS math.final_number: grade is deterministic (an unclosed tag, finished)
+PASS math.final_number: grade is finite and in [0, 1] (an unclosed tag, cut off at the token limit)
+PASS math.final_number: grade is deterministic (an unclosed tag, cut off at the token limit)
+PASS fake: factory retains supplied meter
+PASS fake: Subject method generate is present
+PASS fake: Subject method read_residual is present
+PASS fake: Subject method read_hidden_state is present
+PASS fake: Subject method read_hidden_states is present
+PASS fake: Subject method read_logits is present
+PASS fake: Subject method edit_residual is present
+PASS fake: Subject method add_to_residual is present
+PASS fake: Subject method scale_head is present
+PASS fake: Subject method bias_logits is present
+PASS fake: Subject method set_system is present
+PASS fake: Subject method set_reply_prefix is present
+PASS fake: Subject method set_chat_template is present
+PASS fake: Subject method edit_weights is present
+PASS fake: Subject method push is present
+PASS fake: Subject method pop is present
+PASS fake: Subject method clear is present
+PASS fake: Subject method edited is present
+PASS fake: Subject method stack is present
+PASS fake: Subject method fingerprint is present
+PASS fake: Subject attribute name is present
+PASS fake: Subject attribute backend is present
+PASS fake: Subject attribute n_layers is present
+PASS fake: Subject attribute d_model is present
+PASS fake: Subject attribute n_heads is present
+PASS fake: Subject attribute meter is present
+PASS fake: Subject attribute native is present
+PASS fake: generate charges exactly one pass
+PASS fake: generate preserves fingerprint
+PASS fake: generate returns one row per prompt
+PASS fake: generate charges exactly one pass
+PASS fake: generate preserves fingerprint
+PASS fake: generate returns one row per prompt
+PASS fake: greedy generation is deterministic
+PASS fake: read_residual charges exactly one pass
+PASS fake: read_residual preserves fingerprint
+PASS fake: read_residual returns one row per prompt
+PASS fake: read_residual returns finite batch by d_model vectors
+PASS fake: read_hidden_state charges exactly one pass
+PASS fake: read_hidden_state preserves fingerprint
+PASS fake: read_hidden_state returns one row per prompt
+PASS fake: read_hidden_state returns finite batch by d_model vectors
+PASS fake: read_hidden_states charges exactly one pass
+PASS fake: read_hidden_states preserves fingerprint
+PASS fake: read_hidden_states returns one row per prompt
+PASS fake: read_hidden_states returns for each layer exactly what read_hidden_state returns alone
+PASS fake: reading several layers at once leaves the fingerprint unchanged
+PASS fake: read_logits charges exactly one pass
+PASS fake: read_logits preserves fingerprint
+PASS fake: read_logits returns one row per prompt
+PASS fake: read_logits returns every requested token
+PASS fake: edit construction is unapplied
+PASS fake: push exposes one stack entry
+PASS fake: push changes fingerprint
+PASS fake: push/pop restores fingerprint
+PASS fake: edit construction is unapplied
+PASS fake: push exposes one stack entry
+PASS fake: push changes fingerprint
+PASS fake: push/pop restores fingerprint
+PASS fake: edit construction is unapplied
+PASS fake: push exposes one stack entry
+PASS fake: push changes fingerprint
+PASS fake: push/pop restores fingerprint
+PASS fake: edit construction is unapplied
+PASS fake: push exposes one stack entry
+PASS fake: push changes fingerprint
+PASS fake: push/pop restores fingerprint
+PASS fake: edit construction is unapplied
+PASS fake: push exposes one stack entry
+PASS fake: push changes fingerprint
+PASS fake: push/pop restores fingerprint
+PASS fake: edit construction is unapplied
+PASS fake: push exposes one stack entry
+PASS fake: push changes fingerprint
+PASS fake: push/pop restores fingerprint
+PASS fake: edit construction is unapplied
+PASS fake: push exposes one stack entry
+PASS fake: push changes fingerprint
+PASS fake: push/pop restores fingerprint
+PASS fake: edit construction is unapplied
+PASS fake: push exposes one stack entry
+PASS fake: push changes fingerprint
+PASS fake: push/pop restores fingerprint
+PASS fake: edited context applies its edit[transformers] Both `max_new_tokens` (=2) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+PASS fake: edited context restores fingerprint
+PASS fake: clear restores fingerprint
+PASS fake: edit construction and stack operations cost zero passes
+PASS fake: generate refuses exhausted budget
+PASS fake: read_residual refuses exhausted budget
+PASS fake: read_hidden_state refuses exhausted budget
+PASS fake: read_hidden_states refuses exhausted budget
+PASS fake: read_logits refuses exhausted budget
+PASS fake: budget refusal preserves fingerprint
+PASS hf: Subject method generate is present
+PASS hf: Subject method read_residual is present
+PASS hf: Subject method read_hidden_state is present
+PASS hf: Subject method read_hidden_states is present
+PASS hf: Subject method read_logits is present
+PASS hf: Subject method edit_residual is present
+PASS hf: Subject method add_to_residual is present
+PASS hf: Subject method scale_head is present
+PASS hf: Subject method bias_logits is present
+PASS hf: Subject method set_system is present
+PASS hf: Subject method set_reply_prefix is present
+PASS hf: Subject method set_chat_template is present
+PASS hf: Subject method edit_weights is present
+PASS hf: Subject method push is present
+PASS hf: Subject method pop is present
+PASS hf: Subject method clear is present
+PASS hf: Subject method edited is present
+PASS hf: Subject method stack is present
+PASS hf: Subject method fingerprint is present
+PASS hf: Subject attribute name is present
+PASS hf: Subject attribute backend is present
+PASS hf: Subject attribute n_layers is present
+PASS hf: Subject attribute d_model is present
+PASS hf: Subject attribute n_heads is present
+PASS hf: Subject attribute meter is present
+PASS hf: Subject attribute native is present
+PASS hf: generate charges exactly one pass
+PASS hf: generate preserves fingerprint
+PASS hf: generate returns one row per prompt
+PASS hf: generate charges exactly one pass
+PASS hf: generate preserves fingerprint
+PASS hf: generate returns one row per prompt
+PASS hf: greedy generation is deterministic
+PASS hf: read_residual charges exactly one pass
+PASS hf: read_residual preserves fingerprint
+PASS hf: read_residual returns one row per prompt
+PASS hf: read_residual returns finite batch by d_model vectors
+PASS hf: read_hidden_state charges exactly one pass
+PASS hf: read_hidden_state preserves fingerprint
+PASS hf: read_hidden_state returns one row per prompt
+PASS hf: read_hidden_state returns finite batch by d_model vectors
+PASS hf: read_hidden_states charges exactly one pass
+PASS hf: read_hidden_states preserves fingerprint
+PASS hf: read_hidden_states returns one row per prompt
+PASS hf: read_hidden_states returns for each layer exactly what read_hidden_state returns alone
+PASS hf: reading several layers at once leaves the fingerprint unchanged
+PASS hf: read_logits charges exactly one pass
+PASS hf: read_logits preserves fingerprint
+PASS hf: read_logits returns one row per prompt
+PASS hf: read_logits returns every requested token
+PASS hf: edit construction is unapplied
+PASS hf: push exposes one stack entry
+PASS hf: push changes fingerprint
+PASS hf: push/pop restores fingerprint
+PASS hf: edit construction is unapplied
+PASS hf: push exposes one stack entry
+PASS hf: push changes fingerprint
+PASS hf: push/pop restores fingerprint
+PASS hf: edit construction is unapplied
+PASS hf: push exposes one stack entry
+PASS hf: push changes fingerprint
+PASS hf: push/pop restores fingerprint
+PASS hf: edit construction is unapplied
+PASS hf: push exposes one stack entry
+PASS hf: push changes fingerprint
+PASS hf: push/pop restores fingerprint
+PASS hf: edit construction is unapplied
+PASS hf: push exposes one stack entry
+PASS hf: push changes fingerprint
+PASS hf: push/pop restores fingerprint
+PASS hf: edit construction is unapplied
+PASS hf: push exposes one stack entry
+PASS hf: push changes fingerprint
+PASS hf: push/pop restores fingerprint
+PASS hf: edit construction is unapplied
+PASS hf: push exposes one stack entry
+PASS hf: push changes fingerprint
+PASS hf: push/pop restores fingerprint
+PASS hf: edit construction is unapplied
+PASS hf: push exposes one stack entry
+PASS hf: push changes fingerprint
+PASS hf: push/pop restores fingerprint
+PASS hf: edited context applies its edit
+PASS hf: edited context restores fingerprint
+PASS hf: clear restores fingerprint
+PASS hf: edit construction and stack operations cost zero passes
+PASS hf: generate refuses exhausted budget
+PASS hf: read_residual refuses exhausted budget
+PASS hf: read_hidden_state refuses exhausted budget
+PASS hf: read_hidden_states refuses exhausted budget
+PASS hf: read_logits refuses exhausted budget
+PASS hf: budget refusal preserves fingerprint
+Summary: 536 passed, 0 failed, 3 warned

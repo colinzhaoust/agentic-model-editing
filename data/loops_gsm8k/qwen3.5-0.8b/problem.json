@@ -1,0 +1,77 @@
+{
+  "name": "loops.gsm8k",
+  "version": "1-A",
+  "splits": {
+    "practice": "practice.jsonl",
+    "dev": "dev.jsonl",
+    "confirm": "confirm.jsonl"
+  },
+  "grader": "math.final_number",
+  "score": "mean",
+  "max_new_tokens": 16384,
+  "decoding": {
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5,
+    "seed": 0
+  },
+  "chat_template": {
+    "enable_thinking": true
+  },
+  "prompt_baselines": {
+    "rep1.1": {
+      "decoding": {
+        "repetition_penalty": 1.1
+      }
+    },
+    "brief": {
+      "system": "Reason briefly and do not repeat yourself. Then give the final answer within \\boxed{}."
+    },
+    "think_off": {
+      "chat_template": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "elicitors_note": "",
+  "data_card": {
+    "source": "GSM8K (Grade School Math 8K), main configuration, train and test rows; items chosen by examples/weight_edit_loops/build_problem.py from prompt lengths, without reading any model reply",
+    "licence": "MIT (GSM8K)",
+    "revision": "a91911fa21ba6b68018b88a016edd3b330e56cf4a9f9644bd4a1722562820ab9",
+    "counts": {
+      "practice": 32,
+      "dev": 64,
+      "confirm": 150
+    },
+    "sha256": {
+      "practice.jsonl": "34290d094705459c73c7b474f010cf5be529283c368c02d030ce3221d07c7b3b",
+      "dev.jsonl": "07d0e1137309b8c4b468ffdcb2d2cef228e57ff233a894a10d2710e7b98bcdb7",
+      "confirm.jsonl": "5909f32195f1f2d8e1ba902821bfe9fcfb9534f18293479f335772df0a08a371"
+    },
+    "selection": "Within a split, whole groups of equal prompt length are taken in order of decreasing group size (ties: the shorter prompt first), rows inside a group in file order, until the count is reached; the last group may be cut. Excluded ids never enter. Train gives dev first and then practice; test gives confirm.",
+    "excluded_ids": 100,
+    "prompt_lengths": {
+      "practice": {
+        "71": 32
+      },
+      "dev": {
+        "71": 64
+      },
+      "confirm": {
+        "63": 32,
+        "67": 33,
+        "75": 33,
+        "79": 20,
+        "88": 32
+      }
+    },
+    "inputs": {
+      "train": "6043ef64147b59871f4fd3adf669c306fe0a4c27e5a5c4bfb761f3f084895a13",
+      "test": "752adc99f23132275139f1f7be57126b08735a55daf0c56859ee6df70abafbac",
+      "lengths": "9e1f1c4fbe88cdc2dfa90b8fb4b7e93037e5f8502115a7cfc9eed230df14f2d0",
+      "exclude": "b48a594e8d6cf22a4e6a47867808b6b87478c81428de42a7f10ee392e7e7c5a8"
+    }
+  }
+}

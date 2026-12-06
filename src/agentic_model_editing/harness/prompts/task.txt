@@ -1,0 +1,5 @@
+Problem: $problem
+Controller pass budget: $budget. Model-call caps are separate: $caps.
+Inspect public items, measure candidates, and choose a policy using practice and dev only. Confirmation happens once and ends the session. Committing nothing (an empty policy []) is allowed and scores as the unedited model. The referee compares the edit with the unedited model, a matched placebo, and the best prompt baseline. Missing controls forbid claims. When finished, call commit with your policy and then confirm.
+
+$details

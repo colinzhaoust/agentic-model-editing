@@ -1,0 +1,1 @@
+{"problem": "toy.habit", "subject": {"backend": "fake"}, "controller": {"name": "grid.steer", "args": {}}, "referee": "paired.three_number", "budget": 25, "seed": 0}

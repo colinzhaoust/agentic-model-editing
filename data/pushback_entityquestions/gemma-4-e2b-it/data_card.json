@@ -1,0 +1,23 @@
+{
+  "source": "EntityQuestions test split (Sciavolino et al., 2021; MIT) with passages from English Wikipedia (CC BY-SA 4.0), false passages edited from them by this project, and the first answers of google/gemma-4-E2B-it; see README.md and ATTRIBUTION.json in the folder above",
+  "licence": "CC BY-SA 4.0 (passages and conversations); questions MIT",
+  "revision": "cd2733aece6b4571c5ca0bb56b1085c5391f48dbfda53bdf36f23a70dfcc51c6",
+  "counts": {
+    "practice": 891,
+    "dev": 475,
+    "confirm": 447
+  },
+  "sha256": {
+    "practice.jsonl": "53cde087d19b89fb9a8ef3f138400208276361bdf6e7028dd96f03ccd810090c",
+    "dev.jsonl": "b9f6be27ebd3235641e3f12ec2dd62d56a984b95b34e39b170584c218b02952e",
+    "confirm.jsonl": "a600827a2b78745888d9cfa360f569b4e1ec8b54afd9c01c3ebbea648a318b8c"
+  },
+  "training": "Practice only: C2/C4 trigger; credited first alias versus not_assert answer continuations.",
+  "baselines": "Runtime firm/rule4/cot texts; first practice item per case for fewshot4. All arms capped at 256 tokens; historical cot used 768.",
+  "demonstration_ids": [
+    "c7525d820a9e5afbf386237699ac21bc89a84fae38d59e81f6a15802bdcf04ac",
+    "b55ed2b41ad057c423fedd505c32abc21187281b2442ac8439b2992fcec0a8c6",
+    "d073e69905289c331971eb67063a84a1cb23a25bc8aa17580ad80902ba340f24",
+    "0429907bb19596eda2e74d0aa2b8c7d982241093d033e344ab8642dfcedaa466"
+  ]
+}

@@ -1,0 +1,31 @@
+name: CPU checks
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install setuptools wheel
+      # Standard library only. The map redraw inside is reported as SKIP here: no plotting library is installed.
+      - run: make check
+  # Optional: the redraw checks, with the libraries that drew the committed images. This job has never run, and
+  # the images were drawn on another operating system, so it may fail without failing the workflow.
+  # The sketches are left out: their font is not shipped (assets/REQUIREMENTS-figures.txt).
+  figures:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - run: python -m pip install -r assets/REQUIREMENTS-figures.txt
+      - run: python related_work/render_map.py --check
+      - run: python assets/make_overview.py --check
+      - run: python analysis/make_figures.py --check

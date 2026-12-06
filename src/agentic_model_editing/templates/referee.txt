@@ -1,0 +1,10 @@
+# Change these three things: the name, metric rule, and docstring.
+from agentic_model_editing import referee
+from agentic_model_editing.stats import compare_arms
+
+@referee("$NAME", version="1-A")
+def component(arms, groups, seed: int = 0, score: str = "mean"):
+    """Require improvement over all three paired controls."""
+    # Keep paired groups intact. Never select a metric after seeing confirm.
+    # You may add diagnostic fields, but preserve the mandatory controls.
+    return compare_arms(arms, groups, seed=seed, score=score)

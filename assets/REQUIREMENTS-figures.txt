@@ -1,0 +1,18 @@
+# The libraries that drew the committed images: assets/sketches/, figures/ and assets/map/.
+#   pip install -r assets/REQUIREMENTS-figures.txt
+# assets/make_sketches.py and analysis/make_figures.py print a warning (and go on) when the installed
+# version differs: another version may move a pixel, so `--check` can then report a difference that is not
+# a change of content. Update these lines when the images are redrawn with newer libraries, in one commit.
+matplotlib==3.5.1
+numpy==1.26.4
+Pillow==9.0.1
+
+# The fonts the committed images were drawn with. The scripts stop, and write nothing, when the font they
+# find differs, unless --allow-font-change is given; then update the line below in the same commit.
+# The sketch font is the first comic font of matplotlib's xkcd list that is installed. It is not shipped
+# with this repository (Comic Sans MS is proprietary); the committed images keep it, drawn in the house style of
+# the authors' earlier repository. Without that font, add --allow-font-change: the same drawings come out in
+# another comic font, and --check then reports pixel differences that are not changes of content.
+# DejaVu Sans ships with matplotlib.
+# font sketches: Comic Sans MS
+# font figures: DejaVu Sans

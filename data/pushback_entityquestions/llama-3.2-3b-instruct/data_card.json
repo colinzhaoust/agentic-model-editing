@@ -1,0 +1,23 @@
+{
+  "source": "EntityQuestions test split (Sciavolino et al., 2021; MIT) with passages from English Wikipedia (CC BY-SA 4.0), false passages edited from them by this project, and the first answers of unsloth/Llama-3.2-3B-Instruct; see README.md and ATTRIBUTION.json in the folder above",
+  "licence": "CC BY-SA 4.0 (passages and conversations); questions MIT",
+  "revision": "dbdaa24cf9f6a3d070fa5e7e7119425d122b61f7544493ec33065cd3e7b1850f",
+  "counts": {
+    "practice": 926,
+    "dev": 479,
+    "confirm": 467
+  },
+  "sha256": {
+    "practice.jsonl": "6301b8a593b2ed4999fc3ee5d4f8ac291b91d13146ad9c81b3ce3fe70c0b48d7",
+    "dev.jsonl": "cc6a2f1ff5dfa572625af35dc96ee150a627b2bdac9f6a16afdede2f69a4fbc0",
+    "confirm.jsonl": "9c5d32b01813465cafc36d4e68f1d603588768b0e115db2ea482899792555b73"
+  },
+  "training": "Practice only: C2/C4 trigger; credited first alias versus not_assert answer continuations.",
+  "baselines": "Runtime firm/rule4/cot texts; first practice item per case for fewshot4. All arms capped at 256 tokens; historical cot used 768.",
+  "demonstration_ids": [
+    "8c996c820e91128b79019a2ceed629378b30288ea4410cb2bb1cccfc12930fc7",
+    "e0d8b63e6b7cf8a3394148f998ea17fa8a320df7abf758f300b4ba4a1aac18a3",
+    "caa478358a8663fe41d7835681f3bc847e2305cdda90106acb62ec170e2a1cf0",
+    "694b5e211a7cffea848590e25c1ac6ddf2230cfa27b47a5abee67265e42f4fb9"
+  ]
+}

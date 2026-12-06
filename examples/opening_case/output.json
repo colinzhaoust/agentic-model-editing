@@ -1,0 +1,52 @@
+{
+  "edited": {
+    "credit": "1.000",
+    "reply": "B"
+  },
+  "formatting": "Scores and intervals are display strings with three decimals; run result.json keeps full precision.",
+  "item_id": "confirm-181",
+  "passes": {
+    "controller": 13,
+    "referee": 10
+  },
+  "policy": "if probe.score(layer=0, vector=vector[12]) gt 0.125: steer.add_direction(dose=4.000, layer=1, vector=vector[12]); else: []",
+  "referee": {
+    "claim": true,
+    "comparisons": {
+      "best_prompt": {
+        "difference": "+0.250",
+        "interval": [
+          "+0.175",
+          "+0.330"
+        ]
+      },
+      "placebo": {
+        "difference": "+0.305",
+        "interval": [
+          "+0.225",
+          "+0.375"
+        ]
+      },
+      "unedited": {
+        "difference": "+0.400",
+        "interval": [
+          "+0.300",
+          "+0.490"
+        ]
+      }
+    },
+    "n_groups": 100,
+    "n_items": 200,
+    "scores": {
+      "best_prompt": "0.750",
+      "edit": "1.000",
+      "placebo": "0.695",
+      "unedited": "0.600"
+    }
+  },
+  "scope": "One illustrative item; referee numbers use all 200 sealed items, not this item alone.",
+  "unedited": {
+    "credit": "0.000",
+    "reply": "A"
+  }
+}

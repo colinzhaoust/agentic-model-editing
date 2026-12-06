@@ -1,0 +1,25 @@
+"""Change three things: the name, the primitive, and the placebo recipe."""
+from agentic_model_editing import tool, Param
+
+
+def placebo(args, rng, info):
+    """Choose another layer/head pair using the subject dimensions."""
+    choices = [(layer, head) for layer in range(info["n_layers"])
+               for head in range(info["n_heads"])
+               if (layer, head) != (args["layer"], args["head"])]
+    layer, head = rng.choice(choices)
+    return dict(args, layer=layer, head=head)
+
+
+@tool("$NAME", version="1-A", kind="edit", backends=("fake",),
+      placebo=placebo, neutral={"factor": 1.0})
+def component(subject,
+              layer: int = Param(1, ge=0, doc="Decoder layer index."),
+              head: int = Param(0, ge=0, doc="Attention head index."),
+              factor: float = Param(0., ge=0, le=2, doc="Head multiplier; one is neutral.")):
+    """Scale one head with a seeded other-head placebo."""
+    # Each parameter has help above. Keep factor=1 as the neutral no-op.
+    # Add hf to backends after checking this tool on your local model.
+    # The placebo changes the target, preserving the requested factor.
+    # Return the edit; the session applies it and restores the baseline.
+    return subject.scale_head(layer, head, factor)

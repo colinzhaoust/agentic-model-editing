@@ -1,0 +1,7 @@
+[
+  {"name": "status", "args": {}},
+  {"name": "head.scale", "args": {"layer": 1, "head": 0, "factor": 0}},
+  {"name": "evaluate", "args": {"policy": [{"tool": "head.scale", "args": {"layer": 1, "head": 0, "factor": 0}}]}},
+  {"name": "commit", "args": {"policy": [{"tool": "head.scale", "args": {"layer": 1, "head": 0, "factor": 0}}]}},
+  {"name": "confirm", "args": {}}
+]

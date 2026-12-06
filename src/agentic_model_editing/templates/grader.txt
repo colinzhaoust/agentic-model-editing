@@ -1,0 +1,8 @@
+"""A grader plugin; next read docs/add-a-grader.md."""
+from agentic_model_editing import grader
+
+
+@grader('$NAME', version='1-A')
+def grade(item, reply):
+    """Credit an exact answer; replace this rule with your task's public rubric."""
+    return float(reply.text.strip() == str(item.gold))

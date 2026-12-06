@@ -1,0 +1,15 @@
+# Change these three things: items, render, and grade.
+from agentic_model_editing import problem, Problem, Item
+
+@problem("$NAME", version="1-A")
+def component():
+    """A small binary task with disjoint question groups and exact-match grading."""
+    # Keep every question group in exactly one split. Confirm stays sealed.
+    splits = {s: [Item(f"{s}-{i}", f"{s}-{i//2}",
+                       {"prompt": "signal A strength 8 neutral"}, gold="A")
+                   for i in range(200)] for s in ("practice", "dev", "confirm")}
+    return Problem(splits, render=lambda item: item.data["prompt"],
+                   grade=lambda item, reply: float(reply.text.strip() == item.gold),
+                   elicitors={"focus": "Focus"})
+    # A prompt baseline may also be a switch: Baseline(decoding={...}) or Baseline(chat_template={...}),
+    # merged over Problem(decoding=..., chat_template=...) for that arm only; see docs/add-a-problem.md.

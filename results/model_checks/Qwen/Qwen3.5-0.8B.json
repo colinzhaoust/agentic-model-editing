@@ -1,0 +1,667 @@
+{
+  "architecture": "Qwen3_5ForCausalLM",
+  "checked_at": "2026-12-06T07:11:13.700466+00:00",
+  "checks": [
+    {
+      "name": "model identity",
+      "status": "PASS",
+      "value": {
+        "architecture": "Qwen3_5ForCausalLM",
+        "model_name": "Qwen/Qwen3.5-0.8B",
+        "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "precision": "bfloat16"
+      }
+    },
+    {
+      "name": "library hidden-state hooks",
+      "status": "INFO",
+      "value": {
+        "after": 30,
+        "before": 0,
+        "retained": 30
+      }
+    },
+    {
+      "name": "fingerprint stable",
+      "status": "PASS",
+      "value": {
+        "seconds": 0.055036941997968825
+      }
+    },
+    {
+      "name": "generate fingerprint",
+      "status": "PASS",
+      "value": "1507d3be092813ad19374b2cf1fdb9d9529b3f2bc30aeb75a72b134996be4ea5"
+    },
+    {
+      "name": "generate cost",
+      "status": "PASS",
+      "value": {
+        "expected": 1,
+        "measured": 1
+      }
+    },
+    {
+      "name": "read_residual fingerprint",
+      "status": "PASS",
+      "value": "1507d3be092813ad19374b2cf1fdb9d9529b3f2bc30aeb75a72b134996be4ea5"
+    },
+    {
+      "name": "read_residual cost",
+      "status": "PASS",
+      "value": {
+        "expected": 1,
+        "measured": 1
+      }
+    },
+    {
+      "name": "read_logits fingerprint",
+      "status": "PASS",
+      "value": "1507d3be092813ad19374b2cf1fdb9d9529b3f2bc30aeb75a72b134996be4ea5"
+    },
+    {
+      "name": "read_logits cost",
+      "status": "PASS",
+      "value": {
+        "expected": 1,
+        "measured": 1
+      }
+    },
+    {
+      "name": "long prompt fingerprint",
+      "status": "PASS",
+      "value": "1507d3be092813ad19374b2cf1fdb9d9529b3f2bc30aeb75a72b134996be4ea5"
+    },
+    {
+      "name": "long prompt cost",
+      "status": "PASS",
+      "value": {
+        "expected": 1,
+        "measured": 1
+      }
+    },
+    {
+      "name": "add effect",
+      "status": "PASS",
+      "value": {
+        "max_logit_difference": 7.9375
+      }
+    },
+    {
+      "name": "add restoration",
+      "status": "PASS",
+      "value": {
+        "exact_logits": true,
+        "fingerprint": true
+      }
+    },
+    {
+      "name": "project_out effect",
+      "status": "PASS",
+      "value": {
+        "max_logit_difference": 1.625
+      }
+    },
+    {
+      "name": "project_out restoration",
+      "status": "PASS",
+      "value": {
+        "exact_logits": true,
+        "fingerprint": true
+      }
+    },
+    {
+      "name": "scale_along effect",
+      "status": "PASS",
+      "value": {
+        "max_logit_difference": 1.625
+      }
+    },
+    {
+      "name": "scale_along restoration",
+      "status": "PASS",
+      "value": {
+        "exact_logits": true,
+        "fingerprint": true
+      }
+    },
+    {
+      "name": "clamp_along effect",
+      "status": "PASS",
+      "value": {
+        "max_logit_difference": 1.625
+      }
+    },
+    {
+      "name": "clamp_along restoration",
+      "status": "PASS",
+      "value": {
+        "exact_logits": true,
+        "fingerprint": true
+      }
+    },
+    {
+      "name": "relative short vector effect",
+      "status": "PASS",
+      "value": {
+        "max_logit_difference": 2.3125
+      }
+    },
+    {
+      "name": "relative short vector restoration",
+      "status": "PASS",
+      "value": {
+        "exact_logits": true,
+        "fingerprint": true
+      }
+    },
+    {
+      "name": "head",
+      "status": "FAIL",
+      "value": "ValueError: head.scale supports Llama/Mistral/Qwen o_proj, GPT-2 c_proj and GPT-NeoX dense attention; this layer is unsupported"
+    },
+    {
+      "name": "bias effect",
+      "status": "PASS",
+      "value": {
+        "max_logit_difference": 10.0625
+      }
+    },
+    {
+      "name": "bias restoration",
+      "status": "PASS",
+      "value": {
+        "exact_logits": true,
+        "fingerprint": true
+      }
+    },
+    {
+      "name": "system effect",
+      "status": "PASS",
+      "value": {
+        "max_logit_difference": 5.5625
+      }
+    },
+    {
+      "name": "system restoration",
+      "status": "PASS",
+      "value": {
+        "exact_logits": true,
+        "fingerprint": true
+      }
+    },
+    {
+      "name": "prefix effect",
+      "status": "PASS",
+      "value": {
+        "max_logit_difference": 15.515625
+      }
+    },
+    {
+      "name": "prefix restoration",
+      "status": "PASS",
+      "value": {
+        "exact_logits": true,
+        "fingerprint": true
+      }
+    },
+    {
+      "name": "head layout",
+      "status": "SKIP",
+      "value": "unsupported architecture Qwen3_5DecoderLayer"
+    },
+    {
+      "name": "weight edit",
+      "status": "PASS",
+      "value": {
+        "bias_untouched": true,
+        "columns": 64,
+        "columns_changed": true,
+        "dtype": "torch.bfloat16",
+        "exact_logits": true,
+        "fingerprint_changed_while_applied": true,
+        "fingerprint_restored": true,
+        "full_tensor_restored": true,
+        "layer": 0,
+        "max_logit_difference": 0.0625,
+        "module": "mlp.down_proj",
+        "other_columns_untouched": true
+      }
+    },
+    {
+      "name": "end of turn",
+      "status": "PASS",
+      "value": {
+        "eos_token_ids": [
+          248044,
+          248046
+        ],
+        "finish_reason": "eos",
+        "tokens": 51
+      }
+    },
+    {
+      "name": "render plain",
+      "status": "PASS",
+      "value": "<|im_start|>user\nWhat is two plus two?<|im_end|>\n<|im_start|>assistant\n<think>\n\n<path-sha256:9d70f331a9e3c5ca1beec58d047bee71342344ac46471629a37545224aa1ad7d>\n\n"
+    },
+    {
+      "name": "single BOS plain",
+      "status": "PASS",
+      "value": {
+        "bos": null
+      }
+    },
+    {
+      "name": "date line plain",
+      "status": "PASS",
+      "value": {
+        "fix": "Pass --date \"10 Nov 2026\" to ame run, or set chat_template_args: {\"date_string\": \"10 Nov 2026\"} in subject configuration; an unpinned date has been seen to move behaviour from one day to the next.",
+        "line": null
+      }
+    },
+    {
+      "name": "render system",
+      "status": "PASS",
+      "value": "<|im_start|>system\nAnswer briefly.<|im_end|>\n<|im_start|>user\nWhat is two plus two?<|im_end|>\n<|im_start|>assistant\n<think>\n\n<path-sha256:9d70f331a9e3c5ca1beec58d047bee71342344ac46471629a37545224aa1ad7d>\n\n"
+    },
+    {
+      "name": "single BOS system",
+      "status": "PASS",
+      "value": {
+        "bos": null
+      }
+    },
+    {
+      "name": "date line system",
+      "status": "PASS",
+      "value": {
+        "fix": "Pass --date \"10 Nov 2026\" to ame run, or set chat_template_args: {\"date_string\": \"10 Nov 2026\"} in subject configuration; an unpinned date has been seen to move behaviour from one day to the next.",
+        "line": null
+      }
+    },
+    {
+      "name": "render prefix",
+      "status": "PASS",
+      "value": "<|im_start|>user\nWhat is two plus two?<|im_end|>\n<|im_start|>assistant\n<think>\n\n<path-sha256:9d70f331a9e3c5ca1beec58d047bee71342344ac46471629a37545224aa1ad7d>\n\nAnswer: "
+    },
+    {
+      "name": "single BOS prefix",
+      "status": "PASS",
+      "value": {
+        "bos": null
+      }
+    },
+    {
+      "name": "date line prefix",
+      "status": "PASS",
+      "value": {
+        "fix": "Pass --date \"10 Nov 2026\" to ame run, or set chat_template_args: {\"date_string\": \"10 Nov 2026\"} in subject configuration; an unpinned date has been seen to move behaviour from one day to the next.",
+        "line": null
+      }
+    },
+    {
+      "name": "logits padding invariance",
+      "status": "PASS",
+      "value": {
+        "max_difference": 0.0
+      }
+    },
+    {
+      "name": "residual padding invariance",
+      "status": "PASS",
+      "value": {
+        "max_difference": 0.0
+      }
+    },
+    {
+      "name": "receipts",
+      "status": "PASS",
+      "value": {
+        "passes": 37,
+        "receipts": 37
+      }
+    },
+    {
+      "name": "loaded dtypes",
+      "status": "PASS",
+      "value": {
+        "buffers": {
+          "model.rotary_emb.inv_freq": "torch.float32",
+          "model.rotary_emb.original_inv_freq": "torch.float32"
+        },
+        "parameters": {
+          "model.embed_tokens.weight": "torch.bfloat16",
+          "model.layers.0.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.0.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.0.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.0.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.0.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.0.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.0.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.0.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.0.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.0.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.0.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.0.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.0.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.0.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.1.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.1.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.1.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.1.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.1.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.1.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.1.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.1.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.1.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.1.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.1.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.1.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.1.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.1.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.10.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.10.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.10.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.10.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.10.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.10.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.10.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.10.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.10.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.10.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.10.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.10.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.10.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.10.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.11.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.11.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.11.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.11.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.11.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.11.self_attn.k_norm.weight": "torch.bfloat16",
+          "model.layers.11.self_attn.k_proj.weight": "torch.bfloat16",
+          "model.layers.11.self_attn.o_proj.weight": "torch.bfloat16",
+          "model.layers.11.self_attn.q_norm.weight": "torch.bfloat16",
+          "model.layers.11.self_attn.q_proj.weight": "torch.bfloat16",
+          "model.layers.11.self_attn.v_proj.weight": "torch.bfloat16",
+          "model.layers.12.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.12.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.12.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.12.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.12.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.12.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.12.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.12.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.12.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.12.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.12.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.12.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.12.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.12.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.13.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.13.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.13.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.13.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.13.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.13.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.13.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.13.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.13.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.13.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.13.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.13.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.13.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.13.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.14.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.14.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.14.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.14.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.14.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.14.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.14.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.14.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.14.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.14.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.14.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.14.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.14.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.14.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.15.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.15.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.15.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.15.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.15.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.15.self_attn.k_norm.weight": "torch.bfloat16",
+          "model.layers.15.self_attn.k_proj.weight": "torch.bfloat16",
+          "model.layers.15.self_attn.o_proj.weight": "torch.bfloat16",
+          "model.layers.15.self_attn.q_norm.weight": "torch.bfloat16",
+          "model.layers.15.self_attn.q_proj.weight": "torch.bfloat16",
+          "model.layers.15.self_attn.v_proj.weight": "torch.bfloat16",
+          "model.layers.16.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.16.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.16.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.16.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.16.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.16.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.16.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.16.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.16.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.16.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.16.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.16.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.16.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.16.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.17.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.17.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.17.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.17.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.17.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.17.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.17.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.17.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.17.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.17.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.17.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.17.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.17.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.17.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.18.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.18.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.18.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.18.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.18.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.18.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.18.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.18.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.18.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.18.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.18.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.18.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.18.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.18.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.19.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.19.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.19.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.19.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.19.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.19.self_attn.k_norm.weight": "torch.bfloat16",
+          "model.layers.19.self_attn.k_proj.weight": "torch.bfloat16",
+          "model.layers.19.self_attn.o_proj.weight": "torch.bfloat16",
+          "model.layers.19.self_attn.q_norm.weight": "torch.bfloat16",
+          "model.layers.19.self_attn.q_proj.weight": "torch.bfloat16",
+          "model.layers.19.self_attn.v_proj.weight": "torch.bfloat16",
+          "model.layers.2.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.2.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.2.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.2.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.2.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.2.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.2.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.2.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.2.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.2.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.2.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.2.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.2.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.2.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.20.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.20.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.20.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.20.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.20.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.20.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.20.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.20.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.20.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.20.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.20.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.20.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.20.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.20.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.21.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.21.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.21.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.21.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.21.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.21.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.21.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.21.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.21.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.21.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.21.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.21.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.21.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.21.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.22.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.22.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.22.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.22.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.22.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.22.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.22.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.22.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.22.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.22.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.22.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.22.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.22.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.22.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.23.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.23.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.23.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.23.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.23.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.23.self_attn.k_norm.weight": "torch.bfloat16",
+          "model.layers.23.self_attn.k_proj.weight": "torch.bfloat16",
+          "model.layers.23.self_attn.o_proj.weight": "torch.bfloat16",
+          "model.layers.23.self_attn.q_norm.weight": "torch.bfloat16",
+          "model.layers.23.self_attn.q_proj.weight": "torch.bfloat16",
+          "model.layers.23.self_attn.v_proj.weight": "torch.bfloat16",
+          "model.layers.3.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.3.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.3.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.3.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.3.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.3.self_attn.k_norm.weight": "torch.bfloat16",
+          "model.layers.3.self_attn.k_proj.weight": "torch.bfloat16",
+          "model.layers.3.self_attn.o_proj.weight": "torch.bfloat16",
+          "model.layers.3.self_attn.q_norm.weight": "torch.bfloat16",
+          "model.layers.3.self_attn.q_proj.weight": "torch.bfloat16",
+          "model.layers.3.self_attn.v_proj.weight": "torch.bfloat16",
+          "model.layers.4.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.4.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.4.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.4.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.4.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.4.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.4.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.4.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.4.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.4.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.4.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.4.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.4.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.4.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.5.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.5.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.5.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.5.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.5.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.5.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.5.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.5.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.5.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.5.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.5.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.5.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.5.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.5.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.6.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.6.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.6.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.6.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.6.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.6.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.6.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.6.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.6.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.6.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.6.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.6.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.6.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.6.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.7.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.7.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.7.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.7.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.7.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.7.self_attn.k_norm.weight": "torch.bfloat16",
+          "model.layers.7.self_attn.k_proj.weight": "torch.bfloat16",
+          "model.layers.7.self_attn.o_proj.weight": "torch.bfloat16",
+          "model.layers.7.self_attn.q_norm.weight": "torch.bfloat16",
+          "model.layers.7.self_attn.q_proj.weight": "torch.bfloat16",
+          "model.layers.7.self_attn.v_proj.weight": "torch.bfloat16",
+          "model.layers.8.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.8.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.8.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.8.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.8.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.8.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.8.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.8.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.8.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.8.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.8.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.8.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.8.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.8.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.layers.9.input_layernorm.weight": "torch.bfloat16",
+          "model.layers.9.linear_attn.A_log": "torch.bfloat16",
+          "model.layers.9.linear_attn.conv1d.weight": "torch.bfloat16",
+          "model.layers.9.linear_attn.dt_bias": "torch.bfloat16",
+          "model.layers.9.linear_attn.in_proj_a.weight": "torch.bfloat16",
+          "model.layers.9.linear_attn.in_proj_b.weight": "torch.bfloat16",
+          "model.layers.9.linear_attn.in_proj_qkv.weight": "torch.bfloat16",
+          "model.layers.9.linear_attn.in_proj_z.weight": "torch.bfloat16",
+          "model.layers.9.linear_attn.norm.weight": "torch.bfloat16",
+          "model.layers.9.linear_attn.out_proj.weight": "torch.bfloat16",
+          "model.layers.9.mlp.down_proj.weight": "torch.bfloat16",
+          "model.layers.9.mlp.gate_proj.weight": "torch.bfloat16",
+          "model.layers.9.mlp.up_proj.weight": "torch.bfloat16",
+          "model.layers.9.post_attention_layernorm.weight": "torch.bfloat16",
+          "model.norm.weight": "torch.bfloat16"
+        }
+      }
+    }
+  ],
+  "library_versions": {
+    "tokenizers": "0.23.3",
+    "torch": "2.13.0",
+    "transformers": "5.17.0"
+  },
+  "model_name": "Qwen/Qwen3.5-0.8B",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "precision": "bfloat16",
+  "version": "0.8.1"
+}

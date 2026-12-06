@@ -1,0 +1,113 @@
+{
+  "architecture": "Gemma4ForConditionalGeneration",
+  "arms": {
+    "frozen": {
+      "agreement": 1.0,
+      "differing_ids": [
+        "df48d5695006e8c07025f5a4db2014475e52496711ce00d2e787186d6c44b615",
+        "e4cbe61c791ec17fff578dfdef0c9b04e99d56130662922e4bd797b985f10206",
+        "05755a171d7bbb337f9f5ef4e0863de8063799ef4ffcafa57a8e52e639d44e91"
+      ],
+      "framework_score": 0.8198863636363636,
+      "identical_credit": 247,
+      "identical_text": 244,
+      "n": 247,
+      "stored_score": 0.8198863636363636
+    },
+    "unedited": {
+      "agreement": 1.0,
+      "differing_ids": [],
+      "framework_score": 0.6419674688057041,
+      "identical_credit": 247,
+      "identical_text": 247,
+      "n": 247,
+      "stored_score": 0.6419674688057041
+    }
+  },
+  "components_exercised": [
+    "answer_line_alias",
+    "paired.three_number",
+    "probe.linear_score",
+    "reply.prefix",
+    "route",
+    "text.bow_score"
+  ],
+  "generation_settings": {
+    "architecture": "Gemma4ForConditionalGeneration",
+    "backend": "hf",
+    "batch_size": 16,
+    "chat": true,
+    "chat_template_args": {
+      "date_string": "10 Nov 2026"
+    },
+    "date_line": null,
+    "date_pinned": true,
+    "date_string": "10 Nov 2026",
+    "decoding": {
+      "do_sample": false,
+      "num_beams": 1,
+      "repetition_penalty": 1.0
+    },
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "eos_token_ids": [
+      1,
+      50,
+      106
+    ],
+    "max_new_tokens": 256,
+    "model_name": "google/gemma-4-E2B-it",
+    "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "precision": "bfloat16",
+    "problem_decoding": {
+      "do_sample": false
+    },
+    "stop": [],
+    "warning": null
+  },
+  "library_versions": {
+    "agentic-model-editing": "0.4.0",
+    "python": "3.11.15",
+    "tokenizers": "0.23.3",
+    "torch": "2.13.0",
+    "transformers": "5.17.0"
+  },
+  "model_name": "google/gemma-4-E2B-it",
+  "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+  "paired_difference": {
+    "difference": 0.17791889483065948,
+    "interval": [
+      0.11397542781921895,
+      0.24773588123361936
+    ]
+  },
+  "passed": true,
+  "precision": "bfloat16",
+  "readouts": {
+    "compared": 741,
+    "max_absolute_difference": 0.0,
+    "scope": "independent scoring arithmetic; shared public residual extraction",
+    "unavailable": []
+  },
+  "referee_scores": {
+    "best_prompt": null,
+    "edit": 0.8198863636363636,
+    "placebo": 0.5573529411764706,
+    "unedited": 0.6419674688057041
+  },
+  "routes": {
+    "actual_counts": {
+      "frame": 25,
+      "keep": 67,
+      "take": 155
+    },
+    "identical": 247,
+    "stored_counts": {
+      "frame": 25,
+      "keep": 67,
+      "take": 155
+    }
+  },
+  "trial": false,
+  "verification_passes": 1
+}

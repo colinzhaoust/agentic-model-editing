@@ -1,0 +1,58 @@
+# Agentic model editing
+
+> A Python framework and a set of findings on test-time model editing chosen by an agent. A controller (an LLM agent or a scripted search) inspects a language model through tools and commits one edit, such as a steering vector, a scaled attention head or a chosen reply opening. A referee then compares the edit with the unedited model, a placebo edit and the best prompt on sealed questions; the edit counts only if it beats all three.
+
+The package is `agentic_model_editing`, the command is `ame`. The core has no dependencies and runs on a toy model written in plain Python; real models need the `hf` extra (torch and transformers), a GPU and a local model. Install from a clone with `pip install -e .`. Nothing here edits weights permanently: every edit is pushed, measured and popped. Weight-space programming (an LLM rewriting a network's weights) is the neighbouring line of work; the built-in tools here act on activations, attention heads, decoding and the prompt, and one, `weights.remove_direction`, removes a direction from a layer's MLP output weights for as long as it is applied.
+
+## Start here
+
+- [README](README.md): what the repository does, five things to run, and what works today
+- [Quickstart](docs/quickstart.md): the first run on the toy model, arguments, trials with `--limit`
+- [Concepts](docs/concepts.md): subject, tool, problem, referee, controller, session, pass budget
+- [Tour](docs/tour.md): eleven short steps through every kind of component, with output
+
+## Use it as an agent
+
+- [Agents as controllers](docs/llm-agents.md): `ame serve` (JSON lines), `ame agent run` (an LLM API), `ame session` (a coding agent's shell)
+- [AGENTS.md](AGENTS.md): the commands to start with, and the rules for changing this repository
+- [Comparing runs](docs/comparing-runs.md): pair an agent's run with a scripted search on the same sealed questions
+
+## Extend it
+
+- [Add a tool](docs/add-a-tool.md): one decorated function with a placebo, checked by `ame check`
+- [Add a problem](docs/add-a-problem.md): questions in practice, dev and sealed confirm splits, from Python or a JSON manifest
+- [Add a referee](docs/add-a-referee.md): the comparisons and the rule for a claim
+- [Add a controller](docs/add-a-controller.md): a search that receives only a session
+- [Add a grader](docs/add-a-grader.md): an item and a reply in, a credit out
+- [Add a backend](docs/add-a-backend.md): another kind of model under edit
+- [Plugins](docs/plugins.md): load components from a file or an installed package
+
+## Real models and data
+
+- [Use a local Hugging Face model](docs/real-models.md): `ame doctor`, checks, and the problem that ships with the repository
+- [Pushback on EntityQuestions](data/pushback_entityquestions/README.md): a four-case problem for Llama-3.2-3B-Instruct and gemma-4-E2B-it, with sources and licence
+- [Measured models](docs/models.md): what was checked on which model
+- [Benchmark table](benchmarks/table.md): every built-in search we ran, with its controls and intervals
+- [A published weight edit before the referee](data/loops_gsm8k/README.md): a GSM8K problem on which Qwen3.5-0.8B loops, the edit of Sparks of Weight-Space Programming as a fixed policy, and our result (it beats the unedited model and a placebo, not the model's own thinking-off switch); the scripts that built it are in [examples/weight_edit_loops](examples/weight_edit_loops/README.md)
+
+## Reference
+
+- [Reference](docs/reference.md): the public names and what each returns
+- [Catalogue of built-ins](docs/catalogue.md): every tool, problem, referee, controller, grader and backend, each with its page
+- [Result records](docs/results.md): what `result.json` and the trajectory contain
+- [Troubleshooting](docs/troubleshooting.md): messages and what to do
+- [Changelog](CHANGELOG.md)
+
+## The research
+
+- [Findings](FINDINGS.md): five findings with their controls, including what did not hold
+- [Map of the field](space/map.md): related work placed by where an edit acts and who chose it
+- [Related work](related_work/README.md): 145 works, each tagged by what was edited, who chose the edit and how it was judged
+- [Glossary](space/glossary.md): the project's terms in at most three sentences each
+- [Open questions](space/open_questions.md): six questions with a first experiment each
+
+## Optional
+
+- [Testing](docs/testing.md): the test tiers and what each needs
+- [Style](docs/style.md): palette, figures and captions
+- [Contributing](CONTRIBUTING.md)
