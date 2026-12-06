@@ -2,8 +2,10 @@ name: CPU checks
 on: [push, pull_request]
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Python 3.9 has no build for Ubuntu 26.04 (ubuntu-latest since late 2026), so every job names Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.9', '3.12']
     steps:
@@ -18,7 +20,7 @@ jobs:
   # the images were drawn on another operating system, so it may fail without failing the workflow.
   # The sketches are left out: their font is not shipped (assets/REQUIREMENTS-figures.txt).
   figures:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
