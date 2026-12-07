@@ -84,9 +84,13 @@ def readme_findings(root=ROOT):
     post = (root/'FINDINGS.md').read_text()
     title = re.search(r'^# (.+)$', post, re.M).group(1)
     items = re.findall(r'^(\d)\. \*\*(.+?)\*\*(.*?)(?=^\d\. \*\*|^\s*$)', post, re.M | re.S)
-    lines = [f'The post: [**{title}**](FINDINGS.md).', 'Its five findings, in its own words and with the status it gives each:', '']
-    for n, head, body in items[:5]:
-        status = re.search(r'Status: ([^(]+?)\s*(?:\(|$)', ' '.join(body.split()))
+    words = {3: 'three', 4: 'four', 5: 'five', 6: 'six'}
+    count = words.get(len(items), str(len(items)))
+    lines = [f'The post: [**{title}**](FINDINGS.md).',
+             f'Its {count} findings, in its own words and with the status it gives each:', '']
+    for n, head, body in items:
+        head, flat = ' '.join(head.split()).rstrip('.') + '.', ' '.join(body.split())
+        status = re.search(r'(?<![*\w])\*([^*]+?)\*(?![*\w])', flat) or re.search(r'Status: ([^(]+?)\s*(?:\(|$)', flat)
         lines.append(f'{n}. **{head}** *{status.group(1).strip().rstrip(".").capitalize()}.*' if status else f'{n}. **{head}**')
     return '\n'.join(lines)
 

@@ -38,4 +38,4 @@ On Llama-3.2-3B the activations carry information the words do not. On gemma-4-E
 be done from the words alone, so the edit hardly needs the model's internals there. A stronger model of the text
 than a bag of words could narrow the difference further; we did not test one.
 
-[Back to the post: Section 1.5, the artefact checks](../FINDINGS.md#s15) · [Section 2, what the edit is](../FINDINGS.md#s2)
+[Back to the post: Section 2.5, the artefact checks](../FINDINGS.md#s25) · [Section 2.6, what choosing the opening reaches](../FINDINGS.md#s26)

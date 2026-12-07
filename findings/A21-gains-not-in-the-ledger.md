@@ -7,7 +7,7 @@ exploratory and two are not gains from an edit.
 **Status.** Given row by row below. Listing them lets a reader audit what the ledger leaves out.
 
 *Context.* The post's main result is one test-time edit that held up on questions the model had never seen. Its
-Section 4 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
+Section 1 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
 ledger was drawn up afterwards from the project's records, with rows chosen by us, so it is a list, not a rate.
 
 ## Evidence
@@ -31,4 +31,4 @@ The ledger does not say that test-time edits rarely work: it leaves out the conf
 open recipe that beat its placebo and a prompt once. The open recipe is the most useful next test, because the
 check it lacks is exactly the one that its neighbours failed.
 
-[Back to the post: Section 4, the ledger](../FINDINGS.md#s4) · [Table 1, what we do not claim](../FINDINGS.md#t1)
+[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1) · [what we do not claim](../FINDINGS.md#not-claimed)

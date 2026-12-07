@@ -9,7 +9,7 @@ style on both models, the gain is +0.8 points [−1.7, +3.3].
 2026-10-13.
 
 *Context.* The post's main result is one test-time edit that held up on questions the model had never seen. Its
-Section 4 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
+Section 1 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
 ledger was drawn up afterwards from the project's records, with rows chosen by us, so it is a list, not a rate.
 A *test-time edit* is any change to a model's behaviour made without retraining it.
 
@@ -54,4 +54,4 @@ A weight edit can raise a benchmark score by changing how a model answers rather
 one-sentence prompt can buy the same. It does not show that stage scaling never adds anything: the intervals
 leave room for a gain of a few points, and only these cells were tested.
 
-[Back to the post: Section 4, the ledger](../FINDINGS.md#s4)
+[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1)

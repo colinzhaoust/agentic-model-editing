@@ -49,4 +49,4 @@ opening written for it. The second is the ceiling of a selector: with the keep o
 Llama-3.2-3B keeps the right answer on 157 (0.668), against 0.800 for a fine-tuned reference. A better gate alone
 cannot close that distance.
 
-[Back to the post: Section 3, where the edit breaks](../FINDINGS.md#s3) · [Section 2, what the edit is](../FINDINGS.md#s2)
+[Back to the post: Section 3, what it costs and where it breaks](../FINDINGS.md#s3) · [Section 2.6, what choosing the opening reaches](../FINDINGS.md#s26)

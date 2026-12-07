@@ -769,6 +769,13 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   map: [read only × the shelf](../space/map.md#cell-none-na) · in this repository: not implemented here
   A method studies discovery of latent knowledge without supervision.
 
+<a id="pik"></a>
+
+- **Language Models (Mostly) Know What They Know** — Kadavath et al. (Anthropic), arXiv, 2022-07-11. [paper](https://arxiv.org/abs/2207.05221)
+  edited: none · chosen by: training · judged by: Calibration of answers and of a trained P(IK) prediction across tasks
+  map: [read only × training](../space/map.md#cell-none-training) · in this repository: not implemented here
+  Models are trained to predict P(IK), the probability that they know the answer to a question.
+
 <a id="merging"></a>
 
 ## Model merging and souping
@@ -1081,6 +1088,13 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   edited: activations · chosen by: na · judged by: per-input variance and wrong-way steering
   map: [activations × the shelf](../space/map.md#cell-activations-na) · in this repository: [`read.mean_difference`](../space/methods_in_code.md#builtin-read-mean_difference), [`steer.add_direction`](../space/methods_in_code.md#builtin-steer-add_direction)
   Steering effects vary across inputs and can reverse the intended behavioural change.
+
+<a id="prefilling-attack"></a>
+
+- **Jailbreaking Leading Safety-Aligned LLMs with Simple Adaptive Attacks** — Andriushchenko et al., ICLR 2025, 2024-04-02. [paper](https://arxiv.org/abs/2404.02151)
+  edited: none · chosen by: scripted · judged by: Attack success rate against safety-aligned models
+  map: [read only × a script](../space/map.md#cell-none-scripted) · in this repository: not implemented here
+  Simple adaptive attacks, including prefilling the start of the assistant's reply, jailbreak aligned models.
 
 <a id="editing-forgetting"></a>
 

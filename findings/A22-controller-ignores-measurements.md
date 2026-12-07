@@ -35,4 +35,4 @@ A small controller can ignore plain evidence that is put in front of it, so givi
 not the same as having it use them. It does not show that measurements are useless: a stronger model used them.
 It is one menu, one task set and one 7B model.
 
-[Back to the post: Section 4, the ledger](../FINDINGS.md#s4)
+[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1)

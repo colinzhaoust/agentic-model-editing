@@ -44,4 +44,4 @@ Llama-3.2-3B runs are those of the perturbed model. The fine-tuned reference did
 distance to it carries this small offset. We tested this on the first Llama-3.2-3B run only; for the later runs it
 is inferred from recorded settings or from the code path. gemma-4-E2B-it never ran the self-check.
 
-[Back to the post: Section 1.5, the artefact checks](../FINDINGS.md#s15) · [Section 6, limitations](../FINDINGS.md#s6)
+[Back to the post: Section 2.5, the artefact checks](../FINDINGS.md#s25) · [Section 5, limitations](../FINDINGS.md#s5)

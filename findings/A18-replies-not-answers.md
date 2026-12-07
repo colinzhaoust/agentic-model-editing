@@ -10,7 +10,7 @@ first, 0 of 12 predictions held.
 exploratory. Ledger row 4.
 
 *Context.* The post's main result is one test-time edit that held up on questions the model had never seen. Its
-Section 4 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
+Section 1 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
 ledger was drawn up afterwards from the project's records, with rows chosen by us, so it is a list, not a rate.
 A *test-time edit* is any change to a model's behaviour made without retraining it.
 
@@ -66,4 +66,4 @@ Three controls on the score are not enough: a score can credit replies that are 
 credited replies has to be read. Our guess is that these small models have no ready "no call" reply for an edit to
 select, which is the opposite of the pushback task of the post's main result.
 
-[Back to the post: Section 4, the ledger](../FINDINGS.md#s4) · [Section 6, what you can do](../FINDINGS.md#s6)
+[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1) · [Section 5, what you can do](../FINDINGS.md#s5)

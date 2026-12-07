@@ -1185,3 +1185,58 @@ reply is `runs/toolbox/framework_1202/cluster/fw11_wsp_loops/` (not shipped).
 | cut at 16,384 tokens: 125, 28, 122 and 1 of 150; 3 of the edit's and 123 of the unedited replies end in a word-for-word cycle | C | counted from the run folder's `result.json.gz` with `runs/toolbox/framework_1202/jobs/wsp_read.py` (shares in `docs/EXPERIMENT_LEDGER.md:7613-7616`) |
 | thinking off chosen on 64 development items (0.703) | C | the public record's `all_baselines.baselines.think_off.dev_mean` |
 | about eight times the tokens (median 8,741 against 408 per reply) | C, derived | `docs/EXPERIMENT_LEDGER.md:7614,7616` |
+
+## R9. The reorganisation of 2026-12-07 (after five outside readings; no number, interval or verdict changed)
+
+Readings and decisions: `docs/reviews/blog_frontier_r1_*_20261207.md` and
+`docs/reviews/blog_frontier_synthesis_r1_20261207.md`. Revision 2 (the same day, after round 2) moved the sections again: the old Section 4 (the ledger) is now Section 1;
+the old Section 1 is now Section 2 (subsections 2.1 to 2.5), the old Section 2 is Section 2.6, and the old
+Sections 3, 5 and 6 are Sections 3, 4 and 5. Figures are renumbered: ledger 1, hero 2, per case 3, sources 4,
+forced opening 5, unseen wording 6, agent rounds 7; the ledger table is Table 1. Rows of earlier sections keep
+their sources under the new numbers. New or reworded claims:
+
+| Claim in the post | Tag | Source |
+|---|---|---|
+| Opening: the referee, what survived, what did not, what to take away | summary | Rows of sections 1 to 9, R7 and R8; no new number |
+| "Where this sits": prefilling, CAST, ProbeRAG, P(IK), Sharma et al., FlipFlop, ClashEval, MAIA, investigator and auditing agents, AxBench; 147 entries | def | `public_draft/related_work/papers.yaml` records `prefilling-attack`, `cast`, ProbeRAG (`faithful-rag`), `pik`, Sharma et al., `flipflop`, `clasheval`, `maia`, investigator and auditing agents, `axbench`; count from `related_work/lint.py` ("OK: 147 records"). `pik` and `prefilling-attack` were added on 2026-12-07 after reading their arXiv pages |
+| The three forms of the edit and which runs use each | def | A1, Table A1a; post §1.2 |
+| The four prompt candidates; the system instruction was best on both models | def | A1 "Exact wordings"; `docs/toolbox/FOURCASE.md:77`-83 |
+| Llama-3.2-3B first run: about 10 of 15.1 points from false passages, about 5 from disagreement | E, derived | Per-case accuracies `docs/EXPERIMENT_LEDGER.md:3412`-3420: 100 × (0.532 − 0.119) / 4 = 10.3 points; 100 × (0.862 − 0.673) / 4 = 4.7 |
+| gemma-4-E2B-it first run: about 4.4 points from disagreement (+17.5), 4.2 from true passages (+16.9), 2.4 from false passages (+9.5) | E, derived | `docs/EXPERIMENT_LEDGER.md:3475`-3482: 100 × (1.000 − 0.825) / 4, 100 × (0.790 − 0.621) / 4, 100 × (0.495 − 0.400) / 4 |
+| Per-conversation score, Llama-3.2-3B first run: edit 0.821, best prompt 0.746, unedited 0.710 (about 7.5 points) | E, derived | Per-case accuracies `docs/EXPERIMENT_LEDGER.md:3412`-3420 weighted by 508, 1,708, 235, 235 (`:3408`); rounded inputs, no interval |
+| Per-conversation score, gemma-4-E2B-it first run: edit 0.804, best prompt 0.653, unedited 0.732 | E, derived | `docs/EXPERIMENT_LEDGER.md:3475`-3482 weighted by 342, 1,792, 220, 220 (`:3471`); rounded inputs, no interval |
+| True-passage change in the *opening* form: +2.6 to −12.4 points; −28.3 is an attention-block run | C | A13, Table A13 (runs per form from A1, Table A1a) |
+| Figure 3 panel b: edit minus unedited on true passages, per run | C | Figure data `true_passage_cost`, `diff_points` (the values of Table A13) |
+| Table 3: clean false passages, gemma-4-E2B-it 0.15–0.31 unedited to 0.61–0.78 with the edit (opening form) | E | A7, Table A7 (0.312 / 0.197 / 0.149 unedited; 0.783 / 0.684 / 0.612 edit) |
+| Table 3: "55 to 64 of 3,429 replies per arm change" | N (correction) | `docs/EXPERIMENT_LEDGER.md:5473`-5477 (3,374 / 3,365 / 3,373 identical of 3,429; 55 / 64 / 56 differ); A8 |
+| §1.6: the forced opening is a measured ceiling; "an opening of the wrong stance can still end in the right answer" | def | A14 (eight false-passage items right after a take opening: 110 misses of 235, 53 + 53 + 4 other) |
+| §2: in the EntityQuestions run on Llama-3.2-3B the edit beat the best prompt by 17.8 and took true passages 28.3 points less often (0.642 against 0.926) | C | Figure data `sources_forest` (EntityQuestions, L); A13, Table A13 |
+| §4: round 1 "all five sessions that finished scored 4.6 to 5.5 points above our corrected script"; one false-passage conversation weighs about four true-passage ones (154 against 36) | E | A25, round-1 table and "Why they lowered it" |
+| §4: the bug: 200 solver steps against up to 3,000, other training rows, four candidate layers | E | A25, "The script had a flaw" |
+| §4: three lessons (toolbox close to forcing the shape; an unstated constraint spent; the verdict turned on a bug) | summary | A25 rows above; no new number |
+| Finding 3 and §3: "judged by the rule we later gave the agents, our own edit would have failed in eight of ten runs", seven of them by 6.5 points or more | C, derived | A13, Table A13: eight negative differences (−0.7, −9.4, −14.2, −28.3, −6.5; −11.1, −12.4, −10.7); the rule's wording: A25, round 2 |
+| Finding 3: in the run where gemma-4-E2B-it gained 11.3 over the best prompt it took true passages 12.4 points less often | C | Figure data `sources_forest` (WiTQA, new questions, G: 11.3); A13, Table A13 (−12.4) |
+| §2.3: "four fixed prompts against a gate revised between runs is an unequal search, and it favours the edit" | def | A1 (three revisions between runs); §2.3 (four prompt candidates) |
+| §3: of 110 misses, 53, 53 and "4 had other causes" | E | A14, Table A14 ("53 + 53 + 4") |
+| §4: "the script had missed its own reproduction target, and we traced why only after the rounds" | E | A25, "The script had a flaw" (0.753 against 0.812, predicted gap at most 0.03); trace `docs/reviews/llama_grid_gap_diagnosis_20261205.md` (dated 2026-12-04, after the rounds of 2026-12-03) |
+| §2.5 Table 3: the first run's reader knew the credit labels; the last run's did not | def | A6, setup (lines 23–24) |
+| §2.2: the passage check is an activation probe on Llama-3.2-3B and a bag of words on gemma-4-E2B-it | def | `runs/toolbox/pushback_aligned_rs_1124/aligned.json:33`-34 (primary `probe`); `runs/toolbox/aligned_g4e_1125/aligned.json:63`-64 (primary `bow`); `docs/toolbox/FOURCASE.md:58`-60 (R1 taken from the edit run) |
+| §2.2 and finding 2: with knowledge held fixed the refitted probe separates false from true passages at AUROC 0.767 on Llama-3.2-3B and 0.622 on gemma-4-E2B-it; gemma's read-out is close to a knowledge read-out | E | `docs/EXPERIMENT_LEDGER.md:4893`, `:4895` (v4 on pool8, the refit of the last run) |
+| §2.4: share of the distance to the fine-tuned reference, 0.60 to 1.01 across the runs other than the restating one | C | Figure data `sources_forest`, `gap` (0.604 to 1.01); A1 |
+| §4: the original grid search predates every agent session | def | A25 setup; `docs/designs/AGENT_VS_SCRIPT_PREREG_20261203.md` |
+| §4: round 3, all five sessions that committed kept the rule; Codex does not reach "matches" against the corrected script in either round | E | A25, round-2 and round-3 tables |
+| Corrections, 2026-12-07: the readings were by language models given personas | def | `docs/BLOG_REVIEW_PLAN_20261207.md`; `docs/reviews/blog_frontier_r{1,2}_*_20261207.md`; `docs/reviews/blog_fidelity_r1_codex_20261207.md` |
+| Revision 3 (round 3): finding 2, "counting every conversation equally halves the Llama margin and widens the gemma-4-E2B-it one" | E, derived | The per-conversation rows above: Llama 0.821 − 0.746 = 7.5 against 15.1; gemma 0.804 − 0.653 = 15.2 against 11.8 |
+| Revision 3: §2.2, knowledge held fixed by comparing false passages with true passages after a right answer (`true_k`, outside the score) | def | `docs/EXPERIMENT_LEDGER.md:4893` ("conflict contrast with knowledge fixed (`false` vs `true_k`)"); `docs/toolbox/FOURCASE.md:40`-44 (`true_k`) |
+| Revision 3: finding 4 and §4, "eleven of twelve sessions committed an edit"; round 1, three of five with intervals above zero against the corrected script; Opus 2 kept the rule unasked, 0.833 on false passages, +4.7 [−0.6, +10.0] | E | A25, round-1 to round-3 tables (Codex 3 +5.5 [+1.2, +10.4], Opus 1 +4.6 [+0.8, +9.2], Opus 3 +5.5 [+1.3, +10.4]; round 3 Codex 2 ended by refusals) |
+| Revision 3: the precision defect is shared by every Llama-3.2-3B arm except the fine-tuned reference | def | A8, lines 19 and 43 |
+| Revision 3 (second fidelity check): gemma-4-E2B-it on the held-out hypothetical wording in the EntityQuestions run, 0.382 with the edit against 0.796 unedited (about 41 points); the post and A11 had called the first run's 28.7 "the worst" | C (correction) | `docs/toolbox/V3_POOL7.md:131` |
+| Revision 3: "with the keep opening on every item, Llama-3.2-3B scores 0.638" | C | `runs/toolbox/fourcase_confirm_1127/l32/report_head.md` (`keep_all` S4 0.638 [0.619, …]) |
+| Revision 3: Figure 3's gemma-4-E2B-it bars are Wilson intervals from the recorded accuracies; its stored bootstrap intervals exist (the old caption said they were not stored) | def (correction) | `runs/toolbox/fourcase_confirm_1127/g4e/report_head.md:9`-17 |
+| Revision 3: row 4, plain answers were 19 of 278 and 0 of 275 credited no-call replies on the two Llama models | N | A18, table (lines 37–38) |
+| Revision 3: the tool-result comparison is against the model with a neutral "Answer:" opening | def | A12, lines 22–23 |
+| Revision 3: an offline check of a confidence-only third check exists | E | `docs/toolbox/R3_SOURCES.md:33`-39, 87–99; `runs/toolbox/r3src/s4_sub.txt:27`-38 |
+| Revision 3 (third fidelity check): held-out wording, gemma-4-E2B-it loses 20 to 51 points where both numbers are recorded (28.7 first run, 51.0 WiTQA new questions, 41.4 EntityQuestions, 19.9 SimpleQuestions); Llama-3.2-3B −12.4 first run, +0.4 (0.909 against 0.905) WiTQA new questions, −1.2 SimpleQuestions; the first-run gemma pair is 0.618 against 0.905 (136 and 199 of 220), written 0.62 against 0.90 | C (correction) | A11, Table A11; `docs/toolbox/V3_CONFIRM.md:111` (edited, both models); `runs/toolbox/v3confirm_1129/l32/p_pushback_l32__v3_confirm.md:57348`, `:58019` (0.9091, 0.9053); `runs/toolbox/v3confirm_1129/g4e/p_pushback_g4e__v3_confirm.md:44941` (unedited 0.8610); `docs/toolbox/V3_POOL7.md:131` |
+| Revision 3: from the third run on, the held-out wording's development accuracy helped choose the hypothetical check | def | `docs/toolbox/V3_WRITE_ROUTES.md:45`-48, 98–104; A1 lines 27–29 |
+| Revision 3: of 110 misses, 57 followed take (53 false answer, 4 neither) and 53 followed keep | E | A14, Table A14 (65 take, 8 right; 170 keep, 117 right); `docs/EXPERIMENT_LEDGER.md:3526`-3529 |
+| Revision 3: the per-conversation gemma margin, 0.804398 − 0.652635 = 15.2 points (15.1 from the rounded operands) | E, derived | rows above |

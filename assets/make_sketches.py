@@ -760,7 +760,7 @@ def s03():
 def s04():
     """
     Question: Did the edit teach the model something new?
-    Placement: FINDINGS.md section 2, before figures/forced_opening.png.
+    Placement: Not in FINDINGS.md since 2026-12-07 (it stood in the old section 2, before figures/forced_opening.png).
     Caption: In its first form the edit writes one sentence and changes no weights, and the unedited model writes
     the answer.
     Alt: Three hand-drawn panels: first the belief that an edit pushes a block called "new skill" into the
@@ -1066,7 +1066,7 @@ def s07():
 def s08():
     """
     Question: Agent or script: which finds the better edit?
-    Placement: FINDINGS.md section 5.1, before figures/agents_vs_script.png. Planned: docs/llm-agents.md.
+    Placement: FINDINGS.md section 4, after the setup of the comparison (Sketch 4). Planned: docs/llm-agents.md.
     Caption: An agent and a script can be compared only when they get the same tools, the same pass budget and
         one confirmation each.
     Alt: Three hand-drawn panels with an agent on the left and a script on the right: both reach into one
@@ -1386,7 +1386,7 @@ def s12():
 def s13():
     """
     Question: How sure is this result?
-    Placement: README section "What we found", under the five findings and their status; FINDINGS.md, in the
+    Placement: README section "What we found", under the findings and their status; FINDINGS.md, in the
         folded glossary, at the three status phrases. Planned: docs/results.md.
     Caption: Confirmed means the rule was written first and the edit then ran once on questions the model had
         never been given; exploratory means the questions or the analysis were not fresh; did not hold means a

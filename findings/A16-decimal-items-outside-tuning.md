@@ -9,7 +9,7 @@ the edits flipped a preference about the length of a number rather than repairin
 stands. Ledger row 2.
 
 *Context.* The post's main result is one test-time edit that held up on questions the model had never seen. Its
-Section 4 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
+Section 1 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
 ledger was drawn up afterwards from the project's records, with rows chosen by us, so it is a list, not a rate.
 A *test-time edit* is any change to a model's behaviour made without retraining it.
 
@@ -47,4 +47,4 @@ expose it. It does not show that decimal comparison cannot be repaired in this m
 of gemma-3-1b-it carried to reworded items, a candidate exception listed in
 [A21](A21-gains-not-in-the-ledger.md).
 
-[Back to the post: Section 4, the ledger](../FINDINGS.md#s4)
+[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1)

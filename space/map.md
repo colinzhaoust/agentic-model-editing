@@ -14,18 +14,18 @@ On this page: [the shape of the field](#the-shape-of-the-field-in-counts) · [op
 
 ## The shape of the field, in counts
 
-Counted from the tags of the 145 works in [the list](../related_work/README.md), 10 of them this repository's own results. The map below draws the same counts.
+Counted from the tags of the 147 works in [the list](../related_work/README.md), 10 of them this repository's own results. The map below draws the same counts.
 
-- **Who chose the edit (rows).** 70 of the 145 works (48%) study no chooser: they are methods, libraries, benchmarks and critiques, on the shelf. Of the rest, a script chose the edit in 33, an agent in 20, training in 19 and a human in 3.
-- **Where the edit acts (columns).** Works per column, from left to right on the map: read only 45, prompt 6, activations 39, attention 2, decoding 5, weights 20, merge 22, trained in 6.
-- **Empty cells.** 17 of the 40 cells of the grid hold no work.
-- **How it was judged.** Of the three comparisons this repository's referee asks of every edit, the summaries name the unedited model in 24, a prompt baseline in 15 and a placebo in 15. Only 1 of the 145 names all three, and it is one of this repository's results.
+- **Who chose the edit (rows).** 70 of the 147 works (48%) study no chooser: they are methods, libraries, benchmarks and critiques, on the shelf. Of the rest, a script chose the edit in 34, an agent in 20, training in 20 and a human in 3.
+- **Where the edit acts (columns).** Works per column, from left to right on the map: read only 47, prompt 6, activations 39, attention 2, decoding 5, weights 20, merge 22, trained in 6.
+- **Empty cells.** 16 of the 40 cells of the grid hold no work.
+- **How it was judged.** Of the three comparisons this repository's referee asks of every edit, the summaries name the unedited model in 24, a prompt baseline in 15 and a placebo in 15. Only 1 of the 147 names all three, and it is one of this repository's results.
 
 The tags come from short summaries (the `judged_by` text is at most 14 words), so the comparison counts are a lower bound: a work that ran a placebo but whose summary does not say so counts as not naming one. The list is curated and the tags are ours, so the counts describe this list, not the whole literature.
 
 <img src="../assets/map/space_map.png" alt="A grid with eight columns for where an edit acts (read only, prompt, activations, attention, decoding, weights, merge, trained in) and five rows for who chose it (a human, an agent, a script, the shelf, training). Each cell shows how many listed works fall in it, one mark per work and up to three titles; outlines name the areas of the field, a blue ground marks where this repository works, and its own results are blue stars." width="850">
 
-*The map. Of 145 listed works, 70 sit on the shelf (a method or a critique with no chooser studied) and 33 were chosen by a script; an agent chose in 20, and in 6 of those the edit acts at test time between the prompt and decoding, 2 of them ours. One mark is one work, placed at its first listed edit site; a star is a result of this repository. The fill counts how many of three comparisons (unedited model, best prompt, placebo) our short summary of the work names: an open mark means "not stated in our summary", not "not done". The list is curated and the tags are ours.*
+*The map. Of 147 listed works, 70 sit on the shelf (a method or a critique with no chooser studied) and 34 were chosen by a script; an agent chose in 20, and in 6 of those the edit acts at test time between the prompt and decoding, 2 of them ours. One mark is one work, placed at its first listed edit site; a star is a result of this repository. The fill counts how many of three comparisons (unedited model, best prompt, placebo) our short summary of the work names: an open mark means "not stated in our summary", not "not done". The list is curated and the tags are ours.*
 
 ## Open questions
 
@@ -44,7 +44,7 @@ Six directions are open. Each one has, on [the open-questions page](open_questio
 2. Take its `chosen_by` tag: that is the row.
 3. Its mark is filled by how many of `unedited`, `prompt` and `placebo` its `controls` tag names: none, one or two, or all three.
 
-No judgement is needed beyond the tags. 14 of the 145 works list more than one edit site; each is placed once, at the first site, and its section below names the others. The same rule places this repository's own results.
+No judgement is needed beyond the tags. 14 of the 147 works list more than one edit site; each is placed once, at the first site, and its section below names the others. The same rule places this repository's own results.
 
 ## Columns: where the edit acts
 
@@ -52,7 +52,7 @@ From left to right the columns follow a token through the model and then move to
 
 ### read only
 
-No edit is made: the work reads, explains, audits or measures a model. This is the list's tag `none`. Probes, interpretability agents, benchmarks and surveys are placed here. Example: [A Multimodal Automated Interpretability Agent (MAIA)](../related_work/README.md#maia). 45 works.
+No edit is made: the work reads, explains, audits or measures a model. This is the list's tag `none`. Probes, interpretability agents, benchmarks and surveys are placed here. Example: [A Multimodal Automated Interpretability Agent (MAIA)](../related_work/README.md#maia). 47 works.
 
 ### prompt
 
@@ -94,7 +94,7 @@ An LLM agent or a reinforcement-learning agent looked at the model through tools
 
 ### a script
 
-A fixed rule or a search with no language model in the loop chose the edit: a recipe, a grid, an evolutionary or Bayesian search. This is the list's tag `scripted`. Example: [Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time](../related_work/README.md#model-soups). 33 works.
+A fixed rule or a search with no language model in the loop chose the edit: a recipe, a grid, an evolutionary or Bayesian search. This is the list's tag `scripted`. Example: [Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time](../related_work/README.md#model-soups). 34 works.
 
 ### the shelf
 
@@ -102,7 +102,7 @@ No chooser is studied; this is the list's tag `na`. The work is a method, a libr
 
 ### training
 
-The edit, or the thing that produces it, was learned by gradient training: a trained intervention, a hypernetwork that emits adapters, a trained auditor. Example: [ReFT: Representation Finetuning for Language Models](../related_work/README.md#reft). 19 works.
+The edit, or the thing that produces it, was learned by gradient training: a trained intervention, a hypernetwork that emits adapters, a trained auditor. Example: [ReFT: Representation Finetuning for Language Models](../related_work/README.md#reft). 20 works.
 
 ## Marks: how it was judged
 
@@ -110,7 +110,7 @@ Each record has a free-text `judged_by` summary of at most 14 words and, where t
 
 | Mark | Meaning | Works |
 |---|---|---|
-| open | our summary names none of the three | 98 |
+| open | our summary names none of the three | 100 |
 | half | our summary names one or two | 46 |
 | full | our summary names all three | 1 |
 
@@ -154,7 +154,7 @@ What can be read from a model and how results are checked: probes, benchmarks, s
 
 ### Learned controllers and adapters
 
-Whatever the site, the edit was learned by training. Cells: read only × training to trained in × training. 19 works. In the list: Adaptation and editable models.
+Whatever the site, the edit was learned by training. Cells: read only × training to trained in × training. 20 works. In the list: Adaptation and editable models.
 
 ### Open: built to be editable
 
@@ -217,10 +217,10 @@ Each number links to the works in that cell.
 |---|---|---|---|---|---|---|---|---|---|
 | **a human** | 0 | 0 | [1](#cell-activations-human) | 0 | 0 | 0 | [2](#cell-merge-human) | 0 | 3 |
 | **an agent** | [5](#cell-none-agent) | [2](#cell-prompt-agent) | [4](#cell-activations-agent) | 0 | 0 | [7](#cell-weights-agent) | [2](#cell-merge-agent) | 0 | 20 |
-| **a script** | 0 | 0 | [11](#cell-activations-scripted) | [1](#cell-attention-scripted) | [5](#cell-decoding-scripted) | [3](#cell-weights-scripted) | [13](#cell-merge-scripted) | 0 | 33 |
+| **a script** | [1](#cell-none-scripted) | 0 | [11](#cell-activations-scripted) | [1](#cell-attention-scripted) | [5](#cell-decoding-scripted) | [3](#cell-weights-scripted) | [13](#cell-merge-scripted) | 0 | 34 |
 | **the shelf** | [38](#cell-none-na) | [4](#cell-prompt-na) | [17](#cell-activations-na) | [1](#cell-attention-na) | 0 | [7](#cell-weights-na) | [3](#cell-merge-na) | 0 | 70 |
-| **training** | [2](#cell-none-training) | 0 | [6](#cell-activations-training) | 0 | 0 | [3](#cell-weights-training) | [2](#cell-merge-training) | [6](#cell-training-training) | 19 |
-| **all** | 45 | 6 | 39 | 2 | 5 | 20 | 22 | 6 | 145 |
+| **training** | [3](#cell-none-training) | 0 | [6](#cell-activations-training) | 0 | 0 | [3](#cell-weights-training) | [2](#cell-merge-training) | [6](#cell-training-training) | 20 |
+| **all** | 47 | 6 | 39 | 2 | 5 | 20 | 22 | 6 | 147 |
 
 <a id="cell-activations-human"></a>
 
@@ -293,6 +293,14 @@ Each number links to the works in that cell.
 
 - ★ [Cards for merging: an agent that reads model cards merges models](../related_work/README.md#ours-merging-agent-cards) (comparisons named: placebo)
 - [Reinforced Model Merging](../related_work/README.md#reinforced-merging)
+
+<a id="cell-none-scripted"></a>
+
+#### read only × a script
+
+1 work; tags `edit_site: none`, `chosen_by: scripted`.
+
+- [Jailbreaking Leading Safety-Aligned LLMs with Simple Adaptive Attacks](../related_work/README.md#prefilling-attack)
 
 <a id="cell-activations-scripted"></a>
 
@@ -478,8 +486,9 @@ Each number links to the works in that cell.
 
 #### read only × training
 
-2 works; tags `edit_site: none`, `chosen_by: training`.
+3 works; tags `edit_site: none`, `chosen_by: training`.
 
+- [Language Models (Mostly) Know What They Know](../related_work/README.md#pik)
 - [Scaling Automatic Neuron Description](../related_work/README.md#automatic-neuron-description) (comparisons named: human, held_out)
 - [Fine-Tuned Lie Detectors Failed to Generalize](../related_work/README.md#lie-detectors-fail) (comparisons named: prompt, held_out)
 
@@ -532,11 +541,11 @@ Each number links to the works in that cell.
 
 These are counts of this list, which is curated, with tags that are ours; they describe the list, not the literature.
 
-- **Crowded.** [read only × the shelf](#cell-none-na) holds 38; [activations × the shelf](#cell-activations-na) holds 17; [merge × a script](#cell-merge-scripted) holds 13. Together these three cells hold 68 of the 145 works.
-- **Who chooses.** 70 works study no chooser, 33 use a script, 20 an agent, 19 training and 3 a human.
+- **Crowded.** [read only × the shelf](#cell-none-na) holds 38; [activations × the shelf](#cell-activations-na) holds 17; [merge × a script](#cell-merge-scripted) holds 13. Together these three cells hold 68 of the 147 works.
+- **Who chooses.** 70 works study no chooser, 34 use a script, 20 an agent, 20 training and 3 a human.
 - **The agent row.** Its 20 works are: 5 read only, 2 prompt, 4 activations, 7 weights, 2 merge. It has no entry under: attention, decoding, trained in.
-- **Empty cells.** 17 of the 40 cells have no entry. Outside the training row the column *trained in* holds 0 works: in this list nobody but training chooses what is trained in.
-- **Ours.** 10 of the 145 entries are results of this repository, placed by the same rule: 2 in [activations × an agent](#cell-activations-agent), 1 in [merge × an agent](#cell-merge-agent), 2 in [activations × a script](#cell-activations-scripted), 3 in [decoding × a script](#cell-decoding-scripted), 1 in [weights × a script](#cell-weights-scripted), 1 in [read only × the shelf](#cell-none-na).
+- **Empty cells.** 16 of the 40 cells have no entry. Outside the training row the column *trained in* holds 0 works: in this list nobody but training chooses what is trained in.
+- **Ours.** 10 of the 147 entries are results of this repository, placed by the same rule: 2 in [activations × an agent](#cell-activations-agent), 1 in [merge × an agent](#cell-merge-agent), 2 in [activations × a script](#cell-activations-scripted), 3 in [decoding × a script](#cell-decoding-scripted), 1 in [weights × a script](#cell-weights-scripted), 1 in [read only × the shelf](#cell-none-na).
 
 ## Where to start
 

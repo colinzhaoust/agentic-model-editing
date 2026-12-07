@@ -1425,6 +1425,40 @@
   start_here: false
   in_this_repo: "not implemented here"
 
+- id: "pik"
+  title: "Language Models (Mostly) Know What They Know"
+  who: "Kadavath et al. (Anthropic)"
+  date: "2022-07-11"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2207.05221"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "training"
+  judged_by: "Calibration of answers and of a trained P(IK) prediction across tasks"
+  note: "Models are trained to predict P(IK), the probability that they know the answer to a question."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "prefilling-attack"
+  title: "Jailbreaking Leading Safety-Aligned LLMs with Simple Adaptive Attacks"
+  who: "Andriushchenko et al."
+  date: "2024-04-02"
+  venue: "ICLR 2025"
+  links:
+    paper: "https://arxiv.org/abs/2404.02151"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "none"
+  chosen_by: "scripted"
+  judged_by: "Attack success rate against safety-aligned models"
+  note: "Simple adaptive attacks, including prefilling the start of the assistant's reply, jailbreak aligned models."
+  start_here: false
+  in_this_repo: "not implemented here"
+
 - id: "flipflop"
   title: "Are You Sure? Challenging LLMs Leads to Performance Drops in the FlipFlop Experiment"
   who: "Laban et al. (Salesforce)"

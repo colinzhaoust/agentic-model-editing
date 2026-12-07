@@ -427,18 +427,13 @@ Three of the open directions:
 ## What we found
 
 <!-- generated: findings -->
-The post: [**Agentic model editing: picking a small model's first sentence beat the best of four prompts by 11 to 16 points, and broke on a new wording**](FINDINGS.md).
-Its five findings, in its own words and with the status it gives each:
+The post: [**Agentic model editing, refereed: four of our gains fell, one edit survived, and agents spent a rule we had not told them**](FINDINGS.md).
+Its four findings, in its own words and with the status it gives each:
 
-1. **One kind of edit held on unseen questions: picking the reply's opening beat the best prompt by 11 to 16
-   points, and later forms that do more reached 18 to 22 on Llama-3.2-3B.** *Confirmed on unseen questions.*
-2. **The first form of the edit only chooses how the reply begins; on Llama-3.2-3B's false passages even a
-   perfect gate stays 13 points below fine-tuning.** *The first half follows from the edit's form; the counts are exploratory.*
-3. **The edit breaks outside what it was fitted on (0.62 against 0.91 unedited on a new wording), and it costs
-   true passages (up to 28 points).** *Did not hold.*
-4. **Four other gains from edits did not hold up under a control; a list, not a rate.** *Did not hold.*
-5. **Told our script's rule, agents built the same kind of edit and ended within a few points of our corrected
-   script (4.8 below to 2.7 above); against the flawed version they ran against, Opus had beaten it.** *Exploratory, on questions used before.*
+1. **The referee caught gains that a score alone would have reported.** *Our gains did not hold (a list, not a rate); the published edit: no claim.*
+2. **One kind of edit survived: a probe choosing the reply's first sentence.** *Confirmed on unseen questions.*
+3. **It costs: it holds wrong answers against true corrections, and it breaks off its fitting data.** *Did not hold to our predictions.*
+4. **Agents spent a rule we had not stated, and did not beat our corrected script once told it.** *Exploratory, on questions used before.*
 <!-- end generated: findings -->
 
 <p align="center"><img src="assets/sketches/S13-labels.png" alt="Three hand-drawn panels, one per status: for &quot;confirmed&quot; a pinned rule sheet comes first, then an envelope of unused questions is opened, then the referee's clipboard, and a tick; for &quot;exploratory&quot; the envelope was already open and the rule sheet, drawn dashed, came after it. For &quot;did not hold&quot; a cross lands beside the target on a pinned sheet, and the result keeps its row on a board of results." width="850"/></p>

@@ -154,14 +154,29 @@ def model_legend(ax, loc="lower right", color=EDIT, **kw):
 CHANGED = {
     "PopQA": "first form of the edit",
     "WiTQA": "kept answers restated",
-    "WiTQA, new questions": "keeping done in the model",
+    "WiTQA, new questions": "the model writes kept answers again",
     "EntityQuestions": "same edit, new source",
     "SimpleQuestions": "third check refitted",
+}
+
+# The form of the edit in each run, per model (A1): the opening alone, the opening with the kept answer restated,
+# or the opening with attention to the passage blocked.
+FORM = {
+    "PopQA": ("opening", "opening"),
+    "WiTQA": ("opening + restate", "opening + restate"),
+    "WiTQA, new questions": ("opening + attention block", "opening"),
+    "EntityQuestions": ("opening + attention block", "opening"),
+    "SimpleQuestions": ("opening + attention block", "opening"),
 }
 
 
 def run_label(r):
     return f"{r['source']}\n{CHANGED[r['source']]}"
+
+
+def form_label(r):
+    llama, gemma = FORM[r["source"]]
+    return f"{r['source']}\nLlama: {llama}\ngemma: {gemma}"
 
 
 def forest_two_models(ax, runs, key_l="L", key_g="G", digits=1, label_side="right", color=EDIT, scale=1.0):
@@ -176,9 +191,9 @@ def forest_two_models(ax, runs, key_l="L", key_g="G", digits=1, label_side="righ
             point(ax, y + off, d, color, marker=marker, filled=filled, scale=scale)
             txt = signed(d["v"] * scale, digits) if digits == 1 else fmt(d["v"] * scale, digits)
             if label_side == "right":
-                ax.text(d["hi"] * scale, y + off, "  " + txt, va="center", ha="left", fontsize=FS - 1.5, color=INK2)
+                ax.text((d.get("hi") if d.get("hi") is not None else d["v"]) * scale, y + off, "  " + txt, va="center", ha="left", fontsize=FS - 1.5, color=INK2)
             else:
-                ax.text(d["lo"] * scale, y + off, txt + "  ", va="center", ha="right", fontsize=FS - 1.5, color=INK2)
+                ax.text((d.get("lo") if d.get("lo") is not None else d["v"]) * scale, y + off, txt + "  ", va="center", ha="right", fontsize=FS - 1.5, color=INK2)
     ax.set_yticks(ys)
     ax.set_yticklabels([run_label(r) for r in runs])
     ax.set_ylim(-0.6, n - 0.4)
@@ -264,28 +279,32 @@ def fig_per_case(D):
 
 
 def fig_sources_forest(D):
+    """Panel a: the gain over the best prompt; panel b: the change on true passages against the unedited model,
+    the price the four-case score hides. Rows name each model's form of the edit."""
     d = D["sources_forest"]
     runs = d["runs"]
-    fig, axes = plt.subplots(1, 2, figsize=(11.2, 5.3), sharey=True, gridspec_kw={"width_ratios": [1.15, 1]})
+    cost = {r["source"]: r for r in D["true_passage_cost"]["runs"]}
+    assert [r["source"] for r in runs] == list(cost), "the two panels must list the same runs in the same order"
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 6.2), sharey=True, gridspec_kw={"width_ratios": [1, 1.1]})
     ax = axes[0]
     forest_two_models(ax, [dict(r, L=r["over_prompt"]["L"], G=r["over_prompt"]["G"]) for r in runs])
     ax.axvline(0, color=PROMPT, lw=1.6)
     ax.text(0.3, len(runs) - 0.47, "best prompt", fontsize=FS - 2, color=INK2, va="top", ha="left")
     ax.set_xlim(-1, 27.5)
-    ax.set_xlabel("Edit minus best prompt (points of four-case score)")
+    ax.set_xlabel("Edit minus best prompt\n(points of four-case score)")
     ax.set_title("a  Gain over the best prompt")
     ax = axes[1]
-    forest_two_models(ax, [dict(r, L=r["gap"]["L"], G=r["gap"]["G"]) for r in runs], digits=2, label_side="left")
-    ax.axvline(1.0, color=REF, lw=1.6, ls=(0, (5, 3)))
-    ax.text(1.012, len(runs) - 0.44, "fine-tuned\nreference", fontsize=FS - 2, color=INK, va="top", ha="left",
+    forest_two_models(ax, [dict(r, L=cost[r["source"]]["L"]["diff_points"], G=cost[r["source"]]["G"]["diff_points"])
+                           for r in runs], label_side="left")
+    ax.axvline(0.0, color=BASE, lw=1.6)
+    ax.text(0.6, len(runs) - 0.47, "unedited\nmodel", fontsize=FS - 2, color=INK2, va="top", ha="left",
             linespacing=0.95)
-    ax.text(0.012, -0.56, "best\nprompt", fontsize=FS - 2, color=INK2, va="bottom", ha="left", linespacing=0.95)
-    ax.axvline(0.0, color=PROMPT, lw=1.6)
-    ax.set_xlim(-0.03, 1.33)
-    ax.set_xlabel("Share of the distance to the reference")
-    ax.set_title("b  Distance to fine-tuning")
+    ax.set_xlim(-38, 8)
+    ax.set_xlabel("Edit minus unedited model\n(points of true-passage accuracy)")
+    ax.set_title("b  Change on true passages")
+    axes[0].set_yticklabels([form_label(r) for r in runs])          # after both panels: the y axis is shared
     fig.legend(handles=model_handles(), loc="upper center", ncol=2, bbox_to_anchor=(0.56, 1.0), columnspacing=2.2)
-    fig.tight_layout(rect=(0, 0, 1, 0.94), w_pad=2.0)
+    fig.tight_layout(rect=(0, 0, 1, 0.95), w_pad=2.0)
     return save(fig, "sources_forest")
 
 

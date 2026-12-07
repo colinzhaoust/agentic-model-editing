@@ -410,7 +410,7 @@
    ]
   },
   "sources_forest": {
-   "title": "Edit minus best prompt, and share of the gap to the fine-tuned reference, by question source",
+   "title": "Edit minus best prompt by question source (panel a; panel b plots true_passage_cost diff_points); the gap shares are quoted in the text",
    "unit_a": "points of S4 (edit minus best prompt)",
    "unit_b": "gap recovered",
    "runs": [

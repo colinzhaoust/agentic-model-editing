@@ -8,7 +8,7 @@ the same agent without cards, by +3.4 points [1.1, 5.7]. But it did not beat a b
 stands. Ledger row 5, a claim about an agent rather than a gain from an edit.
 
 *Context.* The post's main result is one test-time edit that held up on questions the model had never seen. Its
-Section 4 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
+Section 1 keeps a ledger of other score gains from test-time edits of ours that did not hold up once checked. The
 ledger was drawn up afterwards from the project's records, with rows chosen by us, so it is a list, not a rate.
 A *test-time edit* is any change to a model's behaviour made without retraining it.
 
@@ -43,4 +43,4 @@ Cards bring a blind agent back to the level of a black-box search, not above it.
 budget did about as well as either, the setting may leave little for an informed choice to win, so this is weak
 evidence about agents in general.
 
-[Back to the post: Section 4, the ledger](../FINDINGS.md#s4)
+[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1)

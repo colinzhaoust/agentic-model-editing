@@ -41,4 +41,4 @@ edit the least room, which is unfair to the edit rather than to the prompt. It d
 four prompts are not a search, and a prompt found by search could narrow the margin of 11 to 22 points. That
 question is open.
 
-[Back to the post: Section 1.5, the artefact checks](../FINDINGS.md#s15) · [Section 1.3, unfair to each side](../FINDINGS.md#s13)
+[Back to the post: Section 2.5, the artefact checks](../FINDINGS.md#s25) · [Section 2.5, the prompt wording](../FINDINGS.md#s25)

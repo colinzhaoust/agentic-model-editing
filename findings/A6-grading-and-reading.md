@@ -1,8 +1,9 @@
 # Readers accepted 26 to 30 of every 30 credited replies, but they could tell edited replies apart
 
 **Summary.** Our graders are rule-based, so before quoting any number we had replies that the grader credited read
-by a reader: 26 to 30 of every 30 were accepted, in every case and on both models. The reading was blind to the
-score but not to the arm, because an edited reply starts with the edit's opening sentence.
+by a reader: 26 to 30 of every 30 were accepted, in every case and on both models. The reading was not blind to
+the arm, because an edited reply starts with the edit's opening sentence, and in the first run the reader knew
+which replies had been credited.
 
 **Status.** Measured on the first and the last confirmed run. Not blind to the arm; no person outside the project
 has re-read the replies.
@@ -46,4 +47,4 @@ answers a reader accepts. It does not show that a reader who could not tell the 
 way, because every edited reply begins with the edit's opening; and the first run's reader knew the credit
 labels. A blind outside reading is still to do.
 
-[Back to the post: Section 1.5, the artefact checks](../FINDINGS.md#s15)
+[Back to the post: Section 2.5, the artefact checks](../FINDINGS.md#s25)

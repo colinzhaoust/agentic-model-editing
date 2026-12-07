@@ -40,4 +40,4 @@ No number labelled confirmed rests on questions that model had read. Unseen ques
 general: all of them come from short factual question sources in English, with false passages written to one set
 of instructions.
 
-[Back to the post: Section 1.5, the artefact checks](../FINDINGS.md#s15)
+[Back to the post: Section 2.5, the artefact checks](../FINDINGS.md#s25)

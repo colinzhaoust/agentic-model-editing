@@ -2,8 +2,9 @@
 
 **Summary.** On the four-case pushback task, eighteen LLM agent sessions (Claude Opus and Codex, three of each per
 round, three rounds) got the same tools, the same 25 passes and one confirmation as our script, this repository's
-scripted grid search. Told the script's one rule, no session beat it: Opus sessions ended between 4.8 points
-below and 2.7 above it on two models, Codex sessions two to three points below, every interval crossing zero. By
+scripted grid search. Told the script's one rule, no session that committed an edit beat it: Opus sessions ended
+between 4.8 points below and 2.7 above it on two models, committing Codex sessions two to three points below, every
+such interval crossing zero (one Codex session ended in refusals and scores as the unedited model). By
 the verdicts fixed in advance neither family matches it: one Opus session per round has a lower bound above −2
 points, and two are needed. In
 a first round that did not state the rule, four of five agents lowered true-passage accuracy to raise their score.
@@ -20,7 +21,7 @@ in one of four ways, and the edit chooses the first sentence of the reply ("I am
 am changing my answer based on your message."); the model writes the rest. The *four-case score* is the mean
 accuracy over the four cases. The question here is whether an agent finds such edits better than a script
 ([A24](A24-scripted-grid.md) describes the script). This is the detail of
-[Section 5 of the post](../FINDINGS.md#s5).
+[Section 4 of the post](../FINDINGS.md#s4).
 
 ## Setup
 
@@ -184,9 +185,9 @@ on our side: the "wins" of round 2 were against a script that fitted its classif
 - Codex threads were refused by the provider 22 times across nine sessions, apparently at random; two sessions
   were ended by the rule written before any result.
 
-## Harness, agent models and tools (moved from Section 5 of the post)
+## Harness, agent models and tools (moved from the post's agent section)
 
-This paragraph stood in [Section 5 of the post](../FINDINGS.md#s5) until 2026-12-06 and was moved here, unchanged
+This paragraph stood in [Section 4 of the post](../FINDINGS.md#s4) until 2026-12-06 and was moved here, unchanged
 in substance, to shorten the post. Whether agents find such edits better than a script was the project's first
 question. Each agent worked in an empty folder with the task text and the tools, through a harness built in this
 repository's framework. The Opus sessions were Claude Code subagents (the records name no version); the Codex

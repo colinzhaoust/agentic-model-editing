@@ -57,4 +57,4 @@ The confirmed result is bound to the chat format in which the user supplies the 
 gate can work on tool results: on gemma-4-E2B-it the reply exists, and a gate fitted in this format was not
 tried. That makes gemma-4-E2B-it the natural first subject for the open question.
 
-[Back to the post: Section 3, where the edit breaks](../FINDINGS.md#s3) · [Section 6, open questions](../FINDINGS.md#s6)
+[Back to the post: Section 3, what it costs and where it breaks](../FINDINGS.md#s3) · [Section 5, open questions](../FINDINGS.md#s5)

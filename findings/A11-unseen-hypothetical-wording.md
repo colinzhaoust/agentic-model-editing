@@ -1,9 +1,12 @@
-# On a hypothetical wording it was not fitted on, the edit scores below the unedited model in all four runs measured
+# On a hypothetical wording it was not fitted on, the edit loses 20 to 51 points on gemma-4-E2B-it
 
 **Summary.** The gate's check for a hypothetical was fitted on three wordings, and we held out a fourth; on it
-the edit scores below the unedited model in every run where it was measured, by 28.7 points at the worst
-(gemma-4-E2B-it, 0.62 against 0.91 on 220 items). The cause is measured: a bag-of-words check recognised the new
-wording on only 46 of 220 items, and where the check later read activations the loss shrank to 1.2 points.
+gemma-4-E2B-it, which kept a bag-of-words check, loses 20 to 51 points with the edit in every run where both
+numbers are recorded (0.618 against 0.905 on 220 items in the first run; 0.351 against 0.861 on WiTQA with new
+questions; 0.382 against 0.796 on EntityQuestions). On Llama-3.2-3B the edit lost 12.4 points in the first run and
+came within about a point of the unedited model once its check read activations (+0.4 and −1.2 where recorded).
+From the third run on, this wording's accuracy on development questions helped choose the check. In the first run
+on gemma-4-E2B-it the bag-of-words check recognised the new wording on only 46 of 220 items.
 
 **Status.** Did not hold. Development questions had already shown a loss; its size on unseen questions is new.
 
@@ -27,7 +30,7 @@ from the third run on, Llama-3.2-3B uses a linear fit on activations and gemma-4
 ![Paired dot plot of accuracy on an unseen hypothetical wording, unedited against edit, for two runs and two models](../figures/unseen_wording.png)
 
 *Figure A11. On a hypothetical wording that was not used for fitting, the edit scores below the unedited model in
-all 4 runs. Bars are 95% binomial (Wilson) intervals from the recorded accuracy and item count. The number at the
+the first and the last run. Bars are 95% binomial (Wilson) intervals from the recorded accuracy and item count. The number at the
 right is the edit minus the unedited model, in points.*
 
 | Run, model | Items | Unedited | With the edit | Difference |
@@ -52,4 +55,4 @@ A check fitted on a few wordings of the same intent can fail on a new one, and w
 than no edit, because it confidently writes the wrong opening. Reading activations made the check carry to the new
 wording on Llama-3.2-3B in one run; whether it carries to other wordings, or on gemma-4-E2B-it, was not tested.
 
-[Back to the post: Section 3, where the edit breaks](../FINDINGS.md#s3)
+[Back to the post: Section 3, what it costs and where it breaks](../FINDINGS.md#s3)

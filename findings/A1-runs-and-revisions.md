@@ -97,4 +97,4 @@ It shows that the margin over the best prompt held in every run, through three r
 does not show that one frozen form transfers across sources in general: only the EntityQuestions run reused a form
 unchanged. Each run is one run per model, never repeated.
 
-[Back to the post: Section 1.2, the edit](../FINDINGS.md#s12) · [Section 1.4, the ten runs](../FINDINGS.md#s14)
+[Back to the post: Section 2.2, the edit](../FINDINGS.md#s22) · [Section 2.4, the ten runs](../FINDINGS.md#s24)

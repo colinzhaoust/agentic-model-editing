@@ -37,7 +37,7 @@ space/map.md); the sketch is drawn for them but not yet embedded there.
 
 - **File:** `assets/sketches/S04-mode-not-capability.png`
 - **Question:** Did the edit teach the model something new?
-- **Goes:** FINDINGS.md section 2, before figures/forced_opening.png.
+- **Goes:** Not in FINDINGS.md since 2026-12-07 (it stood in the old section 2, before figures/forced_opening.png).
 - **Alt text:** Three hand-drawn panels: first the belief that an edit pushes a block called "new skill" into the model; then what happens instead, where both replies already sit on a shelf inside the model and the edit only moves a pointer from one to the other. In the last the reply is split in two: the edit writes its first sentence, and the unedited model, with no weights changed, writes the rest, the answer included.
 - **Colours besides the navy ink:** blue, grey
 - **Caption:** In its first form the edit writes one sentence and changes no weights, and the unedited model writes the answer.
@@ -73,7 +73,7 @@ space/map.md); the sketch is drawn for them but not yet embedded there.
 
 - **File:** `assets/sketches/S08-equal-footing.png`
 - **Question:** Agent or script: which finds the better edit?
-- **Goes:** FINDINGS.md section 5.1, before figures/agents_vs_script.png. Planned: docs/llm-agents.md.
+- **Goes:** FINDINGS.md section 4, after the setup of the comparison (Sketch 4). Planned: docs/llm-agents.md.
 - **Alt text:** Three hand-drawn panels with an agent on the left and a script on the right: both reach into one toolbox, both hold the same strip of pass tickets, and each hands one edit to the referee, who holds one sealed envelope. A large question mark stands above the referee; the sketch shows no winner.
 - **Colours besides the navy ink:** blue, grey
 - **Caption:** An agent and a script can be compared only when they get the same tools, the same pass budget and one confirmation each.
@@ -118,7 +118,7 @@ space/map.md); the sketch is drawn for them but not yet embedded there.
 
 - **File:** `assets/sketches/S13-labels.png`
 - **Question:** How sure is this result?
-- **Goes:** README section "What we found", under the five findings and their status; FINDINGS.md, in the folded glossary, at the three status phrases. Planned: docs/results.md.
+- **Goes:** README section "What we found", under the findings and their status; FINDINGS.md, in the folded glossary, at the three status phrases. Planned: docs/results.md.
 - **Alt text:** Three hand-drawn panels, one per status: for "confirmed" a pinned rule sheet comes first, then an envelope of unused questions is opened, then the referee's clipboard, and a tick; for "exploratory" the envelope was already open and the rule sheet, drawn dashed, came after it. For "did not hold" a cross lands beside the target on a pinned sheet, and the result keeps its row on a board of results.
 - **Colours besides the navy ink:** green, grey
 - **Caption:** Confirmed means the rule was written first and the edit then ran once on questions the model had never been given; exploratory means the questions or the analysis were not fresh; did not hold means a prediction or a gain failed its test, and the result stays on the record.
