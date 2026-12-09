@@ -47,7 +47,7 @@ The package is `agentic_model_editing`, the command is `ame`. The core has no de
 
 - [Findings](FINDINGS.md): four findings with their controls, including what did not hold
 - [Map of the field](space/map.md): related work placed by where an edit acts and who chose it
-- [Related work](related_work/README.md): 145 works, each tagged by what was edited, who chose the edit and how it was judged
+- [Related work](related_work/README.md): 158 works, each tagged by what was edited, who chose the edit and how it was judged
 - [Glossary](space/glossary.md): the project's terms in at most three sentences each
 - [Open questions](space/open_questions.md): six questions with a first experiment each
 

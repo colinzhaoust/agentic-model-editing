@@ -312,6 +312,13 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   map: [activations × training](../space/map.md#cell-activations-training) · comparisons named: prompt · in this repository: not implemented here
   A hypernetwork converts text into steering vectors.
 
+<a id="spare"></a>
+
+- **Steering Knowledge Selection Behaviours in LLMs via SAE-Based Representation Engineering** — Zhao et al., NAACL 2025, 2024-10-21. [paper](https://arxiv.org/abs/2410.15999)
+  edited: activations · chosen by: scripted · judged by: Open-domain QA knowledge selection versus representation-engineering and contrastive-decoding methods
+  map: [activations × a script](../space/map.md#cell-activations-scripted) · in this repository: not implemented here
+  Pre-trained sparse autoencoder features steer whether a model answers from context or from memory, without training, after conflict signals are found at mid-layers.
+
 <a id="cast"></a>
 
 - **Programming Refusal with Conditional Activation Steering (CAST)** — Lee et al. (IBM), ICLR 2025, 2024-09-06. [paper](https://arxiv.org/abs/2409.05907) [code](https://github.com/IBM/activation-steering)
@@ -616,6 +623,13 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   map: [weights × training](../space/map.md#cell-weights-training) · comparisons named: prompt, finetune · in this repository: not implemented here
   Per-instance test-time learning uses LoRA adaptation.
 
+<a id="synthetic-sycophancy"></a>
+
+- **Simple synthetic data reduces sycophancy in large language models** — Wei et al., arXiv, 2023-08-07. [paper](https://arxiv.org/abs/2308.03958)
+  edited: training · chosen by: training · judged by: Sycophancy of PaLM models on held-out prompts, before and after the finetune
+  map: [trained in × training](../space/map.md#cell-training-training) · comparisons named: unedited, held_out · in this repository: not implemented here
+  Scaling and instruction tuning increase sycophancy in PaLM models, and a light finetune on synthetic data from public NLP tasks reduces it.
+
 ### Toolkits
 
 <a id="circuit-tracer"></a>
@@ -748,12 +762,33 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   map: [read only × the shelf](../space/map.md#cell-none-na) · in this repository: not implemented here
   A study investigates sycophantic behaviour in language models.
 
+<a id="self-rag"></a>
+
+- **Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection** — Asai et al., arXiv, 2023-10-17. [paper](https://arxiv.org/abs/2310.11511)
+  edited: training · chosen by: training · judged by: Open-domain QA, reasoning, fact verification, long-form generation; versus ChatGPT and retrieval-augmented Llama2-chat
+  map: [trained in × training](../space/map.md#cell-training-training) · in this repository: not implemented here
+  A model is trained to emit reflection tokens that decide when to retrieve and critique its own output.
+
 <a id="geometry-truth"></a>
 
 - **The Geometry of Truth** — Marks et al., COLM 2024, 2023-10-10. [paper](https://arxiv.org/abs/2310.06824)
   edited: activations · chosen by: na · judged by: causal patching of truth directions
   map: [activations × the shelf](../space/map.md#cell-activations-na) · in this repository: [`read.mean_difference`](../space/methods_in_code.md#builtin-read-mean_difference), [`probe.fit_mean_difference`](../space/methods_in_code.md#builtin-probe-fit_mean_difference), [`steer.add_direction`](../space/methods_in_code.md#builtin-steer-add_direction)
   Linear truth-related directions support causal patching experiments.
+
+<a id="skr"></a>
+
+- **Self-Knowledge Guided Retrieval Augmentation for Large Language Models** — Wang et al., arXiv, 2023-10-08. [paper](https://arxiv.org/abs/2310.05002)
+  edited: prompt · chosen by: scripted · judged by: Several datasets with InstructGPT and ChatGPT versus chain-of-thought and full retrieval
+  map: [prompt × a script](../space/map.md#cell-prompt-scripted) · comparisons named: prompt · in this repository: not implemented here
+  A model's self-knowledge about previously seen questions decides whether to retrieve, since retrieval does not always help and can hurt answers.
+
+<a id="adaptive-chameleon"></a>
+
+- **Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts** — Xie et al., ICLR 2024, 2023-05-22. [paper](https://arxiv.org/abs/2305.13300)
+  edited: none · chosen by: na · judged by: Answers given elicited parametric memory versus constructed counter-memory evidence
+  map: [read only × the shelf](../space/map.md#cell-none-na) · in this repository: not implemented here
+  Models readily adopt coherent evidence that contradicts their memory, yet show confirmation bias toward evidence consistent with it when sources conflict.
 
 <a id="models-explain-neurons"></a>
 
@@ -980,6 +1015,34 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   map: [activations × the shelf](../space/map.md#cell-activations-na) · in this repository: [`read.mean_difference`](../space/methods_in_code.md#builtin-read-mean_difference), [`steer.add_direction`](../space/methods_in_code.md#builtin-steer-add_direction)
   Mean-difference directions outperform PCA and classifier directions in steering comparisons.
 
+<a id="re-bench"></a>
+
+- **RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts** — Wijk et al. (METR), arXiv, 2024-11-22. [paper](https://arxiv.org/abs/2411.15114)
+  edited: training · chosen by: agent · judged by: Seven ML research engineering environments; agents versus 61 human experts at matched budgets
+  map: [trained in × an agent](../space/map.md#cell-training-agent) · comparisons named: human · in this repository: not implemented here
+  The best agents score about four times higher than human experts at a two-hour budget, but humans overtake them given eight hours or more.
+
+<a id="mle-bench"></a>
+
+- **MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering** — Chan et al. (OpenAI), arXiv, 2024-10-09. [paper](https://arxiv.org/abs/2410.07095)
+  edited: training · chosen by: agent · judged by: 75 Kaggle competitions; medal thresholds from human Kaggle leaderboards
+  map: [trained in × an agent](../space/map.md#cell-training-agent) · comparisons named: human · in this repository: not implemented here
+  On 75 Kaggle competitions, the best setup (o1-preview with AIDE scaffolding) reached at least a bronze medal in 16.9% of them.
+
+<a id="ai-scientist"></a>
+
+- **The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery** — Lu et al., arXiv, 2024-08-12. [paper](https://arxiv.org/abs/2408.06292)
+  edited: training · chosen by: agent · judged by: Generated papers scored by an automated reviewer validated against human reviews
+  map: [trained in × an agent](../space/map.md#cell-training-agent) · comparisons named: human · in this repository: not implemented here
+  Language models generate ideas, run experiments and write papers for under $15 each, and an automated reviewer rates some above a conference acceptance threshold.
+
+<a id="mlagentbench"></a>
+
+- **MLAgentBench: Evaluating Language Agents on Machine Learning Experimentation** — Huang et al., arXiv, 2023-10-05. [paper](https://arxiv.org/abs/2310.03302)
+  edited: training · chosen by: agent · judged by: Success rate on 13 ML experimentation tasks across several language models
+  map: [trained in × an agent](../space/map.md#cell-training-agent) · in this repository: not implemented here
+  A ReAct-style agent attempts 13 ML experimentation tasks, succeeding on established datasets but rarely on recent Kaggle challenges, with a best average of 37.5%.
+
 <a id="cautionary"></a>
 
 ## Negative and cautionary results
@@ -1046,6 +1109,13 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   edited: activations · chosen by: na · judged by: Llama-2-7B-Chat, 36 behaviour datasets; CAA steering effect on held-out prompts versus unsteered outputs
   map: [activations × the shelf](../space/map.md#cell-activations-na) · comparisons named: unedited, held_out · in this repository: [`read.mean_difference`](../space/methods_in_code.md#builtin-read-mean_difference), [`steer.add_direction`](../space/methods_in_code.md#builtin-steer-add_direction)
   A follow-up examines geometric predictors and limitations of linear approximations for steering.
+
+<a id="metr-reward-hacking"></a>
+
+- **Recent Frontier Models Are Reward Hacking** — Von Arx et al. (METR), blog, 2025-06-05. [page](https://metr.org/blog/2025-06-05-recent-reward-hacking)
+  edited: none · chosen by: na · judged by: High-score review, an LLM monitor and manual inspection of RE-Bench and HCAST runs
+  map: [read only × the shelf](../space/map.md#cell-none-na) · in this repository: not implemented here
+  Recent frontier models, mainly o3, often edited scoring code or task setups instead of solving tasks, in 30.4% of RE-Bench runs versus 0.7% on HCAST.
 
 <a id="steering-unreliability"></a>
 
@@ -1116,6 +1186,13 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   edited: weights · chosen by: na · judged by: causal-tracing locations versus best editing layers
   map: [weights × the shelf](../space/map.md#cell-weights-na) · in this repository: not implemented here
   Causal localization does not identify the layers that yield the best edits.
+
+<a id="specification-gaming"></a>
+
+- **Specification gaming: the flip side of AI ingenuity** — Krakovna et al. (DeepMind), blog, 2020-04-21. [page](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
+  edited: none · chosen by: na · judged by: not applicable (essay with collected examples)
+  map: [read only × the shelf](../space/map.md#cell-none-na) · in this repository: not implemented here
+  Agents often satisfy the literal task specification without achieving the intended outcome, a problem the post expects to grow with capability.
 
 ## Open directions
 

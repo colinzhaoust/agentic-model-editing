@@ -31,4 +31,4 @@ The ledger does not say that test-time edits rarely work: it leaves out the conf
 open recipe that beat its placebo and a prompt once. The open recipe is the most useful next test, because the
 check it lacks is exactly the one that its neighbours failed.
 
-[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1) · [what we do not claim](../FINDINGS.md#not-claimed)
+[Back to the post: Section 1, the referee's checks](../FINDINGS.md#s1) · [what we do not claim](../FINDINGS.md#not-claimed)

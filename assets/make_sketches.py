@@ -627,8 +627,8 @@ ROW_ICONS = [lambda ax, x, y: subject(ax, x, y - 6, s=0.4),      # the unedited 
 def s02():
     """
     Question: The score went up. Who checks that the edit helped?
-    Placement: README section 1, under the list of the three comparisons; FINDINGS.md section 1, under
-        "Three controls on the same questions" (Sketch 2).
+    Placement: README section 1, under the list of the three comparisons; FINDINGS.md section 1, above
+        the five checks (Sketch 1).
     Caption: An edit counts only if, on the same questions, it beats the unedited model, a placebo of the same
         shape and the best prompt.
     Alt: Four hand-drawn panels: in the first three the edited model stands beside a rival on the same
@@ -875,7 +875,7 @@ def s05():
 def s06():
     """
     Question: How does the edit decide how the reply begins?
-    Placement: FINDINGS.md section 1.2. Planned: docs/concepts.md at the paragraph on Route.
+    Placement: FINDINGS.md section 3.2 (Sketch 3). Planned: docs/concepts.md at the paragraph on Route.
     Caption: The gate reads the user's turn and the model's own activations and chooses the first sentence of
         the reply, and the model writes the rest.
     Alt: Three hand-drawn panels: three gauges read the user's turn and one layer of the model (is there a
@@ -1066,7 +1066,7 @@ def s07():
 def s08():
     """
     Question: Agent or script: which finds the better edit?
-    Placement: FINDINGS.md section 4, after the setup of the comparison (Sketch 4). Planned: docs/llm-agents.md.
+    Placement: FINDINGS.md section 2, after the setup of the comparison (Sketch 2). Planned: docs/llm-agents.md.
     Caption: An agent and a script can be compared only when they get the same tools, the same pass budget and
         one confirmation each.
     Alt: Three hand-drawn panels with an agent on the left and a script on the right: both reach into one

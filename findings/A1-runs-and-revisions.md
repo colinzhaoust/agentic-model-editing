@@ -85,6 +85,15 @@ model's first answer (+22.0 on Llama-3.2-3B, +12.7 on gemma-4-E2B-it), and from 
 Llama-3.2-3B form also blocks attention to the passage (+19.8, +17.8, +20.9). So the gains of 17.8 to 22.0
 points all come from forms that do more than pick an opening.
 
+**A run that is not in the table.** The tables keep one pair of runs per pool of questions. Before the WiTQA run,
+the restating form was confirmed once on a second PopQA pool. On questions new to Llama-3.2-3B it gained 23.7
+points [21.9, 25.5] over the best prompt, and true-passage accuracy was 0.814 against 0.863 unedited. The
+gemma-4-E2B-it run beside it gained 16.8 [14.5, 18.9] on a pool that model had already read in an earlier version
+of the task, so it is a replication, not a run on unseen questions. In the Llama-3.2-3B run the edit beat its placebo by 38.0
+points and the third check's probe added 4.3 over a word classifier, both just outside the ranges of the ten
+plotted runs ([A3](A3-placebo.md), [A4](A4-words-only-gate.md)). That pool was gemma-4-E2B-it's in the first run,
+and its results there had informed the restating form, so the pool was new to the model and not to the design.
+
 **The predicted improvement.** Moving the keeping back inside the model (the third form, WiTQA with new questions)
 was predicted to gain 3 points or more over the first form. It gained 5.3 points twice on Llama-3.2-3B (WiTQA with
 new questions and EntityQuestions), but +0.4 [−0.9, +1.7] and +2.6 [1.1, 4.1] on gemma-4-E2B-it. Our guess is
@@ -97,4 +106,4 @@ It shows that the margin over the best prompt held in every run, through three r
 does not show that one frozen form transfers across sources in general: only the EntityQuestions run reused a form
 unchanged. Each run is one run per model, never repeated.
 
-[Back to the post: Section 2.2, the edit](../FINDINGS.md#s22) · [Section 2.4, the ten runs](../FINDINGS.md#s24)
+[Back to the post: Section 3.2, the edit](../FINDINGS.md#s32) · [Section 3.3, the ten runs](../FINDINGS.md#s34)

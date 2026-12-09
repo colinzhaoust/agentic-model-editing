@@ -83,6 +83,8 @@ def readme_findings(root=ROOT):
     """The post's numbered findings, with the status each gives itself, copied from FINDINGS.md."""
     post = (root/'FINDINGS.md').read_text()
     title = re.search(r'^# (.+)$', post, re.M).group(1)
+    if '**What we found' in post:        # only the findings list, not later numbered lists
+        post = post.split('**What we found', 1)[1].split('**What to take away', 1)[0]
     items = re.findall(r'^(\d)\. \*\*(.+?)\*\*(.*?)(?=^\d\. \*\*|^\s*$)', post, re.M | re.S)
     words = {3: 'three', 4: 'four', 5: 'five', 6: 'six'}
     count = words.get(len(items), str(len(items)))

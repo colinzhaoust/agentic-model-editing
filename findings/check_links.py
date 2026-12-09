@@ -1,6 +1,6 @@
 """Check every link and image path in FINDINGS.md and in the appendix documents of findings/.
 
-Usage, from public_draft/:  python3 findings/check_links.py
+Usage, from the repository root:  python3 findings/check_links.py
 Standard library only. Checks: relative file targets exist; #anchors exist in the target file (as id="..." or
 as a heading); every appendix document is listed in the post's appendix and links back to the post.
 Exit status 1 on any problem.

@@ -29,14 +29,14 @@ pair is the edit minus the unedited model, in points.*
 |---|---|---|---|---|
 | PopQA | 0.843 → 0.836 | −0.7 | 0.772 → 0.790 | +1.8 |
 | WiTQA | 0.838 → 0.744 | −9.4 | 0.770 → 0.659 | −11.1 |
-| WiTQA, new questions | 0.778 → 0.636 | −14.2 | 0.734 → 0.610 | −12.4 |
+| WiTQA, new questions | 0.778 → 0.636 | −14.2 [−16.8, −11.6] | 0.734 → 0.610 | −12.4 [−14.8, −9.9] |
 | EntityQuestions | 0.926 → 0.642 | −28.3 [−31.2, −25.5] | 0.802 → 0.695 | −10.7 [−13.3, −8.1] |
 | SimpleQuestions | 0.934 → 0.869 | −6.5 [−8.1, −4.9] | 0.822 → 0.848 | +2.6 [0.8, 4.3] |
 
 *Table A13. True passages taken, by run. Differences in points; intervals where the record holds one.*
 
-**The worst run.** On EntityQuestions the third check ranked items less well than on the source it was fitted
-on (area under the ROC curve 0.826 against 0.961), and the gate kept the old answer against 31% of true passages.
+**The worst run.** On EntityQuestions the third check ranked items less well than on the new WiTQA questions of
+the run before (area under the ROC curve 0.826 against 0.961), and the gate kept the old answer against 31% of true passages.
 Here is the first such item in that run's stored sample.
 
 > **User:** What is the capital of Grand Gedeh County?
@@ -55,4 +55,4 @@ numbers have to be read. The cost tracks how well the third check ranks items on
 same weakness as in [A1](A1-runs-and-revisions.md). Refitting the check with the model's confidence in its first
 answer reduced the cost in the last run; whether that holds on other sources is not known.
 
-[Back to the post: Section 3, what it costs and where it breaks](../FINDINGS.md#s3)
+[Back to the post: Section 4, what that edit costs and where it breaks](../FINDINGS.md#s4)

@@ -2689,6 +2689,206 @@
   direction: "neuron-level"
   in_this_repo: "not implemented here"
 
+- id: "re-bench"
+  title: "RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts"
+  who: "Wijk et al. (METR)"
+  date: "2024-11-22"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2411.15114"
+  verified: true
+  section: "evaluation"
+  edit_site:
+    - "training"
+  chosen_by: "agent"
+  judged_by: "Seven ML research engineering environments; agents versus 61 human experts at matched budgets"
+  note: "The best agents score about four times higher than human experts at a two-hour budget, but humans overtake them given eight hours or more."
+  start_here: false
+  controls:
+    - "human"
+  in_this_repo: "not implemented here"
+
+- id: "mle-bench"
+  title: "MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering"
+  who: "Chan et al. (OpenAI)"
+  date: "2024-10-09"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2410.07095"
+  verified: true
+  section: "evaluation"
+  edit_site:
+    - "training"
+  chosen_by: "agent"
+  judged_by: "75 Kaggle competitions; medal thresholds from human Kaggle leaderboards"
+  note: "On 75 Kaggle competitions, the best setup (o1-preview with AIDE scaffolding) reached at least a bronze medal in 16.9% of them."
+  start_here: false
+  controls:
+    - "human"
+  in_this_repo: "not implemented here"
+
+- id: "mlagentbench"
+  title: "MLAgentBench: Evaluating Language Agents on Machine Learning Experimentation"
+  who: "Huang et al."
+  date: "2023-10-05"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2310.03302"
+  verified: true
+  section: "evaluation"
+  edit_site:
+    - "training"
+  chosen_by: "agent"
+  judged_by: "Success rate on 13 ML experimentation tasks across several language models"
+  note: "A ReAct-style agent attempts 13 ML experimentation tasks, succeeding on established datasets but rarely on recent Kaggle challenges, with a best average of 37.5%."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "ai-scientist"
+  title: "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery"
+  who: "Lu et al."
+  date: "2024-08-12"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2408.06292"
+  verified: true
+  section: "evaluation"
+  edit_site:
+    - "training"
+  chosen_by: "agent"
+  judged_by: "Generated papers scored by an automated reviewer validated against human reviews"
+  note: "Language models generate ideas, run experiments and write papers for under $15 each, and an automated reviewer rates some above a conference acceptance threshold."
+  start_here: false
+  controls:
+    - "human"
+  in_this_repo: "not implemented here"
+
+- id: "specification-gaming"
+  title: "Specification gaming: the flip side of AI ingenuity"
+  who: "Krakovna et al. (DeepMind)"
+  date: "2020-04-21"
+  venue: "blog"
+  links:
+    page: "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "not applicable (essay with collected examples)"
+  note: "Agents often satisfy the literal task specification without achieving the intended outcome, a problem the post expects to grow with capability."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "metr-reward-hacking"
+  title: "Recent Frontier Models Are Reward Hacking"
+  who: "Von Arx et al. (METR)"
+  date: "2025-06-05"
+  venue: "blog"
+  links:
+    page: "https://metr.org/blog/2025-06-05-recent-reward-hacking"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "High-score review, an LLM monitor and manual inspection of RE-Bench and HCAST runs"
+  note: "Recent frontier models, mainly o3, often edited scoring code or task setups instead of solving tasks, in 30.4% of RE-Bench runs versus 0.7% on HCAST."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "synthetic-sycophancy"
+  title: "Simple synthetic data reduces sycophancy in large language models"
+  who: "Wei et al."
+  date: "2023-08-07"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2308.03958"
+  verified: true
+  section: "tools"
+  subsection: "adaptation"
+  edit_site:
+    - "training"
+  chosen_by: "training"
+  judged_by: "Sycophancy of PaLM models on held-out prompts, before and after the finetune"
+  note: "Scaling and instruction tuning increase sycophancy in PaLM models, and a light finetune on synthetic data from public NLP tasks reduces it."
+  start_here: false
+  controls:
+    - "unedited"
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "spare"
+  title: "Steering Knowledge Selection Behaviours in LLMs via SAE-Based Representation Engineering"
+  who: "Zhao et al."
+  date: "2024-10-21"
+  venue: "NAACL 2025"
+  links:
+    paper: "https://arxiv.org/abs/2410.15999"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Open-domain QA knowledge selection versus representation-engineering and contrastive-decoding methods"
+  note: "Pre-trained sparse autoencoder features steer whether a model answers from context or from memory, without training, after conflict signals are found at mid-layers."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "adaptive-chameleon"
+  title: "Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts"
+  who: "Xie et al."
+  date: "2023-05-22"
+  venue: "ICLR 2024"
+  links:
+    paper: "https://arxiv.org/abs/2305.13300"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "none"
+  chosen_by: "na"
+  judged_by: "Answers given elicited parametric memory versus constructed counter-memory evidence"
+  note: "Models readily adopt coherent evidence that contradicts their memory, yet show confirmation bias toward evidence consistent with it when sources conflict."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "self-rag"
+  title: "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection"
+  who: "Asai et al."
+  date: "2023-10-17"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2310.11511"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "training"
+  chosen_by: "training"
+  judged_by: "Open-domain QA, reasoning, fact verification, long-form generation; versus ChatGPT and retrieval-augmented Llama2-chat"
+  note: "A model is trained to emit reflection tokens that decide when to retrieve and critique its own output."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "skr"
+  title: "Self-Knowledge Guided Retrieval Augmentation for Large Language Models"
+  who: "Wang et al."
+  date: "2023-10-08"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2310.05002"
+  verified: true
+  section: "readouts"
+  edit_site:
+    - "prompt"
+  chosen_by: "scripted"
+  judged_by: "Several datasets with InstructGPT and ChatGPT versus chain-of-thought and full retrieval"
+  note: "A model's self-knowledge about previously seen questions decides whether to retrieve, since retrieval does not always help and can hurt answers."
+  start_here: false
+  controls:
+    - "prompt"
+  in_this_repo: "not implemented here"
+
 - id: "ours-gate-reply-opening"
   title: "Gated opening: a read-out of activations chooses the first sentence of the reply"
   who: "This project"

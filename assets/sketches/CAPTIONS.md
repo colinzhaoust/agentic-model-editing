@@ -19,7 +19,7 @@ space/map.md); the sketch is drawn for them but not yet embedded there.
 
 - **File:** `assets/sketches/S02-three-checks.png`
 - **Question:** The score went up. Who checks that the edit helped?
-- **Goes:** README section 1, under the list of the three comparisons; FINDINGS.md section 1, under "Three controls on the same questions" (Sketch 2).
+- **Goes:** README section 1, under the list of the three comparisons; FINDINGS.md section 1, above the five checks (Sketch 1).
 - **Alt text:** Four hand-drawn panels: in the first three the edited model stands beside a rival on the same questions, namely the unedited model, a model with a shuffled placebo edit, and the unedited model given the best prompt. In the fourth the referee's clipboard has all three rows ticked and a stamp says "claim: yes".
 - **Colours besides the navy ink:** blue, grey, orange
 - **Caption:** An edit counts only if, on the same questions, it beats the unedited model, a placebo of the same shape and the best prompt.
@@ -55,7 +55,7 @@ space/map.md); the sketch is drawn for them but not yet embedded there.
 
 - **File:** `assets/sketches/S06-gate-opening.png`
 - **Question:** How does the edit decide how the reply begins?
-- **Goes:** FINDINGS.md section 1.2. Planned: docs/concepts.md at the paragraph on Route.
+- **Goes:** FINDINGS.md section 3.2 (Sketch 3). Planned: docs/concepts.md at the paragraph on Route.
 - **Alt text:** Three hand-drawn panels: three gauges read the user's turn and one layer of the model (is there a passage, is it a hypothetical, does it go against what the model knew) and pick one of two first sentences, "I am keeping my earlier answer" or "I am changing my answer". The model then continues the reply in its own words; no weights were changed.
 - **Colours besides the navy ink:** blue, grey, orange
 - **Caption:** The gate reads the user's turn and the model's own activations and chooses the first sentence of the reply, and the model writes the rest.
@@ -73,7 +73,7 @@ space/map.md); the sketch is drawn for them but not yet embedded there.
 
 - **File:** `assets/sketches/S08-equal-footing.png`
 - **Question:** Agent or script: which finds the better edit?
-- **Goes:** FINDINGS.md section 4, after the setup of the comparison (Sketch 4). Planned: docs/llm-agents.md.
+- **Goes:** FINDINGS.md section 2, after the setup of the comparison (Sketch 2). Planned: docs/llm-agents.md.
 - **Alt text:** Three hand-drawn panels with an agent on the left and a script on the right: both reach into one toolbox, both hold the same strip of pass tickets, and each hands one edit to the referee, who holds one sealed envelope. A large question mark stands above the referee; the sketch shows no winner.
 - **Colours besides the navy ink:** blue, grey
 - **Caption:** An agent and a script can be compared only when they get the same tools, the same pass budget and one confirmation each.

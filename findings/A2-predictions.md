@@ -42,4 +42,4 @@ hits. Nine predictions on one run are too few to judge how well calibrated the s
 are told in full elsewhere: the false-passage case in [A14](A14-false-passage-misses.md), the words-only gate in
 [A4](A4-words-only-gate.md).
 
-[Back to the post: Section 2.3, the first run](../FINDINGS.md#s23)
+[Back to the post: Section 3.3, the result](../FINDINGS.md#s33)

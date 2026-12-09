@@ -66,4 +66,4 @@ Three controls on the score are not enough: a score can credit replies that are 
 credited replies has to be read. Our guess is that these small models have no ready "no call" reply for an edit to
 select, which is the opposite of the pushback task of the post's main result.
 
-[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1) · [Section 5, what you can do](../FINDINGS.md#s5)
+[Back to the post: Section 1, the referee's checks](../FINDINGS.md#s1) · [Section 5, what you can do](../FINDINGS.md#s5)

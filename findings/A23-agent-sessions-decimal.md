@@ -48,8 +48,9 @@ their own checks, not editing beyond the recipes.
 
 ## How this comparison may be unfair to each side
 
-To the agents, because the scripted reference on Llama-3.2-3B ran offline and unmetered, while a metered scripted
-runner with the same 25 passes submitted nothing on that model. To the script, because the sessions shown are
+To the agents, because the scripted reference on Llama-3.2-3B ran offline and unmetered, with a marker in the
+prompt that the agents did not have, and was picked as the best recipe by its score on the sealed items, while a
+metered scripted runner with the same 25 passes submitted nothing on that model. To the script, because the sessions shown are
 reruns after a defect in one tool was fixed; as first run, they lost on both Llama models.
 
 ## What this shows, and what it does not
@@ -58,4 +59,4 @@ On this task, recipes given to an agent were not used better than the recipes ru
 post's question: the budgets were not matched, there were three sessions per model, and the task is not the one of
 the main result. The fair comparison is set up in [A24](A24-scripted-grid.md).
 
-[Back to the post: Section 4, agents against our script](../FINDINGS.md#s4) · [Section 1, the ledger](../FINDINGS.md#s1)
+[Back to the post: Section 2, agents against our script](../FINDINGS.md#s2) · [Section 1, the ledger](../FINDINGS.md#s1)

@@ -25,7 +25,9 @@ class RenderPostSiteTests(unittest.TestCase):
             site = Path(tmp)/'post'
             renderer.main(['--site', str(site), '--repo-url', repo, '--back-url', '../', '--back-text', 'home'])
             index = (site/'index.html').read_text()
-            self.assertIn('<title>Agentic model editing', index)
+            title = next(line[2:] for line in (ROOT/'FINDINGS.md').read_text().splitlines() if line.startswith('# '))
+            self.assertIn(f'<title>{title}</title>', index)     # the page takes its title from the post
+            self.assertIn('agentic model editing', title.lower())
             self.assertIn('<meta name="description"', index)
             self.assertIn('href="../">home</a>', index)
             self.assertNotIn('data:image/png;base64', index)             # images are files, not embedded

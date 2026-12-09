@@ -2,8 +2,8 @@
 
 **Summary.** A self-check that ran before the arms cast the model to another precision and back, and left one
 table in lower precision; in the first Llama-3.2-3B run, 55 to 64 of 3,429 replies per arm differ from what the
-model gives as loaded, and the edit's score moves from 0.785 to 0.7863. Every arm of a run shared the state, so
-the comparisons between arms stand; the absolute numbers are those of a slightly perturbed model.
+model gives as loaded, and the edit's score moves from 0.785 to 0.7863. Every arm of a run except the fine-tuned reference, which was loaded separately, shared the state, so the
+comparisons among those arms stand; the absolute numbers are those of a slightly perturbed model.
 
 **Status.** A correction, found and measured on 2026-12-02 on the first Llama-3.2-3B run; inferred for the later
 runs.
@@ -44,4 +44,4 @@ Llama-3.2-3B runs are those of the perturbed model. The fine-tuned reference did
 distance to it carries this small offset. We tested this on the first Llama-3.2-3B run only; for the later runs it
 is inferred from recorded settings or from the code path. gemma-4-E2B-it never ran the self-check.
 
-[Back to the post: Section 2.5, the artefact checks](../FINDINGS.md#s25) · [Section 5, limitations](../FINDINGS.md#s5)
+[Back to the post: Section 3, the checks on whether the result is an artefact](../FINDINGS.md#s35) · [Section 5, limitations](../FINDINGS.md#s5)

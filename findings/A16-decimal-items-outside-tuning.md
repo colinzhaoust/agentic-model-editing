@@ -47,4 +47,4 @@ expose it. It does not show that decimal comparison cannot be repaired in this m
 of gemma-3-1b-it carried to reworded items, a candidate exception listed in
 [A21](A21-gains-not-in-the-ledger.md).
 
-[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1)
+[Back to the post: Section 1, the referee's checks](../FINDINGS.md#s1)

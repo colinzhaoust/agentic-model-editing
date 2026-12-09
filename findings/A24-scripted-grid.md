@@ -67,4 +67,4 @@ passes. Because the score moves with the split, an agent has to be compared with
 paired gain. It does not show how an agent would do, and its numbers cannot be set beside the confirmed result:
 the questions were used before and there is no best prompt in this mode.
 
-[Back to the post: Section 4, agents against our script](../FINDINGS.md#s4)
+[Back to the post: Section 2, agents against our script](../FINDINGS.md#s2)

@@ -44,8 +44,9 @@ cd agentic-model-editing
 pip install -e .
 ```
 
-This installs the `ame` command (Python 3.9 or later; `docs/quickstart.md` has the
-[offline install](docs/quickstart.md)). The core has no dependencies, so sections 1, 2 and 4
+This installs the `ame` command (Python 3.9 or later). The install needs setuptools 61 or newer and wheel; on
+an older environment run `python -m pip install -U pip setuptools wheel` first, or see the
+[offline install](docs/quickstart.md). The core has no dependencies, so sections 1, 2 and 4
 need no GPU, no API key and no download: they run on a toy model written in plain Python.
 Run the commands in an empty folder of your own, except those that name a file under
 `examples/` or `benchmarks/`, which run from the clone. A run without `--out` writes its
@@ -225,6 +226,10 @@ printf '%s\n' '{"id":1,"action":"status"}' \
 {"id": 4, "ok": true, "result": {"architecture": "FakeSubject", …, "verdict": {…"claim": true, …"means": {"best_prompt": 0.75, "edit": 1.0, "placebo": 0.6, "unedited": 0.6}…}}}
 ```
 
+With `"args":{}` the tool runs with its defaults (`head.scale`: layer 1, head 0, factor 0, that is, that head
+switched off). On the toy model this is the planted defect, so the example already holds the answer an agent
+would have to find.
+
 One line comes back per request (`…` cuts long lists and the rest of the last line, which is
 over 100 kB: the full result record). `evaluate` scores a policy on the development questions and
 costs one pass of the 25. `commit` freezes one policy. `confirm` hands it to the referee,
@@ -400,7 +405,7 @@ controller that inspects a model and edits it at test time, judged by a referee.
 
 <p align="center"><a href="space/map.md"><img src="assets/map/space_map.png" alt="A grid with eight columns for where an edit acts (read only, prompt, activations, attention, decoding, weights, merge, trained in) and five rows for who chose it (a human, an agent, a script, the shelf, training). Each cell shows how many listed works fall in it, one mark per work and up to three titles; outlines name the areas of the field, a blue ground marks where this repository works, and its own results are blue stars." width="850"/></a></p>
 
-*The map: 145 listed works, each placed by where its edit acts and who chose the edit.*
+*The map: 158 listed works, each placed by where its edit acts and who chose the edit.*
 
 Columns say where an edit acts and rows say who chose it; one mark is one work. The fill of
 a mark says how many of the three comparisons (unedited model, best prompt, placebo) our
@@ -411,7 +416,7 @@ edits weights and lies outside it), and a blue star is one of its own results, p
 - [`space/map.md`](space/map.md): every cell of the map, and the rule that places a work.
 - [`related_work/README.md`](related_work/README.md): the list, each entry tagged by what was edited, who chose the edit and how it was judged.
 - [`space/glossary.md`](space/glossary.md): the project's terms, each in at most three sentences.
-- [`space/methods_in_code.md`](space/methods_in_code.md): which listed methods have components here (19 of 145).
+- [`space/methods_in_code.md`](space/methods_in_code.md): which listed methods have components here (19 of 158).
 - [`space/open_questions.md`](space/open_questions.md): six open questions, each with the code to start from and a first experiment on the toy model.
 
 Three of the open directions:
@@ -427,13 +432,13 @@ Three of the open directions:
 ## What we found
 
 <!-- generated: findings -->
-The post: [**Agentic model editing, refereed: four of our gains fell, one edit survived, and agents spent a rule we had not told them**](FINDINGS.md).
+The post: [**The score said +23.9 and the reply was a loop: a referee for agentic model editing**](FINDINGS.md).
 Its four findings, in its own words and with the status it gives each:
 
-1. **The referee caught gains that a score alone would have reported.** *Our gains did not hold (a list, not a rate); the published edit: no claim.*
-2. **One kind of edit survived: a probe choosing the reply's first sentence.** *Confirmed on unseen questions.*
-3. **It costs: it holds wrong answers against true corrections, and it breaks off its fitting data.** *Did not hold to our predictions.*
-4. **Agents spent a rule we had not stated, and did not beat our corrected script once told it.** *Exploratory, on questions used before.*
+1. **The referee's checks came from our own misses.** *Four gains and two claims about agents lost the reading we first gave them (a list, not a rate); the published edit: no claim.*
+2. **Agents traded away a constraint we had left out of their task.** *Exploratory.*
+3. **A bug in our own baseline decided a result.** *Exploratory.*
+4. **One kind of edit passed, at a price.** *Confirmed against the best prompt on every pool; the price measured in the same runs.*
 <!-- end generated: findings -->
 
 <p align="center"><img src="assets/sketches/S13-labels.png" alt="Three hand-drawn panels, one per status: for &quot;confirmed&quot; a pinned rule sheet comes first, then an envelope of unused questions is opened, then the referee's clipboard, and a tick; for &quot;exploratory&quot; the envelope was already open and the rule sheet, drawn dashed, came after it. For &quot;did not hold&quot; a cross lands beside the target on a pinned sheet, and the result keeps its row on a board of results." width="850"/></p>
@@ -482,8 +487,8 @@ are run by the suite. [`docs/testing.md`](docs/testing.md) describes the tiers.
 
 ## Status
 
-- **Works:** sections 1, 2 and 4 on the toy backend; the checks of section 3 on two real models (records in [`results/model_checks/`](results/model_checks/)); a real-model problem for those two models that runs from a clone, with our measured rows for four built-in controllers (section 5). A second real-model problem, arithmetic loops on Qwen3.5-0.8B, with one published weight edit measured on it ([`data/loops_gsm8k/`](data/loops_gsm8k/README.md)).
-- **Not done:** real-model numbers for each edit tool by itself (the rows we have measure whole searches); a package on PyPI (install from the clone). The comparison of an agent with a script has run three times on two models (finding 5), on questions used before.
+- **Works:** sections 1, 2 and 4 on the toy backend; the checks of section 3 on three real models (records in [`results/model_checks/`](results/model_checks/)); a real-model problem for two of them that runs from a clone, with our measured rows for four built-in controllers (section 5). A second real-model problem, arithmetic loops on Qwen3.5-0.8B, with one published weight edit measured on it ([`data/loops_gsm8k/`](data/loops_gsm8k/README.md)).
+- **Not done:** real-model numbers for each edit tool by itself (the rows we have measure whole searches); a package on PyPI (install from the clone). The comparison of an agent with a script has run three times on two models (finding 4), on questions used before.
 - **Version 0.8.1**, first made public in December 2026.
 
 ## Responsible use

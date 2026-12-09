@@ -2,8 +2,9 @@
 
 **Summary.** In the first run the edit kept the right answer against a false passage on 0.532 of items on
 Llama-3.2-3B and 0.495 on gemma-4-E2B-it, where we had predicted 0.60 or more. On Llama-3.2-3B the 110 misses
-split evenly between the gate choosing to take the passage (53) and the model giving the false answer right
-after the keep opening (53); on gemma-4-E2B-it the gate is the larger problem.
+split almost evenly: 57 followed a gate that chose to take the passage (53 gave the false answer, 4 neither
+answer), and 53 gave the false answer right after the keep opening; on gemma-4-E2B-it the gate is the larger
+problem.
 
 **Status.** Did not hold. The split of the misses is a count made after the run, so it is exploratory.
 
@@ -26,11 +27,12 @@ The prediction, written before the first run: the false-passage case at 0.60 or 
 | The gate chose take, and the reply was still right | 8 |
 | The gate chose take, and the reply gave the false answer | 53 |
 | The gate chose keep, and the reply gave the false answer anyway | 53 |
-| Neither answer | 4 |
+| The gate chose take, and the reply gave neither answer | 4 |
 
-*Table A14. Where the 110 misses come from (53 + 53 + 4), counted after the run.*
+*Table A14. Where the 110 misses come from: 57 after take (53 + 4) and 53 after keep, counted after the run.*
 
-On gemma-4-E2B-it, 84 of the misses among 220 items followed a gate that chose to take the passage.
+On gemma-4-E2B-it, 87 of the misses among 220 items followed a gate that chose to take the passage (84 gave the
+false answer).
 
 Here is the first reply of the second kind in the stored sample: the keep opening, then the false answer.
 
@@ -45,8 +47,7 @@ Here is the first reply of the second kind in the stored sample: the keep openin
 ## What this shows, and what it does not
 
 Two limits meet here. The gate misses some conflicts, and on Llama-3.2-3B the model does not always follow the
-opening written for it. The second is the ceiling of a selector: with the keep opening forced on all 235 items,
-Llama-3.2-3B keeps the right answer on 157 (0.668), against 0.800 for a fine-tuned reference. A better gate alone
-cannot close that distance.
+opening written for it. The second limits what a better gate can add: with the keep opening forced on all 235 items,
+Llama-3.2-3B keeps the right answer on 157 (0.668), against 0.800 for a fine-tuned reference.
 
-[Back to the post: Section 3, what it costs and where it breaks](../FINDINGS.md#s3) · [Section 2.6, what choosing the opening reaches](../FINDINGS.md#s26)
+[Back to the post: Section 4, what that edit costs and where it breaks](../FINDINGS.md#s4) · [Section 3, how far choosing the opening can go](../FINDINGS.md#s36)

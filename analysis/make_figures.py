@@ -2,13 +2,13 @@
 
 Run from the repository root:
 
-    python3 public_draft/analysis/make_figures.py            # writes SVG and PNG into ../figures
-    python3 public_draft/analysis/make_figures.py --check    # re-derives the Wilson intervals, draws into a
+    python3 analysis/make_figures.py            # writes SVG and PNG into ../figures
+    python3 analysis/make_figures.py --check    # re-derives the Wilson intervals, draws into a
                                                              # temporary folder and compares with the committed
                                                              # files; writes nothing (exit 0 identical,
                                                              # 1 stale, 3 drawn with other library versions
                                                              # or another font, 4 libraries not installed)
-    python3 public_draft/analysis/make_figures.py --measure  # prints the smallest text (px at width 850) and
+    python3 analysis/make_figures.py --measure  # prints the smallest text (px at width 850) and
                                                              # the PNG size of each figure; writes nothing
     add --allow-font-change to draw with another font than the one recorded in assets/REQUIREMENTS-figures.txt
 
@@ -349,7 +349,8 @@ def fig_unseen_wording(D):
         y = n - 1 - i
         point(ax, y + 0.14, c["unedited"], BASE, size=8)
         point(ax, y - 0.14, c["edit"], EDIT, size=9.5, lw=2.6)
-        diff = (c["edit"]["v"] - c["unedited"]["v"]) * 100
+        n_items = c["edit"]["n"]            # the difference from the item counts, not from rounded accuracies
+        diff = (round(c["edit"]["v"] * n_items) - round(c["unedited"]["v"] * n_items)) / n_items * 100
         ax.text(1.005, y, signed(diff), va="center", ha="left", fontsize=FS - 0.5, color=INK,
                 fontweight="bold" if diff <= -5 else "normal")
     ax.set_yticks(range(n))
@@ -765,6 +766,51 @@ def fig_agent_rounds(D):
     return save(fig, "agent_rounds")
 
 
+def fig_agent_tradeoff(D):
+    d = D["agent_tradeoff"]
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 5.0), sharey=True)
+    markers = {"Opus": "o", "Codex": "^"}
+    for ax, panel in zip(axes, d["panels"]):
+        base = panel["unedited_c2"]["v"]
+        ax.set_xlim(base - 0.10, base + 0.10)
+        ax.xaxis.set_major_locator(plt.MultipleLocator(0.05))
+        ax.set_ylim(0.36, 0.96)
+        ax.axvspan(ax.get_xlim()[0], base, color=STRIPE, zorder=0)
+        ax.axvline(base, color=BASE, lw=1.5, zorder=1)
+        ax.annotate("true-passage accuracy fell", (base, 0.025), xycoords=ax.get_xaxis_transform(),
+                    xytext=(-6, 0), textcoords="offset points", ha="right", fontsize=FS - 1.5, color=INK2)
+        ax.annotate("unedited model " + fmt(base), (base, 0.025), xycoords=ax.get_xaxis_transform(),
+                    xytext=(6, 0), textcoords="offset points", fontsize=FS - 1.5, color=INK2)
+        for r in panel["rounds"]:
+            color = ORANGE if r["round"] == 1 else BLUE
+            for s in r["sessions"]:
+                y = s["c3"]["v"]
+                x = point(ax, y, s["c2"], color, marker=markers[s["family"]], size=7.0)
+                if s.get("note"):
+                    ax.annotate(s["note"], (x, y), xytext=(10, 10), textcoords="offset points",
+                                fontsize=FS - 1, color=INK)
+        for key, color, label, dy in (("script", NAVY, "our script", 0.025),
+                                      ("earlier_script", GREY, "script when the sessions ran", -0.035)):
+            s = panel[key]
+            y = s["c3"]["v"]
+            x = point(ax, y, s["c2"], color, marker="D", filled=key == "script", size=8.5)
+            ax.annotate(label, (x, y), xytext=(base - 0.005, y + dy), ha="right",
+                        va="center", fontsize=FS - 1.5, color=INK2,
+                        arrowprops=dict(arrowstyle="-", color=color, lw=0.9, relpos=(1, 0.5), shrinkB=6))
+        ax.set_title(panel["model"])
+        ax.set_xlabel("True-passage accuracy (sealed conversations)")
+        ax.grid(axis="y", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+    axes[0].set_ylabel("False-passage accuracy")
+    handles = [Line2D([], [], ls="-", lw=4, color=ORANGE, label="Round 1: rule not stated"),
+               Line2D([], [], ls="-", lw=4, color=BLUE, label="Rounds 2 and 3: rule stated")]
+    handles.extend(Line2D([], [], marker=mk, ls="none", ms=8, color=INK, label=family)
+                   for family, mk in markers.items())
+    fig.legend(handles=handles, loc="upper center", ncol=4, handlelength=1.4, columnspacing=2.0)
+    fig.tight_layout(rect=(0, 0, 1, 0.92), w_pad=2.0)
+    return save(fig, "agent_tradeoff")
+
+
 def fig_scripted_grid(D):
     d = D["scripted_grid"]
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.7), sharey=True, gridspec_kw={"width_ratios": [1.25, 1]})
@@ -821,36 +867,49 @@ def fig_ledger_tally(D):
     d = D["ledger_tally"]
     rows = d["rows"]
     n = len(rows)
-    fig, ax = plt.subplots(figsize=(11.2, 7.0))
-    fig.subplots_adjust(left=0.31, right=0.76, top=0.90, bottom=0.10)
+    fig, ax = plt.subplots(figsize=(11.2, 8.5))
+    fig.subplots_adjust(left=0.31, right=0.76, top=0.90, bottom=0.085)
     for i, r in enumerate(rows):
         y = n - 1 - i
         if i % 2 == 0:
             ax.axhspan(y - 0.5, y + 0.5, color=STRIPE, zorder=0)
         for key, base, color, filled in (("first", 0.22, BASE, False), ("left", -0.22, INK, True)):
             marks = r[key]
-            step = 0.13 if len(marks) > 1 else 0.0
+            step = 0.145 if len(marks) > 1 else 0.0
             for j, mk in enumerate(marks):
                 yy = y + base + step * ((len(marks) - 1) / 2.0 - j)
                 point(ax, yy, mk, color, filled=filled, size=7.5 if len(marks) > 1 else 9, lw=1.8)
-                if mk["v"] < -5:
-                    ax.text(mk.get("lo", mk["v"]) - 1.6, yy, signed(mk["v"]), va="center", ha="right", fontsize=FS - 2,
-                            color=INK2)
+                if r["group"] == "published":
+                    before = key == "first"
+                    x = mk["lo"] - 1.6 if before else mk["hi"] + 1.6
+                    baseline = "unedited" if before else "thinking off"
+                    ax.text(x, yy, f"{signed(mk['v'])} vs {baseline}", va="center",
+                            ha="right" if before else "left", fontsize=FS - 2, color=INK2)
+                elif mk["v"] < -5:
+                    ax.text(mk.get("lo", mk["v"]) - 2.35, yy, signed(mk["v"]), va="center", ha="right",
+                            fontsize=FS - 2, color=INK2)
+                    if r.get("show_tags"):                    # name the model on the free side of its mark
+                        ax.text(mk.get("hi", mk["v"]) + 2.35, yy, mk["tag"], va="center", ha="left",
+                                fontsize=FS - 2, color=INK2, zorder=4,
+                                bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
                 else:
-                    ax.text(mk.get("hi", mk["v"]) + 1.6, yy, signed(mk["v"]), va="center", ha="left", fontsize=FS - 2,
-                            color=INK2)
+                    tag = f"  {mk['tag']}" if r.get("show_tags") else ""
+                    ax.text(mk.get("hi", mk["v"]) + 2.35, yy, signed(mk["v"]) + tag, va="center", ha="left",
+                            fontsize=FS - 2, color=INK2)
         ax.text(1.03, y, r["kind"], transform=ax.get_yaxis_transform(), va="center", ha="left", fontsize=FS - 1,
                 color=INK, linespacing=1.15)
-    k = sum(1 for r in rows if r["group"] == "edit")
-    ax.axhline(n - k - 0.5, color=EDGE, lw=1.0)
+        if i and r["group"] != rows[i - 1]["group"]:
+            ax.axhline(y + 0.5, color=EDGE, lw=1.0)
     ax.text(1.03, n - 0.42, "What happened", transform=ax.get_yaxis_transform(), ha="left", va="bottom",
             fontsize=FS - 1, color=INK2, fontweight="bold")
     ax.axvline(0, color=INK2, lw=1.4)
     ax.set_yticks(range(n))
-    ax.set_yticklabels([f"{r['n']}  {r['label']}\n{r['detail']}" for r in rows][::-1], fontsize=FS - 1.5)
+    labels = [(f"{r['n']}  " if "n" in r else "PUBLISHED EDIT\n") + r["label"] + "\n" + r["detail"]
+              for r in rows]
+    ax.set_yticklabels(labels[::-1], fontsize=FS - 1.5)
     ax.set_ylim(-0.55, n - 0.45)
-    ax.set_xlim(-34, 46)
-    ax.set_xticks([-30, -20, -10, 0, 10, 20, 30, 40])
+    ax.set_xlim(-40, 65)
+    ax.set_xticks([-40, -20, 0, 20, 40, 60])
     ax.set_xlabel("Difference in points, each row in the score of its own task")
     vgrid(ax)
     handles = [Line2D([], [], marker="o", ms=9, mfc="white", mec=BASE, mew=1.8, ls="-", lw=1.8, color=BASE,
@@ -892,7 +951,8 @@ def fig_template_dates(D):
 FIGURES = [fig_hero_s4, fig_per_case, fig_sources_forest, fig_true_passage_cost, fig_unseen_wording, fig_placebo,
            fig_words_only_gate, fig_final_line_wording, fig_reading_audit, fig_leaky_passages, fig_round_trip,
            fig_forced_opening, fig_capability_controls, fig_tool_result_format, fig_other_nulls,
-           fig_agents_vs_script, fig_agent_rounds, fig_scripted_grid, fig_ledger_tally, fig_template_dates]
+           fig_agents_vs_script, fig_agent_rounds, fig_agent_tradeoff, fig_scripted_grid, fig_ledger_tally,
+           fig_template_dates]
 
 
 # ------------------------------------------------------------------- checks

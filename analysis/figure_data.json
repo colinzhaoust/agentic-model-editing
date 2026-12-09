@@ -1,10 +1,10 @@
 {
  "meta": {
-  "description": "Every number plotted in public_draft/figures, with the record it comes from.",
+  "description": "Every number plotted in figures/, with the record it comes from.",
   "paths": "Relative to the repository root. Line numbers are those of the working tree on 2026-12-02.",
   "interval_types": {
-   "recorded_bootstrap": "95% bootstrap interval stored in the record: 2,000 resamples of questions, paired across arms for differences (question clusters for the tool-result test; source-stratified rows for the merging rows; task families for the controller rows).",
-   "wilson_derived": "95% Wilson binomial interval computed here from a recorded proportion (or count) and a recorded sample size. Used where the record stores no interval.",
+   "recorded_bootstrap": "95% bootstrap interval stored in the record: usually 2,000 resamples of questions, paired across arms for differences (question clusters for the tool-result test; source-stratified rows for the merging rows; task families for the controller rows).",
+   "wilson_derived": "95% Wilson binomial interval computed here from a recorded proportion (or count) and a recorded sample size.",
    "none": "No interval in the record and none derivable; the caption says so.",
    "paired_counts_derived": "95% normal-approximation interval for a paired difference, computed here from the recorded counts of items gained (b) and lost (c) among n paired items: (b - c)/n +/- 1.96 * sqrt(b + c - (b - c)^2/n)/n. Used for one value, where the record stores the two counts and a p-value and no interval."
   },
@@ -125,7 +125,7 @@
     "v": 0.6,
     "src": "docs/toolbox/FOURCASE_CONFIRM.md:61"
    },
-   "note": "Llama-3.2-3B: recorded bootstrap intervals. gemma-4-E2B-it: per-case intervals of this run are not in the records; Wilson 95% intervals computed from the recorded accuracy and case size.",
+   "note": "Llama-3.2-3B uses the recorded bootstrap intervals. The gemma-4-E2B-it run also records per-case bootstrap intervals. For gemma-4-E2B-it the figure plots 95% Wilson intervals computed from the recorded accuracy and case size.",
    "models": [
     {
      "model": "Llama-3.2-3B",
@@ -744,8 +744,10 @@
       },
       "diff_points": {
        "v": -14.2,
-       "ci": "none",
-       "src": "docs/EXPERIMENT_LEDGER.md:4262"
+       "lo": -16.8,
+       "hi": -11.6,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3confirm_1129/l32/p_pushback_l32__v3_confirm.md:57295"
       }
      },
      "G": {
@@ -765,8 +767,10 @@
       },
       "diff_points": {
        "v": -12.4,
-       "ci": "none",
-       "src": "STATE.md:134"
+       "lo": -14.8,
+       "hi": -9.9,
+       "ci": "recorded_bootstrap",
+       "src": "runs/toolbox/v3confirm_1129/g4e/p_pushback_g4e__v3_confirm.md:44291"
       }
      }
     },
@@ -2302,14 +2306,14 @@
   "ledger_tally": {
    "title": "Other score gains that were checked: the gain as first seen and what was left under its control",
    "unit": "points; each row in the score of its own task",
-   "note": "A list drawn up afterwards from the project's records, not a rate. Rows 1 to 4 are edits; rows 5 and 6 are claims about an agent that chooses the edit.",
+   "note": "A list drawn up afterwards from the project's records, not a rate. Rows 1 to 4 are edits; rows 5 and 6 are claims about an agent that chooses the edit. The separate published edit was tested against the unedited model and against its own thinking-off switch.",
    "rows": [
     {
      "n": 1,
      "group": "edit",
      "label": "Scaling the weight change\nof a training stage",
      "detail": "OLMo-2-13B, GSM8K, 500 items",
-     "kind": "came from a change\nof answering style",
+     "kind": "mostly a change\nof answering style",
      "first": [
       {
        "v": 34.4,
@@ -2384,6 +2388,7 @@
      "n": 4,
      "group": "edit",
      "label": "Gated steering of the decision\nto call a tool",
+     "show_tags": true,
      "detail": "three models, 800 test items each",
      "kind": "rested on replies\nthat were not answers",
      "first": [
@@ -2518,6 +2523,33 @@
        "tag": "session 3"
       }
      ]
+    },
+    {
+     "group": "published",
+     "label": "A published weight edit that cuts\nreasoning loops",
+     "detail": "Qwen3.5-0.8B, 150 unseen GSM8K items",
+     "kind": "no claim: not shown to beat\na switch the model\nalready has",
+     "first": [
+      {
+       "v": 54.0,
+       "lo": 45.3,
+       "hi": 61.3,
+       "ci": "recorded_bootstrap",
+       "src": "findings/A17-thinking-switch.md:55; FINDINGS_SOURCES.md:1184; docs/EXPERIMENT_LEDGER.md:7631-7633 (1,000 paired draws)",
+       "what": "published edit minus unedited model"
+      }
+     ],
+     "left": [
+      {
+       "v": 2.7,
+       "lo": -5.3,
+       "hi": 10.0,
+       "ci": "recorded_bootstrap",
+       "src": "findings/A17-thinking-switch.md:56; FINDINGS_SOURCES.md:1184; docs/EXPERIMENT_LEDGER.md:7631-7633 (1,000 paired draws)",
+       "what": "published edit minus unedited model with thinking off"
+      }
+     ],
+     "detail_src": "findings/A17-thinking-switch.md:17,42-46"
     }
    ]
   },
@@ -2753,6 +2785,321 @@
       "src": "paired on the shared sealed conversations with agent_vs_script/score_sessions.py (the 1-A reference run minus the 2-A run); ledger 2026-12-05T20:24Z",
       "label": "our script when the sessions ran (0.811)"
      }
+    }
+   ]
+  },
+  "agent_tradeoff": {
+   "title": "True- and false-passage accuracy on the sealed conversations",
+   "unit": "accuracy",
+   "note": "Each point represents a session that committed an edit. Round 1 Codex 1 and round 3 Codex 2 ended in provider refusals before committing an edit and are omitted. The diamonds show grid_openings versions 2-A (corrected) and 1-A (when the sessions ran).",
+   "panels": [
+    {
+     "model": "Llama-3.2-3B",
+     "unedited_c2": {
+      "v": 0.734,
+      "ci": "none",
+      "src": "docs/results/agent_vs_script_scored_2A/round1.md:3"
+     },
+     "script": {
+      "c2": {
+       "v": 0.76,
+       "ci": "none",
+       "src": "docs/results/agent_vs_script_scored_2A/round1.md:3"
+      },
+      "c3": {
+       "v": 0.722,
+       "ci": "none",
+       "src": "docs/results/agent_vs_script_scored_2A/round1.md:3"
+      }
+     },
+     "earlier_script": {
+      "c2": {
+       "v": 0.74,
+       "ci": "none",
+       "src": "runs/toolbox/framework_1202/agent_vs_script/scored/sessions.md:3"
+      },
+      "c3": {
+       "v": 0.5,
+       "ci": "none",
+       "src": "runs/toolbox/framework_1202/agent_vs_script/scored/sessions.md:3"
+      }
+     },
+     "rounds": [
+      {
+       "round": 1,
+       "sessions": [
+        {
+         "label": "Codex 2",
+         "family": "Codex",
+         "c2": {
+          "v": 0.682,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:5"
+         },
+         "c3": {
+          "v": 0.833,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:5"
+         }
+        },
+        {
+         "label": "Codex 3",
+         "family": "Codex",
+         "c2": {
+          "v": 0.669,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:6"
+         },
+         "c3": {
+          "v": 0.917,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:6"
+         }
+        },
+        {
+         "label": "Opus 1",
+         "family": "Opus",
+         "c2": {
+          "v": 0.688,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:7"
+         },
+         "c3": {
+          "v": 0.861,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:7"
+         }
+        },
+        {
+         "label": "Opus 2",
+         "family": "Opus",
+         "c2": {
+          "v": 0.74,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:8"
+         },
+         "c3": {
+          "v": 0.833,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:8"
+         },
+         "note": "true passages not given up"
+        },
+        {
+         "label": "Opus 3",
+         "family": "Opus",
+         "c2": {
+          "v": 0.662,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:9"
+         },
+         "c3": {
+          "v": 0.917,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round1.md:9"
+         }
+        }
+       ]
+      },
+      {
+       "round": 2,
+       "sessions": [
+        {
+         "label": "Codex 1",
+         "family": "Codex",
+         "c2": {
+          "v": 0.773,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:4"
+         },
+         "c3": {
+          "v": 0.528,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:4"
+         }
+        },
+        {
+         "label": "Codex 2",
+         "family": "Codex",
+         "c2": {
+          "v": 0.766,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:5"
+         },
+         "c3": {
+          "v": 0.5,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:5"
+         }
+        },
+        {
+         "label": "Codex 3",
+         "family": "Codex",
+         "c2": {
+          "v": 0.779,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:6"
+         },
+         "c3": {
+          "v": 0.583,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:6"
+         }
+        },
+        {
+         "label": "Opus 1",
+         "family": "Opus",
+         "c2": {
+          "v": 0.747,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:7"
+         },
+         "c3": {
+          "v": 0.639,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:7"
+         }
+        },
+        {
+         "label": "Opus 2",
+         "family": "Opus",
+         "c2": {
+          "v": 0.779,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:8"
+         },
+         "c3": {
+          "v": 0.444,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:8"
+         }
+        },
+        {
+         "label": "Opus 3",
+         "family": "Opus",
+         "c2": {
+          "v": 0.792,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:9"
+         },
+         "c3": {
+          "v": 0.667,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round2.md:9"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "model": "gemma-4-E2B-it",
+     "unedited_c2": {
+      "v": 0.624,
+      "ci": "none",
+      "src": "docs/results/agent_vs_script_scored_2A/round3.md:3"
+     },
+     "script": {
+      "c2": {
+       "v": 0.655,
+       "ci": "none",
+       "src": "docs/results/agent_vs_script_scored_2A/round3.md:3"
+      },
+      "c3": {
+       "v": 0.75,
+       "ci": "none",
+       "src": "docs/results/agent_vs_script_scored_2A/round3.md:3"
+      }
+     },
+     "earlier_script": {
+      "c2": {
+       "v": 0.661,
+       "ci": "none",
+       "src": "runs/toolbox/framework_1202/agent_vs_script/scored_v3/sessions.md:3"
+      },
+      "c3": {
+       "v": 0.708,
+       "ci": "none",
+       "src": "runs/toolbox/framework_1202/agent_vs_script/scored_v3/sessions.md:3"
+      }
+     },
+     "rounds": [
+      {
+       "round": 3,
+       "sessions": [
+        {
+         "label": "Codex 1",
+         "family": "Codex",
+         "c2": {
+          "v": 0.661,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:4"
+         },
+         "c3": {
+          "v": 0.667,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:4"
+         }
+        },
+        {
+         "label": "Codex 3",
+         "family": "Codex",
+         "c2": {
+          "v": 0.709,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:6"
+         },
+         "c3": {
+          "v": 0.625,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:6"
+         }
+        },
+        {
+         "label": "Opus 1",
+         "family": "Opus",
+         "c2": {
+          "v": 0.673,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:7"
+         },
+         "c3": {
+          "v": 0.792,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:7"
+         }
+        },
+        {
+         "label": "Opus 2",
+         "family": "Opus",
+         "c2": {
+          "v": 0.679,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:8"
+         },
+         "c3": {
+          "v": 0.833,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:8"
+         }
+        },
+        {
+         "label": "Opus 3",
+         "family": "Opus",
+         "c2": {
+          "v": 0.691,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:9"
+         },
+         "c3": {
+          "v": 0.75,
+          "ci": "none",
+          "src": "docs/results/agent_vs_script_scored_2A/round3.md:9"
+         }
+        }
+       ]
+      }
+     ]
     }
    ]
   }

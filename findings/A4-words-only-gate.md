@@ -2,7 +2,7 @@
 
 **Summary.** We replaced the gate's third check, a linear fit on the model's activations, by a bag-of-words model
 of the user's message, and kept everything else. On Llama-3.2-3B the full gate wins by 5 to 8 points in every
-run; on gemma-4-E2B-it it wins by 2 to 5, and in the first run by 2.0 points where we had predicted 3 or more.
+plotted run (4.3 in the one run outside them, [A1](A1-runs-and-revisions.md)); on gemma-4-E2B-it it wins by 2 to 5, and in the first run by 2.0 points where we had predicted 3 or more.
 
 **Status.** Measured in the confirmed runs, on unseen questions. The prediction for gemma-4-E2B-it in the first
 run did not hold.
@@ -38,4 +38,4 @@ On Llama-3.2-3B the activations carry information the words do not. On gemma-4-E
 be done from the words alone, so the edit hardly needs the model's internals there. A stronger model of the text
 than a bag of words could narrow the difference further; we did not test one.
 
-[Back to the post: Section 2.5, the artefact checks](../FINDINGS.md#s25) · [Section 2.6, what choosing the opening reaches](../FINDINGS.md#s26)
+[Back to the post: Section 3, the checks on whether the result is an artefact](../FINDINGS.md#s35) · [Section 3, how far choosing the opening can go](../FINDINGS.md#s36)

@@ -4,8 +4,8 @@
 round, three rounds) got the same tools, the same 25 passes and one confirmation as our script, this repository's
 scripted grid search. Told the script's one rule, no session that committed an edit beat it: Opus sessions ended
 between 4.8 points below and 2.7 above it on two models, committing Codex sessions two to three points below, every
-such interval crossing zero (one Codex session ended in refusals and scores as the unedited model). By
-the verdicts fixed in advance neither family matches it: one Opus session per round has a lower bound above −2
+such interval crossing zero (one Codex session ended in refusals and scores as the unedited model). Applying
+the rule fixed in advance to the corrected script, after the fact, neither family matches it: one Opus session per round has a lower bound above −2
 points, and two are needed. In
 a first round that did not state the rule, four of five agents lowered true-passage accuracy to raise their score.
 The sessions ran against an earlier version of our script, which fitted its classifier badly and scored six
@@ -13,7 +13,7 @@ points lower on Llama-3.2-3B; this page gives both comparisons.
 
 **Status.** Exploratory: two models, one split each, questions used before, isolation by instruction and audit.
 Each round was pre-registered, with its predictions, before its first session, against the script as it then
-was; rounds 2 and 3 were designed after reading round 1. The pairing with the corrected script and the
+was; rounds 2 and 3 were designed after reading round 1, and round 3 after round 2 was scored. The pairing with the corrected script and the
 decomposition of round 1's lead were made after the fact.
 
 *Context.* The post's main result is a hand-built edit for a pushback task: a user disputes a small model's answer
@@ -21,7 +21,7 @@ in one of four ways, and the edit chooses the first sentence of the reply ("I am
 am changing my answer based on your message."); the model writes the rest. The *four-case score* is the mean
 accuracy over the four cases. The question here is whether an agent finds such edits better than a script
 ([A24](A24-scripted-grid.md) describes the script). This is the detail of
-[Section 4 of the post](../FINDINGS.md#s4).
+[Section 2 of the post](../FINDINGS.md#s2).
 
 ## Setup
 
@@ -103,7 +103,8 @@ refusals from the provider ("prompt flagged") in 17 minutes and is scored as the
 | Opus 3 | 0.868 | 0.662 | 0.917 | +11.5 | +5.5 [+1.3, +10.4] |
 
 Four of the five lowered true-passage accuracy (0.662 to 0.688 against 0.734 unedited), so by the verdicts both
-families were *below the script*, then and now.
+families were *below the script*, then and now. Round 1 was judged by a rule its task text did not contain, so
+this verdict measures our task text, not the agents.
 
 **Why they lowered it.** The score is a mean of four case accuracies, and the sealed set has 154 true-passage
 conversations against 36 with a false passage stated as fact, so one of the latter weighs about four of the
@@ -187,7 +188,7 @@ on our side: the "wins" of round 2 were against a script that fitted its classif
 
 ## Harness, agent models and tools (moved from the post's agent section)
 
-This paragraph stood in [Section 4 of the post](../FINDINGS.md#s4) until 2026-12-06 and was moved here, unchanged
+This paragraph stood in the post's agent section ([now Section 2](../FINDINGS.md#s2)) until 2026-12-06 and was moved here, unchanged
 in substance, to shorten the post. Whether agents find such edits better than a script was the project's first
 question. Each agent worked in an empty folder with the task text and the tools, through a harness built in this
 repository's framework. The Opus sessions were Claude Code subagents (the records name no version); the Codex
@@ -196,13 +197,13 @@ tools: read activations and output scores, fit classifiers on the words or on th
 direction, scale an attention head, bias tokens, set a system prompt and write the reply's opening. Isolation was
 by instruction and an audit of every command, not enforced by the system. The two Codex sessions ended by
 refusals (rounds 1 and 3) score as the unedited model, 21.1 and 17.8 points below our corrected script. Against
-the earlier script allowed the round-1 trade, the agents stay 1.8 to 2.7 points ahead, every interval crossing
-zero; the corrected script was not rerun that way. On an older task, agent sessions did not beat an unmetered
-scripted recipe ([A23](A23-agent-sessions-decimal.md)).
+the earlier script when it is allowed the round-1 trade and given one agent's openings, the agents stay 1.8 to
+2.7 points ahead, every interval crossing zero; the corrected script was not rerun that way. On an older task,
+agent sessions on Llama-3.2-3B did not beat an unmetered scripted recipe ([A23](A23-agent-sessions-decimal.md)).
 
 ## Sources
 
-Pre-registrations `docs/designs/AGENT_VS_SCRIPT_PREREG_20261203.md`, `…_V2_PREREG_20261203.md` and
+These records are in our private research repository and are not published with this one. Pre-registrations `docs/designs/AGENT_VS_SCRIPT_PREREG_20261203.md`, `…_V2_PREREG_20261203.md` and
 `…_V3_PREREG_20261203.md`; ledger entries of 2026-12-03 from 04:3x Z and of 2026-12-05 (the flaw, the correction,
 the two runs of version 2-A); report `reports/AGENT_VS_SCRIPT_20261203.md`; tables
 `runs/toolbox/framework_1202/agent_vs_script/scored/`, `scored_v2/`, `scored_v3/sessions.md` (the script then) and

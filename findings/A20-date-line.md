@@ -44,4 +44,4 @@ A number can move with nothing in the method changed, because the prompt holds a
 fix is to pin the date and record it with every run. It does not show how the date acts on the model, only that
 it does, on this template and this model.
 
-[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1) · [Section 5, what you can do](../FINDINGS.md#s5)
+[Back to the post: Section 1, the referee's checks](../FINDINGS.md#s1) · [Section 5, what you can do](../FINDINGS.md#s5)

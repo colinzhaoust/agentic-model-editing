@@ -8,7 +8,7 @@ unedited arm is identical and the edited arm differs by at most 0.006 through on
 **Status.** A check of our code on exploratory runs. It adds no evidence about the edit.
 
 *Context.* The post's experiments were run with research code; this repository's framework is the cleaned-up code meant for
-others. The stored runs replayed here are the scripted grid of the post's Section 4 ([A24](A24-scripted-grid.md)):
+others. The stored runs replayed here are the scripted grid of the post's Section 2 ([A24](A24-scripted-grid.md)):
 on each model, three random splits of the same questions, each with a frozen policy chosen by the grid at 25
 passes. Each replay scores two arms, the unedited model and the frozen policy.
 
@@ -39,7 +39,7 @@ all six runs, and every routing decision of the policy arm is identical. The rec
 
 It shows that the framework's public interface gives the numbers our research code gave, on two real chat models:
 exactly on one, and on the other within one or two replies whose greedy choice is a near tie. It does not re-test
-the confirmed edit of the post's Section 1, whose runs were not replayed, and it makes no claim about edits. The
+the confirmed edit of the post's Section 3, whose runs were not replayed, and it makes no claim about edits. The
 stored conversations are not shipped, so a reader cannot yet run the replay from a clone.
 
-[Back to the post: Section 2.5, the artefact checks](../FINDINGS.md#s25)
+[Back to the post: Section 3, the checks on whether the result is an artefact](../FINDINGS.md#s35)

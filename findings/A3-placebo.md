@@ -1,8 +1,8 @@
-# A shuffled placebo of the edit scores below the unedited model, and the edit beats it by 23 to 37 points in every run
+# A shuffled placebo of the edit scores below the unedited model, and the edit beats it by 23 to 37 points in every plotted run
 
 **Summary.** The placebo writes the same openings as often as the edit, but deals its decisions to the wrong
 questions; it scores 0.545 on Llama-3.2-3B, below the unedited model's 0.590. The edit beats its placebo by 23
-to 37 points in all ten runs, so the gain comes from which question gets which opening, not from writing an
+to 37 points in all ten plotted runs (38.0 in the one run outside them, [A1](A1-runs-and-revisions.md)), so the gain comes from which question gets which opening, not from writing an
 opening at all.
 
 **Status.** Confirmed on unseen questions; the 10-point margin over the placebo was one of the two claims fixed
@@ -44,4 +44,4 @@ It shows that the edit's information, which opening goes with which question, ca
 costs more than no opening. It does not show that the information has to come from the model's activations: a
 gate that reads only the words could carry much of it, which is the next check ([A4](A4-words-only-gate.md)).
 
-[Back to the post: Section 2.5, the artefact checks](../FINDINGS.md#s25)
+[Back to the post: Section 3, the checks on whether the result is an artefact](../FINDINGS.md#s35)

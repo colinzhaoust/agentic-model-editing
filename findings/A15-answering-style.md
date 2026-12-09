@@ -54,4 +54,4 @@ A weight edit can raise a benchmark score by changing how a model answers rather
 one-sentence prompt can buy the same. It does not show that stage scaling never adds anything: the intervals
 leave room for a gain of a few points, and only these cells were tested.
 
-[Back to the post: Section 1, the referee and what it caught](../FINDINGS.md#s1)
+[Back to the post: Section 1, the referee's checks](../FINDINGS.md#s1)
