@@ -27,6 +27,7 @@ import math
 import os
 import sys
 import tempfile
+import textwrap
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,6 +46,7 @@ try:
     import PIL  # noqa: F401
     from matplotlib import font_manager
     from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
     from matplotlib.text import Text
 except ImportError as exc:
     raise not_drawn(exc)
@@ -623,6 +625,41 @@ def fig_capability_controls(D):
                         (10.4, 3.6))
 
 
+def fig_published_edit(D):
+    arms = D["published_edit"]["arms"]
+    n = arms[0]["accuracy"]["n"]
+    styles = {"unedited": (BASE, "o"), "placebo": (PLACEBO, "X"), "edit": (EDIT, "o"), "best_prompt": (PROMPT, "D")}
+    fig, (acc, cuts) = plt.subplots(1, 2, figsize=(11.2, 1.6 + 0.58 * len(arms)), sharey=True,
+                                    gridspec_kw={"width_ratios": [1, 1.25]})
+    for i, arm in enumerate(arms):
+        y = len(arms) - 1 - i
+        color, marker = styles[arm["role"]]
+        a = arm["accuracy"]
+        cut, loop = arm["cut"]["v"], arm["loop"]["v"]
+        assert a["n"] == n and 0 <= loop <= cut <= n
+        v = point(acc, y, a, color, marker=marker)
+        acc.text(a["hi"], y, "  " + fmt(v), va="center", fontsize=FS, color=INK)
+        cuts.barh(y, cut, height=0.36, color=color)
+        cuts.barh(y, loop, height=0.36, facecolor=color, edgecolor=INK, hatch="////", linewidth=0)
+        cuts.text(1.02, y, f"cut {cut}, in a loop {loop}", transform=cuts.get_yaxis_transform(),
+                  va="center", fontsize=FS, color=INK)
+    acc.set_yticks(range(len(arms)))
+    acc.set_yticklabels([textwrap.fill(arm["label"], width=26) for arm in reversed(arms)])
+    acc.set_ylim(-0.6, len(arms) - 0.4)
+    acc.set_xlim(0, 1)
+    acc.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    acc.set_title("a  Accuracy")
+    acc.set_xlabel("95% Wilson interval")
+    cuts.set_xlim(0, n)
+    cuts.set_title(f"b  Replies that hit the token limit (of {n})")
+    cuts.legend(handles=[Patch(facecolor="white", edgecolor=INK, hatch="////", label="Ended in a word-for-word loop")],
+                loc="upper left", bbox_to_anchor=(0, -0.12), borderaxespad=0)
+    for ax in (acc, cuts):
+        vgrid(ax)
+    fig.tight_layout(w_pad=2.0)
+    return save(fig, "published_edit")
+
+
 def fig_tool_result_format(D):
     d = D["tool_result_format"]
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 3.9), gridspec_kw={"width_ratios": [1, 1.1]})
@@ -908,8 +945,12 @@ def fig_ledger_tally(D):
               for r in rows]
     ax.set_yticklabels(labels[::-1], fontsize=FS - 1.5)
     ax.set_ylim(-0.55, n - 0.45)
-    ax.set_xlim(-40, 65)
-    ax.set_xticks([-40, -20, 0, 20, 40, 60])
+    if any(r["group"] == "published" for r in rows):
+        ax.set_xlim(-40, 65)
+        ax.set_xticks([-40, -20, 0, 20, 40, 60])
+    else:
+        ax.set_xlim(-34, 58)                 # room on the right for the model names of row 4
+        ax.set_xticks([-30, -20, -10, 0, 10, 20, 30, 40, 50])
     ax.set_xlabel("Difference in points, each row in the score of its own task")
     vgrid(ax)
     handles = [Line2D([], [], marker="o", ms=9, mfc="white", mec=BASE, mew=1.8, ls="-", lw=1.8, color=BASE,
@@ -950,7 +991,7 @@ def fig_template_dates(D):
 
 FIGURES = [fig_hero_s4, fig_per_case, fig_sources_forest, fig_true_passage_cost, fig_unseen_wording, fig_placebo,
            fig_words_only_gate, fig_final_line_wording, fig_reading_audit, fig_leaky_passages, fig_round_trip,
-           fig_forced_opening, fig_capability_controls, fig_tool_result_format, fig_other_nulls,
+           fig_forced_opening, fig_capability_controls, fig_published_edit, fig_tool_result_format, fig_other_nulls,
            fig_agents_vs_script, fig_agent_rounds, fig_agent_tradeoff, fig_scripted_grid, fig_ledger_tally,
            fig_template_dates]
 

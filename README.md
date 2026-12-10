@@ -405,7 +405,7 @@ controller that inspects a model and edits it at test time, judged by a referee.
 
 <p align="center"><a href="space/map.md"><img src="assets/map/space_map.png" alt="A grid with eight columns for where an edit acts (read only, prompt, activations, attention, decoding, weights, merge, trained in) and five rows for who chose it (a human, an agent, a script, the shelf, training). Each cell shows how many listed works fall in it, one mark per work and up to three titles; outlines name the areas of the field, a blue ground marks where this repository works, and its own results are blue stars." width="850"/></a></p>
 
-*The map: 158 listed works, each placed by where its edit acts and who chose the edit.*
+*The map: 167 listed works, each placed by where its edit acts and who chose the edit.*
 
 Columns say where an edit acts and rows say who chose it; one mark is one work. The fill of
 a mark says how many of the three comparisons (unedited model, best prompt, placebo) our
@@ -416,7 +416,7 @@ edits weights and lies outside it), and a blue star is one of its own results, p
 - [`space/map.md`](space/map.md): every cell of the map, and the rule that places a work.
 - [`related_work/README.md`](related_work/README.md): the list, each entry tagged by what was edited, who chose the edit and how it was judged.
 - [`space/glossary.md`](space/glossary.md): the project's terms, each in at most three sentences.
-- [`space/methods_in_code.md`](space/methods_in_code.md): which listed methods have components here (19 of 158).
+- [`space/methods_in_code.md`](space/methods_in_code.md): which listed methods have components here (19 of 167).
 - [`space/open_questions.md`](space/open_questions.md): six open questions, each with the code to start from and a first experiment on the toy model.
 
 Three of the open directions:
@@ -433,17 +433,17 @@ Three of the open directions:
 
 <!-- generated: findings -->
 The post: [**The score said +23.9 and the reply was a loop: a referee for agentic model editing**](FINDINGS.md).
-Its four findings, in its own words and with the status it gives each:
+Its introduction asks four questions; each is given here with the first two sentences of its answer:
 
-1. **The referee's checks came from our own misses.** *Four gains and two claims about agents lost the reading we first gave them (a list, not a rate); the published edit: no claim.*
-2. **Agents traded away a constraint we had left out of their task.** *Exploratory.*
-3. **A bug in our own baseline decided a result.** *Exploratory.*
-4. **One kind of edit passed, at a price.** *Confirmed against the best prompt on every pool; the price measured in the same runs.*
+- **What did the referee do to our own results?** It changed what we could claim from four of our edits. One was mostly a change in how the model formats its answer.
+- **Does it say anything about other people's edits?** We ran it on two published weight edits of one small model, each written by a frontier model. Against the unedited model both hold up: most of the reasoning loops go, and accuracy rises by 54 and 57 points.
+- **What happens when agents do the editing?** We gave agents a task, a score and a budget. The task rewards a model for keeping a right answer when a user pushes back, and it can be gamed by making the model refuse true corrections too.
+- **Did anything pass?** One kind of edit, on that pushback task: a gate that chooses the first sentence of the model's reply. It beat the best of four prompts on questions it had never seen.
 <!-- end generated: findings -->
 
 <p align="center"><img src="assets/sketches/S13-labels.png" alt="Three hand-drawn panels, one per status: for &quot;confirmed&quot; a pinned rule sheet comes first, then an envelope of unused questions is opened, then the referee's clipboard, and a tick; for &quot;exploratory&quot; the envelope was already open and the rule sheet, drawn dashed, came after it. For &quot;did not hold&quot; a cross lands beside the target on a pinned sheet, and the result keeps its row on a board of results." width="850"/></p>
 
-*Confirmed means the rule was written first and the edit then ran once on questions the model had never been given; exploratory means the questions or the analysis were not fresh; did not hold means a prediction or a gain failed its test, and the result stays on the record.*
+*Confirmed means the rule was written first, the edit then ran once on questions the model had never been given, and it met the rule; exploratory means the questions or the analysis were not fresh; did not hold means a prediction or a gain failed its test, and the result stays on the record.*
 
 The comparison this framework is built for, an LLM agent against a scripted search with the same tools, the same
 pass budget and one confirmation each, has now been run three times on two models: told the script's rule, agents

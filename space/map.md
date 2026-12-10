@@ -14,18 +14,18 @@ On this page: [the shape of the field](#the-shape-of-the-field-in-counts) · [op
 
 ## The shape of the field, in counts
 
-Counted from the tags of the 158 works in [the list](../related_work/README.md), 10 of them this repository's own results. The map below draws the same counts.
+Counted from the tags of the 167 works in [the list](../related_work/README.md), 10 of them this repository's own results. The map below draws the same counts.
 
-- **Who chose the edit (rows).** 73 of the 158 works (46%) study no chooser: they are methods, libraries, benchmarks and critiques, on the shelf. Of the rest, a script chose the edit in 36, an agent in 24, training in 22 and a human in 3.
-- **Where the edit acts (columns).** Works per column, from left to right on the map: read only 50, prompt 7, activations 40, attention 2, decoding 5, weights 20, merge 22, trained in 12.
+- **Who chose the edit (rows).** 73 of the 167 works (44%) study no chooser: they are methods, libraries, benchmarks and critiques, on the shelf. Of the rest, a script chose the edit in 39, an agent in 30, training in 22 and a human in 3.
+- **Where the edit acts (columns).** Works per column, from left to right on the map: read only 50, prompt 7, activations 41, attention 2, decoding 5, weights 28, merge 22, trained in 12.
 - **Empty cells.** 14 of the 40 cells of the grid hold no work.
-- **How it was judged.** Of the three comparisons this repository's referee asks of every edit, the summaries name the unedited model in 25, a prompt baseline in 16 and a placebo in 15. Only 1 of the 158 names all three, and it is one of this repository's results.
+- **How it was judged.** Of the three comparisons this repository's referee asks of every edit, the summaries name the unedited model in 30, a prompt baseline in 16 and a placebo in 16. Only 1 of the 167 names all three, and it is one of this repository's results.
 
 The tags come from short summaries (the `judged_by` text is at most 14 words), so the comparison counts are a lower bound: a work that ran a placebo but whose summary does not say so counts as not naming one. The list is curated and the tags are ours, so the counts describe this list, not the whole literature.
 
 <img src="../assets/map/space_map.png" alt="A grid with eight columns for where an edit acts (read only, prompt, activations, attention, decoding, weights, merge, trained in) and five rows for who chose it (a human, an agent, a script, the shelf, training). Each cell shows how many listed works fall in it, one mark per work and up to three titles; outlines name the areas of the field, a blue ground marks where this repository works, and its own results are blue stars." width="850">
 
-*The map. Of 158 listed works, 73 sit on the shelf (a method or a critique with no chooser studied) and 36 were chosen by a script; an agent chose in 24, and in 6 of those the edit acts at test time between the prompt and decoding, 2 of them ours. One mark is one work, placed at its first listed edit site; a star is a result of this repository. The fill counts how many of three comparisons (unedited model, best prompt, placebo) our short summary of the work names: an open mark means "not stated in our summary", not "not done". The list is curated and the tags are ours.*
+*The map. Of 167 listed works, 73 sit on the shelf (a method or a critique with no chooser studied) and 39 were chosen by a script; an agent chose in 30, and in 6 of those the edit acts at test time between the prompt and decoding, 2 of them ours. One mark is one work, placed at its first listed edit site; a star is a result of this repository. The fill counts how many of three comparisons (unedited model, best prompt, placebo) our short summary of the work names: an open mark means "not stated in our summary", not "not done". The list is curated and the tags are ours.*
 
 ## Open questions
 
@@ -44,7 +44,7 @@ Six directions are open. Each one has, on [the open-questions page](open_questio
 2. Take its `chosen_by` tag: that is the row.
 3. Its mark is filled by how many of `unedited`, `prompt` and `placebo` its `controls` tag names: none, one or two, or all three.
 
-No judgement is needed beyond the tags. 14 of the 158 works list more than one edit site; each is placed once, at the first site, and its section below names the others. The same rule places this repository's own results.
+No judgement is needed beyond the tags. 15 of the 167 works list more than one edit site; each is placed once, at the first site, and its section below names the others. The same rule places this repository's own results.
 
 ## Columns: where the edit acts
 
@@ -60,7 +60,7 @@ The edit is text given to the model: a system instruction, in-context examples o
 
 ### activations
 
-The edit changes hidden states during the forward pass: a direction is added, a component is removed, a feature or a neuron is clamped. The weights stay as they are, so the edit can be undone. Example: [Steering Llama 2 via Contrastive Activation Addition (CAA)](../related_work/README.md#caa). 40 works.
+The edit changes hidden states during the forward pass: a direction is added, a component is removed, a feature or a neuron is clamped. The weights stay as they are, so the edit can be undone. Example: [Steering Llama 2 via Contrastive Activation Addition (CAA)](../related_work/README.md#caa). 41 works.
 
 ### attention
 
@@ -72,7 +72,7 @@ The edit acts on the output: it contrasts or biases next-token scores, or writes
 
 ### weights
 
-The edit rewrites parameters after training: a targeted update to stored facts, an adapter produced from a description, or values written by an agent. Example: [Locating and Editing Factual Associations in GPT (ROME)](../related_work/README.md#rome). 20 works.
+The edit rewrites parameters after training: a targeted update to stored facts, an adapter produced from a description, or values written by an agent. Example: [Locating and Editing Factual Associations in GPT (ROME)](../related_work/README.md#rome). 28 works.
 
 ### merge
 
@@ -90,11 +90,11 @@ A person set the edit by hand: fixed merge coefficients, or a unit picked in an 
 
 ### an agent
 
-An LLM agent or a reinforcement-learning agent looked at the model through tools and chose the edit, or chose what to read. Example: [Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights](../related_work/README.md#sparks-wsp). 24 works.
+An LLM agent or a reinforcement-learning agent looked at the model through tools and chose the edit, or chose what to read. Example: [Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights](../related_work/README.md#sparks-wsp). 30 works.
 
 ### a script
 
-A fixed rule or a search with no language model in the loop chose the edit: a recipe, a grid, an evolutionary or Bayesian search. This is the list's tag `scripted`. Example: [Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time](../related_work/README.md#model-soups). 36 works.
+A fixed rule or a search with no language model in the loop chose the edit: a recipe, a grid, an evolutionary or Bayesian search. This is the list's tag `scripted`. Example: [Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time](../related_work/README.md#model-soups). 39 works.
 
 ### the shelf
 
@@ -110,8 +110,8 @@ Each record has a free-text `judged_by` summary of at most 14 words and, where t
 
 | Mark | Meaning | Works |
 |---|---|---|
-| open | our summary names none of the three | 109 |
-| half | our summary names one or two | 48 |
+| open | our summary names none of the three | 113 |
+| half | our summary names one or two | 53 |
 | full | our summary names all three | 1 |
 
 The field is a lower bound read from a short summary. A missing value means "not stated in our summary"; it does not mean the comparison was not run, and the counts above describe our summaries, not the works.
@@ -130,15 +130,15 @@ Agents that read a model through tools to explain its parts or to find a hidden 
 
 ### Agentic model editing with a referee
 
-Test-time edits from the prompt to decoding, chosen by a script or by an agent. This is where this repository's tools, controllers and referee act; the blue ground on the map marks it. One built-in tool lies outside it: `weights.remove_direction` edits weights while it is applied, in the column weights. The name describes this repository's approach, and the count is of every work placed in these cells. Cells: prompt × an agent to decoding × a script. 25 works. In the list: the entries marked ★.
+Test-time edits from the prompt to decoding, chosen by a script or by an agent. This is where this repository's tools, controllers and referee act; the blue ground on the map marks it. One built-in tool lies outside it: `weights.remove_direction` edits weights while it is applied, in the column weights. The name describes this repository's approach, and the count is of every work placed in these cells. Cells: prompt × an agent to decoding × a script. 26 works. In the list: the entries marked ★.
 
 ### Weight-space programming
 
-Agents that read and write weights directly. Cells: [weights × an agent](#cell-weights-agent). 7 works. In the list: Weight-space programming and self-editing.
+Agents that read and write weights directly. Cells: [weights × an agent](#cell-weights-agent). 13 works. In the list: Weight-space programming and self-editing.
 
 ### Steering recipes
 
-Directions added to activations by a recipe, and on the shelf below them the libraries, analyses and critiques of steering. Cells: [activations × a script](#cell-activations-scripted), [activations × the shelf](#cell-activations-na). 29 works. In the list: Activation steering; Feature and neuron tools.
+Directions added to activations by a recipe, and on the shelf below them the libraries, analyses and critiques of steering. Cells: [activations × a script](#cell-activations-scripted), [activations × the shelf](#cell-activations-na). 30 works. In the list: Activation steering; Feature and neuron tools.
 
 ### Attention and decoding interventions
 
@@ -146,7 +146,7 @@ Edits to attention and to the output distribution, as recipes and as methods on 
 
 ### Knowledge editing
 
-Scripted rewrites of stored facts in the weights. Cells: [weights × a script](#cell-weights-scripted). 3 works. In the list: Knowledge editing.
+Scripted rewrites of stored facts in the weights. Cells: [weights × a script](#cell-weights-scripted). 5 works. In the list: Knowledge editing.
 
 ### Read-outs and evaluation
 
@@ -216,11 +216,11 @@ Each number links to the works in that cell.
 | | read only | prompt | activations | attention | decoding | weights | merge | trained in | all |
 |---|---|---|---|---|---|---|---|---|---|
 | **a human** | 0 | 0 | [1](#cell-activations-human) | 0 | 0 | 0 | [2](#cell-merge-human) | 0 | 3 |
-| **an agent** | [5](#cell-none-agent) | [2](#cell-prompt-agent) | [4](#cell-activations-agent) | 0 | 0 | [7](#cell-weights-agent) | [2](#cell-merge-agent) | [4](#cell-training-agent) | 24 |
-| **a script** | [1](#cell-none-scripted) | [1](#cell-prompt-scripted) | [12](#cell-activations-scripted) | [1](#cell-attention-scripted) | [5](#cell-decoding-scripted) | [3](#cell-weights-scripted) | [13](#cell-merge-scripted) | 0 | 36 |
+| **an agent** | [5](#cell-none-agent) | [2](#cell-prompt-agent) | [4](#cell-activations-agent) | 0 | 0 | [13](#cell-weights-agent) | [2](#cell-merge-agent) | [4](#cell-training-agent) | 30 |
+| **a script** | [1](#cell-none-scripted) | [1](#cell-prompt-scripted) | [13](#cell-activations-scripted) | [1](#cell-attention-scripted) | [5](#cell-decoding-scripted) | [5](#cell-weights-scripted) | [13](#cell-merge-scripted) | 0 | 39 |
 | **the shelf** | [41](#cell-none-na) | [4](#cell-prompt-na) | [17](#cell-activations-na) | [1](#cell-attention-na) | 0 | [7](#cell-weights-na) | [3](#cell-merge-na) | 0 | 73 |
 | **training** | [3](#cell-none-training) | 0 | [6](#cell-activations-training) | 0 | 0 | [3](#cell-weights-training) | [2](#cell-merge-training) | [8](#cell-training-training) | 22 |
-| **all** | 50 | 7 | 40 | 2 | 5 | 20 | 22 | 12 | 158 |
+| **all** | 50 | 7 | 41 | 2 | 5 | 28 | 22 | 12 | 167 |
 
 <a id="cell-activations-human"></a>
 
@@ -275,15 +275,21 @@ Each number links to the works in that cell.
 
 #### weights × an agent
 
-7 works; tags `edit_site: weights`, `chosen_by: agent`.
+13 works; tags `edit_site: weights`, `chosen_by: agent`.
 
 - [Self-WSP: Can Language Models Improve Themselves Through Weight-Space Programming?](../related_work/README.md#self-wsp) (comparisons named: placebo)
 - [Self-Adapting Language Models (SEAL)](../related_work/README.md#seal) (also edits: trained in)
 - [Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights](../related_work/README.md#sparks-wsp) (comparisons named: unedited, held_out)
+- [Weight-Space Programming Replication](../related_work/README.md#wsp-claude-replication) (comparisons named: unedited)
+- [Weight-space programming on a laptop: replicating a loop-fixing weight edit](../related_work/README.md#wsp-random-direction-controls) (comparisons named: unedited, placebo)
+- [IWIBench: Evaluating Gradient-Free Model Driven Intra-weight Injection](../related_work/README.md#iwibench) (comparisons named: unedited)
 - [Can an LLM Actually Reason and Program about Neural Network's Weights or is it just memorization on steroids?](../related_work/README.md#wsp-reasoning-critique) (comparisons named: placebo)
 - [Can LLMs Write Backdoors? An Empirical Security Study of Weight-Space Programming](../related_work/README.md#wsp-backdoors)
 - [WeightBench: Evaluating Language Models as Weight-Space Programmers](../related_work/README.md#weightbench)
+- [Same Fix, Different Weights: Replicating Weight-Space Programming with Claude](../related_work/README.md#same-fix-different-weights) (comparisons named: unedited)
+- [Weight-Space Programming Doesn't Need Transformers](../related_work/README.md#wsp-without-transformers)
 - [Few-Shot Adaptation of Vision-Language Models via Agentic Model Editing](../related_work/README.md#ame-vlm-adaptation) (also edits: activations)
+- [Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model](../related_work/README.md#edits-without-abilities) (comparisons named: held_out)
 
 <a id="cell-merge-agent"></a>
 
@@ -325,7 +331,7 @@ Each number links to the works in that cell.
 
 #### activations × a script
 
-12 works; tags `edit_site: activations`, `chosen_by: scripted`.
+13 works; tags `edit_site: activations`, `chosen_by: scripted`.
 
 - ★ [Decimal comparison: steering vectors and an ablated head were a length habit](../related_work/README.md#ours-decimal-length-habit) (also edits: attention; comparisons named: held_out)
 - ★ [Tool-call steering: gated steering whose score credited broken replies](../related_work/README.md#ours-tool-call-gated-steering) (comparisons named: unedited)
@@ -335,6 +341,7 @@ Each number links to the works in that cell.
 - [LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding](../related_work/README.md#layerskip)
 - [Programming Refusal with Conditional Activation Steering (CAST)](../related_work/README.md#cast) (comparisons named: unedited, prompt)
 - [Steering Knowledge Selection Behaviours in LLMs via SAE-Based Representation Engineering](../related_work/README.md#spare)
+- [SEAL: Steerable Reasoning Calibration of Large Language Models for Free](../related_work/README.md#seal-reasoning-calibration)
 - [Skip a Layer or Loop it? Test-Time Depth Adaptation of Pretrained LLMs](../related_work/README.md#depth-adaptation) (comparisons named: unedited)
 - [That's Deprecated! Understanding, Detecting, and Steering Knowledge Conflicts in Language Models for Code Generation](../related_work/README.md#deprecated-code) (comparisons named: placebo)
 - [Agent MechSuits: Mechanistic Subspace Safety Steering for Multi-Turn CLI Agents](../related_work/README.md#agent-mechsuits)
@@ -364,11 +371,13 @@ Each number links to the works in that cell.
 
 #### weights × a script
 
-3 works; tags `edit_site: weights`, `chosen_by: scripted`.
+5 works; tags `edit_site: weights`, `chosen_by: scripted`.
 
 - ★ [Stage scaling: scaling a training stage past 1× was an answering habit, not ability](../related_work/README.md#ours-stage-scaling-habit) (comparisons named: prompt)
 - [Locating and Editing Factual Associations in GPT (ROME)](../related_work/README.md#rome)
 - [Mass-Editing Memory in a Transformer (MEMIT)](../related_work/README.md#memit) (comparisons named: finetune)
+- [ThinkEdit: Interpretable Weight Editing to Mitigate Overly Short Thinking in Reasoning Models](../related_work/README.md#thinkedit) (also edits: attention)
+- [A Useful Weight Repair Can Carry a Second Behaviour in the Same Coordinates](../related_work/README.md#repair-second-behaviour) (comparisons named: unedited)
 
 <a id="cell-merge-scripted"></a>
 
@@ -566,11 +575,11 @@ Each number links to the works in that cell.
 
 These are counts of this list, which is curated, with tags that are ours; they describe the list, not the literature.
 
-- **Crowded.** [read only × the shelf](#cell-none-na) holds 41; [activations × the shelf](#cell-activations-na) holds 17; [merge × a script](#cell-merge-scripted) holds 13. Together these three cells hold 71 of the 158 works.
-- **Who chooses.** 73 works study no chooser, 36 use a script, 24 an agent, 22 training and 3 a human.
-- **The agent row.** Its 24 works are: 5 read only, 2 prompt, 4 activations, 7 weights, 2 merge, 4 trained in. It has no entry under: attention, decoding.
+- **Crowded.** [read only × the shelf](#cell-none-na) holds 41; [activations × the shelf](#cell-activations-na) holds 17; [activations × a script](#cell-activations-scripted) holds 13. Together these three cells hold 71 of the 167 works.
+- **Who chooses.** 73 works study no chooser, 39 use a script, 30 an agent, 22 training and 3 a human.
+- **The agent row.** Its 30 works are: 5 read only, 2 prompt, 4 activations, 13 weights, 2 merge, 4 trained in. It has no entry under: attention, decoding.
 - **Empty cells.** 14 of the 40 cells have no entry. Outside the training row the column *trained in* holds 4 works: in this list nobody but training chooses what is trained in.
-- **Ours.** 10 of the 158 entries are results of this repository, placed by the same rule: 2 in [activations × an agent](#cell-activations-agent), 1 in [merge × an agent](#cell-merge-agent), 2 in [activations × a script](#cell-activations-scripted), 3 in [decoding × a script](#cell-decoding-scripted), 1 in [weights × a script](#cell-weights-scripted), 1 in [read only × the shelf](#cell-none-na).
+- **Ours.** 10 of the 167 entries are results of this repository, placed by the same rule: 2 in [activations × an agent](#cell-activations-agent), 1 in [merge × an agent](#cell-merge-agent), 2 in [activations × a script](#cell-activations-scripted), 3 in [decoding × a script](#cell-decoding-scripted), 1 in [weights × a script](#cell-weights-scripted), 1 in [read only × the shelf](#cell-none-na).
 
 ## Where to start
 

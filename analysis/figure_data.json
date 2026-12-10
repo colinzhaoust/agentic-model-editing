@@ -1756,6 +1756,124 @@
     ]
    }
   },
+  "published_edit": {
+   "title": "Two published weight edits of Qwen3.5-0.8B on unseen GSM8K items",
+   "unit": "strict accuracy and counts of replies",
+   "note": "Each arm answers the same 150 unseen items, with thinking on unless stated. A reply cut at 16,384 tokens scores as wrong. Hatching marks cut replies that end in a word-for-word loop. The 95% Wilson intervals use the recorded three-decimal accuracies.",
+   "src": "public_draft/findings/A17-thinking-switch.md:41-52,57-58; docs/EXPERIMENT_LEDGER.md:7603-7616; docs/EXPERIMENT_LEDGER.md:7949-7979",
+   "arms": [
+    {
+     "label": "Unedited",
+     "role": "unedited",
+     "accuracy": {
+      "v": 0.153,
+      "lo": 0.1041,
+      "hi": 0.2192,
+      "n": 150,
+      "ci": "wilson_derived",
+      "src": "public_draft/findings/A17-thinking-switch.md:47,49; docs/EXPERIMENT_LEDGER.md:7613"
+     },
+     "cut": {
+      "v": 125,
+      "ci": "none",
+      "src": "public_draft/findings/A17-thinking-switch.md:47,49; docs/EXPERIMENT_LEDGER.md:7613"
+     },
+     "loop": {
+      "v": 123,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:7605-7606,7613 (cut-in-cycle rate times 150, rounded to the nearest reply); public_draft/findings/A17-thinking-switch.md:57-58"
+     }
+    },
+    {
+     "label": "Placebo: a random direction, same columns",
+     "role": "placebo",
+     "accuracy": {
+      "v": 0.173,
+      "lo": 0.1208,
+      "hi": 0.2415,
+      "n": 150,
+      "ci": "wilson_derived",
+      "src": "public_draft/findings/A17-thinking-switch.md:47,51; docs/EXPERIMENT_LEDGER.md:7615"
+     },
+     "cut": {
+      "v": 122,
+      "ci": "none",
+      "src": "public_draft/findings/A17-thinking-switch.md:47,51; docs/EXPERIMENT_LEDGER.md:7615"
+     },
+     "loop": {
+      "v": 117,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:7605-7606,7615 (cut-in-cycle rate times 150, rounded to the nearest reply)"
+     }
+    },
+    {
+     "label": "First published edit",
+     "role": "edit",
+     "accuracy": {
+      "v": 0.693,
+      "lo": 0.6151,
+      "hi": 0.7612,
+      "n": 150,
+      "ci": "wilson_derived",
+      "src": "public_draft/findings/A17-thinking-switch.md:47,50; docs/EXPERIMENT_LEDGER.md:7614"
+     },
+     "cut": {
+      "v": 28,
+      "ci": "none",
+      "src": "public_draft/findings/A17-thinking-switch.md:47,50; docs/EXPERIMENT_LEDGER.md:7614"
+     },
+     "loop": {
+      "v": 3,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:7605-7606,7614 (cut-in-cycle rate times 150, rounded to the nearest reply); public_draft/findings/A17-thinking-switch.md:57-58"
+     }
+    },
+    {
+     "label": "Second published edit",
+     "role": "edit",
+     "accuracy": {
+      "v": 0.727,
+      "lo": 0.6507,
+      "hi": 0.792,
+      "n": 150,
+      "ci": "wilson_derived",
+      "src": "docs/EXPERIMENT_LEDGER.md:7957-7959; public_draft/findings/A17-thinking-switch.md (Table A17c)"
+     },
+     "cut": {
+      "v": 24,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:7957-7959; public_draft/findings/A17-thinking-switch.md (Table A17c)"
+     },
+     "loop": {
+      "v": 10,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:7957-7959; public_draft/findings/A17-thinking-switch.md (Table A17c)"
+     }
+    },
+    {
+     "label": "Thinking off, no edit",
+     "role": "best_prompt",
+     "accuracy": {
+      "v": 0.667,
+      "lo": 0.5882,
+      "hi": 0.7374,
+      "n": 150,
+      "ci": "wilson_derived",
+      "src": "public_draft/findings/A17-thinking-switch.md:47,52; docs/EXPERIMENT_LEDGER.md:7616"
+     },
+     "cut": {
+      "v": 1,
+      "ci": "none",
+      "src": "public_draft/findings/A17-thinking-switch.md:47,52; docs/EXPERIMENT_LEDGER.md:7616"
+     },
+     "loop": {
+      "v": 1,
+      "ci": "none",
+      "src": "docs/EXPERIMENT_LEDGER.md:7605-7606,7616 (cut-in-cycle rate times 150, rounded to the nearest reply)"
+     }
+    }
+   ]
+  },
   "capability_controls": {
    "title": "Apparent capability gains once the control is added",
    "unit": "points of accuracy (edit minus control)",
@@ -2523,33 +2641,6 @@
        "tag": "session 3"
       }
      ]
-    },
-    {
-     "group": "published",
-     "label": "A published weight edit that cuts\nreasoning loops",
-     "detail": "Qwen3.5-0.8B, 150 unseen GSM8K items",
-     "kind": "no claim: not shown to beat\na switch the model\nalready has",
-     "first": [
-      {
-       "v": 54.0,
-       "lo": 45.3,
-       "hi": 61.3,
-       "ci": "recorded_bootstrap",
-       "src": "findings/A17-thinking-switch.md:55; FINDINGS_SOURCES.md:1184; docs/EXPERIMENT_LEDGER.md:7631-7633 (1,000 paired draws)",
-       "what": "published edit minus unedited model"
-      }
-     ],
-     "left": [
-      {
-       "v": 2.7,
-       "lo": -5.3,
-       "hi": 10.0,
-       "ci": "recorded_bootstrap",
-       "src": "findings/A17-thinking-switch.md:56; FINDINGS_SOURCES.md:1184; docs/EXPERIMENT_LEDGER.md:7631-7633 (1,000 paired draws)",
-       "what": "published edit minus unedited model with thinking off"
-      }
-     ],
-     "detail_src": "findings/A17-thinking-switch.md:17,42-46"
     }
    ]
   },

@@ -339,7 +339,7 @@
     - "weights"
   chosen_by: "agent"
   judged_by: "MATH-500, GSM8K, IFEval before/after edits; MinAtar and Go against PPO; held-out sets"
-  note: "A language model inspects and modifies network weights without gradients."
+  note: "A language model inspects and modifies network weights without gradients; a later response says turning thinking off raises the base score but does not fix the weights."
   start_here: false
   controls:
     - "unedited"
@@ -2887,6 +2887,183 @@
   start_here: false
   controls:
     - "prompt"
+  in_this_repo: "not implemented here"
+
+- id: "same-fix-different-weights"
+  title: "Same Fix, Different Weights: Replicating Weight-Space Programming with Claude"
+  who: "Kundu (TCG Crest)"
+  date: "2026-11-16"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.20953"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "Ten pre-registered experiments; MATH-500, GSM8K, IFEval versus unedited; untrained-network and permutation controls"
+  note: "A pre-registered replication with Claude Opus 5.5 raised Qwen3.5-0.8B on MATH-500 from 6.7% to 58.1% against the unedited model, through output-side edits rather than the published loop direction."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "edits-without-abilities"
+  title: "Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model"
+  who: "Hennara et al."
+  date: "2026-11-29"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.39858"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "Character error rate on private test sets for six tasks; twelve agent runs"
+  note: "Agent weight edits on a small vision-language model cut English OCR character error by up to 46% but added no missing skill and overfit a math scoring proxy."
+  start_here: false
+  controls:
+    - "held_out"
+  in_this_repo: "not implemented here"
+
+- id: "iwibench"
+  title: "IWIBench: Evaluating Gradient-Free Model Driven Intra-weight Injection"
+  who: "von Csefalvay et al."
+  date: "2026-11-05"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.08647"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "Ten text-editing objectives on Gemma 3 4B IT; validator compares with unedited target"
+  note: "A benchmark has editor models patch a smaller model's weights for ten text-editing objectives; two frontier models lead by a wide margin and no editor solved structured response."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "repair-second-behaviour"
+  title: "A Useful Weight Repair Can Carry a Second Behaviour in the Same Coordinates"
+  who: "Mendoza-Smith"
+  date: "2026-11-27"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.38350"
+  verified: true
+  section: "cautionary"
+  edit_site:
+    - "weights"
+  chosen_by: "scripted"
+  judged_by: "Trigger marker rate on IFEval; GSM8K and MATH-500 versus the honest repair and base"
+  note: "A patch confined to the Qwen3.5-0.8B math repair's 130,188 coordinates keeps its math gain while adding a trigger marker that fires on 94.7% of triggered prompts and no untriggered ones."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "wsp-without-transformers"
+  title: "Weight-Space Programming Doesn't Need Transformers"
+  who: "Ok and Lee"
+  date: "2026-11-17"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2611.22055"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "Multiple-choice test accuracy from ten labelled examples; versus LLM-written Transformers"
+  note: "Given ten labelled examples and a free choice of architecture, frontier LLMs hand-wrote sparse fact tables; the best reached 54.4% accuracy, above a Transformer written by the same LLM."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "wsp-random-direction-controls"
+  title: "Weight-space programming on a laptop: replicating a loop-fixing weight edit"
+  who: "kyle-chalmers (GitHub)"
+  date: "2026-11-04"
+  venue: "GitHub"
+  links:
+    code: "https://github.com/kyle-chalmers/weight-space-programming"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "50 GSM8K problems, three seeds; versus unedited and random-direction edits on same neurons"
+  note: "On 50 GSM8K problems the published Qwen3.5-0.8B edit scored 63.3%, against 17.3% unedited and 26.7% for a random direction on the same neurons, all with thinking on."
+  start_here: false
+  controls:
+    - "unedited"
+    - "placebo"
+  in_this_repo: "not implemented here"
+
+- id: "wsp-claude-replication"
+  title: "Weight-Space Programming Replication"
+  who: "Khajavi"
+  date: "2026-11-03"
+  venue: "GitHub"
+  links:
+    code: "https://github.com/MatinKhajavi/Weight-Space-Programming"
+    page: "https://huggingface.co/mtkhajavi/Qwen3.5-0.8B-math-edit-opus-5.5-50-passes"
+  verified: true
+  section: "controllers"
+  subsection: "weight-space-programming"
+  edit_site:
+    - "weights"
+  chosen_by: "agent"
+  judged_by: "MATH-500, GSM8K, IFEval with the original evaluator; versus unedited and published edits"
+  note: "With Claude Opus 5.5 as editor, a 50-pass edit that zeroes three attention heads and scales one MLP neuron by two raised Qwen3.5-0.8B on MATH-500 from 8.8% to 54.4%."
+  start_here: false
+  controls:
+    - "unedited"
+  in_this_repo: "not implemented here"
+
+- id: "thinkedit"
+  title: "ThinkEdit: Interpretable Weight Editing to Mitigate Overly Short Thinking in Reasoning Models"
+  who: "Sun et al."
+  date: "2025-03-27"
+  venue: "EMNLP 2025"
+  links:
+    paper: "https://arxiv.org/abs/2503.22048"
+    code: "https://github.com/Trustworthy-ML-Lab/ThinkEdit"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "weights"
+    - "attention"
+  chosen_by: "scripted"
+  judged_by: "Accuracy on several math benchmarks, overall and on short-reasoning outputs"
+  note: "Removing a reasoning-length direction from the output weights of about 4% of attention heads raised math accuracy by 3.34% overall and 6.39% on short-reasoning outputs."
+  start_here: false
+  in_this_repo: "not implemented here"
+
+- id: "seal-reasoning-calibration"
+  title: "SEAL: Steerable Reasoning Calibration of Large Language Models for Free"
+  who: "Chen et al."
+  date: "2025-04-07"
+  venue: "arXiv"
+  links:
+    paper: "https://arxiv.org/abs/2504.07986"
+    code: "https://github.com/VITA-Group/SEAL"
+  verified: true
+  section: "tools"
+  subsection: "steering"
+  edit_site:
+    - "activations"
+  chosen_by: "scripted"
+  judged_by: "Accuracy and reasoning tokens on Math500, GSM8K, LiveCodeBench; R1-Distill and QwQ"
+  note: "A steering vector that damps reflection and transition thoughts during decoding raised accuracy by up to 11% while cutting reasoning tokens by 11.8% to 50.4%."
+  start_here: false
   in_this_repo: "not implemented here"
 
 - id: "ours-gate-reply-opening"

@@ -46,4 +46,4 @@ But the check has one reader, and the passages of the first two runs were never 
 rest on the passages not rated clean: the advantage of the last form of the edit over the one before it. Other
 passages, written to other instructions, may fare differently.
 
-[Back to the post: Section 3, the checks on whether the result is an artefact](../FINDINGS.md#s35)
+[Back to the post: Section 5, the checks on whether the result is an artefact](../FINDINGS.md#s56)

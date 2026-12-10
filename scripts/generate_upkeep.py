@@ -80,20 +80,19 @@ def readme_size(root=ROOT):
 
 
 def readme_findings(root=ROOT):
-    """The post's numbered findings, with the status each gives itself, copied from FINDINGS.md."""
+    """The questions the post's introduction asks, each with the first two sentences of its answer, copied from FINDINGS.md."""
     post = (root/'FINDINGS.md').read_text()
     title = re.search(r'^# (.+)$', post, re.M).group(1)
-    if '**What we found' in post:        # only the findings list, not later numbered lists
-        post = post.split('**What we found', 1)[1].split('**What to take away', 1)[0]
-    items = re.findall(r'^(\d)\. \*\*(.+?)\*\*(.*?)(?=^\d\. \*\*|^\s*$)', post, re.M | re.S)
+    intro = post.split('**What to take away', 1)[0]
+    items = re.findall(r'^\*\*([^*\n]+\?)\*\* (.+?)(?=\n\n|\Z)', intro, re.M | re.S)
     words = {3: 'three', 4: 'four', 5: 'five', 6: 'six'}
     count = words.get(len(items), str(len(items)))
     lines = [f'The post: [**{title}**](FINDINGS.md).',
-             f'Its {count} findings, in its own words and with the status it gives each:', '']
-    for n, head, body in items:
-        head, flat = ' '.join(head.split()).rstrip('.') + '.', ' '.join(body.split())
-        status = re.search(r'(?<![*\w])\*([^*]+?)\*(?![*\w])', flat) or re.search(r'Status: ([^(]+?)\s*(?:\(|$)', flat)
-        lines.append(f'{n}. **{head}** *{status.group(1).strip().rstrip(".").capitalize()}.*' if status else f'{n}. **{head}**')
+             f'Its introduction asks {count} questions; each is given here with the first two sentences of its answer:', '']
+    for question, body in items:
+        flat = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', ' '.join(body.split()))
+        first = ' '.join(re.split(r'(?<=[.!?]) ', flat)[:2])
+        lines.append(f'- **{question}** {first}')
     return '\n'.join(lines)
 
 

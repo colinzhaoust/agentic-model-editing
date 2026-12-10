@@ -199,6 +199,20 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   map: [trained in × training](../space/map.md#cell-training-training) · comparisons named: held_out · in this repository: not implemented here
   Target vision networks are trained to facilitate subsequent language-model weight edits.
 
+<a id="wsp-without-transformers"></a>
+
+- **Weight-Space Programming Doesn't Need Transformers** — Ok and Lee, arXiv, 2026-11-17. [paper](https://arxiv.org/abs/2611.22055)
+  edited: weights · chosen by: agent · judged by: Multiple-choice test accuracy from ten labelled examples; versus LLM-written Transformers
+  map: [weights × an agent](../space/map.md#cell-weights-agent) · in this repository: not implemented here
+  Given ten labelled examples and a free choice of architecture, frontier LLMs hand-wrote sparse fact tables; the best reached 54.4% accuracy, above a Transformer written by the same LLM.
+
+<a id="same-fix-different-weights"></a>
+
+- **Same Fix, Different Weights: Replicating Weight-Space Programming with Claude** — Kundu (TCG Crest), arXiv, 2026-11-16. [paper](https://arxiv.org/abs/2611.20953)
+  edited: weights · chosen by: agent · judged by: Ten pre-registered experiments; MATH-500, GSM8K, IFEval versus unedited; untrained-network and permutation controls
+  map: [weights × an agent](../space/map.md#cell-weights-agent) · comparisons named: unedited · in this repository: not implemented here
+  A pre-registered replication with Claude Opus 5.5 raised Qwen3.5-0.8B on MATH-500 from 6.7% to 58.1% against the unedited model, through output-side edits rather than the published loop direction.
+
 <a id="weightbench"></a>
 
 - **WeightBench: Evaluating Language Models as Weight-Space Programmers** — Marasini et al., arXiv, 2026-11-13. [paper](https://arxiv.org/abs/2611.18553)
@@ -220,12 +234,33 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   map: [weights × an agent](../space/map.md#cell-weights-agent) · comparisons named: placebo · in this repository: not implemented here
   A study questions whether weight-space programming demonstrates reasoning rather than memorization.
 
+<a id="iwibench"></a>
+
+- **IWIBench: Evaluating Gradient-Free Model Driven Intra-weight Injection** — von Csefalvay et al., arXiv, 2026-11-05. [paper](https://arxiv.org/abs/2611.08647)
+  edited: weights · chosen by: agent · judged by: Ten text-editing objectives on Gemma 3 4B IT; validator compares with unedited target
+  map: [weights × an agent](../space/map.md#cell-weights-agent) · comparisons named: unedited · in this repository: not implemented here
+  A benchmark has editor models patch a smaller model's weights for ten text-editing objectives; two frontier models lead by a wide margin and no editor solved structured response.
+
+<a id="wsp-random-direction-controls"></a>
+
+- **Weight-space programming on a laptop: replicating a loop-fixing weight edit** — kyle-chalmers (GitHub), GitHub, 2026-11-04. [code](https://github.com/kyle-chalmers/weight-space-programming)
+  edited: weights · chosen by: agent · judged by: 50 GSM8K problems, three seeds; versus unedited and random-direction edits on same neurons
+  map: [weights × an agent](../space/map.md#cell-weights-agent) · comparisons named: unedited, placebo · in this repository: not implemented here
+  On 50 GSM8K problems the published Qwen3.5-0.8B edit scored 63.3%, against 17.3% unedited and 26.7% for a random direction on the same neurons, all with thinking on.
+
+<a id="wsp-claude-replication"></a>
+
+- **Weight-Space Programming Replication** — Khajavi, GitHub, 2026-11-03. [code](https://github.com/MatinKhajavi/Weight-Space-Programming) [page](https://huggingface.co/mtkhajavi/Qwen3.5-0.8B-math-edit-opus-5.5-50-passes)
+  edited: weights · chosen by: agent · judged by: MATH-500, GSM8K, IFEval with the original evaluator; versus unedited and published edits
+  map: [weights × an agent](../space/map.md#cell-weights-agent) · comparisons named: unedited · in this repository: not implemented here
+  With Claude Opus 5.5 as editor, a 50-pass edit that zeroes three attention heads and scales one MLP neuron by two raised Qwen3.5-0.8B on MATH-500 from 8.8% to 54.4%.
+
 <a id="sparks-wsp"></a>
 
 - **Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights** — Takehi et al. (MIT CSAIL), blog, 2026-11-02. [page](https://rikiyat.github.io/blog/weight-space-programming)
   edited: weights · chosen by: agent · judged by: MATH-500, GSM8K, IFEval before/after edits; MinAtar and Go against PPO; held-out sets
   map: [weights × an agent](../space/map.md#cell-weights-agent) · comparisons named: unedited, held_out · in this repository: not implemented here
-  A language model inspects and modifies network weights without gradients.
+  A language model inspects and modifies network weights without gradients; a later response says turning thinking off raises the base score but does not fix the weights.
 
 <a id="weight-space-survey"></a>
 
@@ -311,6 +346,20 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   edited: activations · chosen by: training · judged by: AxBench comparison with prompting
   map: [activations × training](../space/map.md#cell-activations-training) · comparisons named: prompt · in this repository: not implemented here
   A hypernetwork converts text into steering vectors.
+
+<a id="seal-reasoning-calibration"></a>
+
+- **SEAL: Steerable Reasoning Calibration of Large Language Models for Free** — Chen et al., arXiv, 2025-04-07. [paper](https://arxiv.org/abs/2504.07986) [code](https://github.com/VITA-Group/SEAL)
+  edited: activations · chosen by: scripted · judged by: Accuracy and reasoning tokens on Math500, GSM8K, LiveCodeBench; R1-Distill and QwQ
+  map: [activations × a script](../space/map.md#cell-activations-scripted) · in this repository: not implemented here
+  A steering vector that damps reflection and transition thoughts during decoding raised accuracy by up to 11% while cutting reasoning tokens by 11.8% to 50.4%.
+
+<a id="thinkedit"></a>
+
+- **ThinkEdit: Interpretable Weight Editing to Mitigate Overly Short Thinking in Reasoning Models** — Sun et al., EMNLP 2025, 2025-03-27. [paper](https://arxiv.org/abs/2503.22048) [code](https://github.com/Trustworthy-ML-Lab/ThinkEdit)
+  edited: weights, attention · chosen by: scripted · judged by: Accuracy on several math benchmarks, overall and on short-reasoning outputs
+  map: [weights × a script](../space/map.md#cell-weights-scripted) · in this repository: not implemented here
+  Removing a reasoning-length direction from the output weights of about 4% of attention heads raised math accuracy by 3.34% overall and 6.39% on short-reasoning outputs.
 
 <a id="spare"></a>
 
@@ -1053,6 +1102,20 @@ How entries are chosen, and how the first set was checked, is in [CONTRIBUTING.m
   edited: decoding · chosen by: scripted · judged by: Unedited model on an unseen wording, a tool-result format and true passages
   map: [decoding × a script](../space/map.md#cell-decoding-scripted) · comparisons named: unedited · in this repository: [`probe.score`](../space/methods_in_code.md#builtin-probe-score), [`reply.prefix`](../space/methods_in_code.md#builtin-reply-prefix), [`paired.no_harm`](../space/methods_in_code.md#builtin-paired-no_harm)
   The confirmed gate scores below the unedited model on an unseen hypothetical wording, fails to transfer to a tool-result format and accepts true passages less often.
+
+<a id="edits-without-abilities"></a>
+
+- **Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model** — Hennara et al., arXiv, 2026-11-29. [paper](https://arxiv.org/abs/2611.39858)
+  edited: weights · chosen by: agent · judged by: Character error rate on private test sets for six tasks; twelve agent runs
+  map: [weights × an agent](../space/map.md#cell-weights-agent) · comparisons named: held_out · in this repository: not implemented here
+  Agent weight edits on a small vision-language model cut English OCR character error by up to 46% but added no missing skill and overfit a math scoring proxy.
+
+<a id="repair-second-behaviour"></a>
+
+- **A Useful Weight Repair Can Carry a Second Behaviour in the Same Coordinates** — Mendoza-Smith, arXiv, 2026-11-27. [paper](https://arxiv.org/abs/2611.38350)
+  edited: weights · chosen by: scripted · judged by: Trigger marker rate on IFEval; GSM8K and MATH-500 versus the honest repair and base
+  map: [weights × a script](../space/map.md#cell-weights-scripted) · comparisons named: unedited · in this repository: not implemented here
+  A patch confined to the Qwen3.5-0.8B math repair's 130,188 coordinates keeps its math gain while adding a trigger marker that fires on 94.7% of triggered prompts and no untriggered ones.
 
 <a id="self-wsp"></a>
 

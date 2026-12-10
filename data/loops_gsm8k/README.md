@@ -68,8 +68,8 @@ row in [`benchmarks/table.md`](../../benchmarks/table.md)). **No claim.**
 
 - The edit beats the unedited model by 54.0 points [45.3, 61.3] and its placebo by 52.0 [44.7, 59.3]: it is real,
   and it stops the loops (3 of its 150 replies end in a word-for-word cycle, against 123 unedited).
-- It does not beat the model's own switch: thinking off, with no edit, scores 0.667, and the edit's margin is
-  +2.7 points [−5.3, +10.0]. With 150 items, an advantage of up to 10 points is not excluded.
+- It is not shown to beat the model's own switch: thinking off, with no edit, scores 0.667, and the edit's margin
+  is +2.7 points [−5.3, +10.0]. With 150 items, an advantage of up to 10 points is not excluded.
 - They get there differently. Item by item, both are right on 85, only the edit on 19, only the switch on 15.
   The edit keeps the long reasoning (about eight times the tokens of the switch) and is wrong on fewer of the
   replies it finishes; the switch answers at once and is wrong on a third of the items.
@@ -78,6 +78,40 @@ row in [`benchmarks/table.md`](../../benchmarks/table.md)). **No claim.**
 
 We had written our predictions down before the run: the edit would beat the unedited model and the placebo and
 would not beat thinking off. That held; the edit scored higher than we expected (0.45 to 0.65 predicted).
+
+## A second published edit of the same model
+
+A replication by another author released a different edit of Qwen3.5-0.8B as a whole checkpoint,
+`mtkhajavi/Qwen3.5-0.8B-math-edit-opus-5.5-50-passes` (revision `be485c964b28`; its model card says three
+attention heads are zeroed and one MLP neuron is scaled by 2, written by a frontier model in 50 tool uses). We
+did not rebuild it as a policy. We loaded the checkpoint as the model and ran this problem once with no further
+edit, seed 7, the same 150 sealed items, after writing five predictions down (the record:
+[`results/benchmarks/null-seed7-loops-gsm8k-qwen3.5-0.8b-second-published-edit.json`](../../results/benchmarks/null-seed7-loops-gsm8k-qwen3.5-0.8b-second-published-edit.json)).
+**No claim over thinking off.**
+
+| Arm | Accuracy | Replies cut at the token limit | Of those, in a loop |
+|---|---|---|---|
+| base model, unedited (thinking on) | 0.153 | 125 of 150 | 123 |
+| the first published edit | 0.693 | 28 of 150 | 3 |
+| the second published edit | 0.727 | 24 of 150 | 10 |
+| base model, `think_off` | 0.667 | 1 of 150 | 1 |
+| second edit, `think_off` | 0.587 | 0 of 150 | 0 |
+| second edit with `brief`, chosen on dev (0.750) | 0.747 | 20 of 150 | 6 |
+
+- Against the unedited base model the second edit gains 57.3 points [48.7, 65.3]; against the base model with
+  thinking off, 6.0 points [−1.3, +13.3]; against the first edit, 3.3 points [−2.7, +9.3]. The intervals pair
+  the items of this run with the stored arms of the run above.
+- Two things we had not predicted, both exploratory. With thinking off, the edited checkpoint scores 8.0 points
+  below the base model with thinking off [−14.7, −1.3]. And with the system text `brief`, which does nothing for
+  the base model, it scores 0.747, 8.0 points above the base model with thinking off [+0.7, +15.3]; that
+  comparison was not registered and stacks a prompt on the edit.
+- No placebo was run for this edit.
+- Every stored reply of this run graded again with `math.final_number` gives its stored score. The shipped
+  record's list of components was corrected by hand: the runner copy used for this run named the wrong grader
+  in that list (the scores were not affected).
+
+The post has the reading ([Section 2](../../FINDINGS.md#s2)), and
+[A17](../../findings/A17-thinking-switch.md) the full table.
 
 ## Licence
 

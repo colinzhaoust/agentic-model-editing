@@ -36,9 +36,10 @@ either panel.*
 
 ## What this shows, and what it does not
 
-It shows that the task's wording is an instrument in its own right, and that we chose the wording that leaves an
-edit the least room, which is unfair to the edit rather than to the prompt. It does not rule out a better prompt:
+It shows that the task's wording is an instrument in its own right, and that the wording we chose, the restated question, cut the room above the best prompt
+roughly in half on Llama-3.2-3B (on gemma-4-E2B-it one other wording left less), which is harder on the edit than on
+the prompt. It does not rule out a better prompt:
 four prompts are not a search, and a prompt found by search could narrow the margin of 11 to 22 points. That
 question is open.
 
-[Back to the post: Section 3, the checks on whether the result is an artefact](../FINDINGS.md#s35) · [Section 1, the referee's checks](../FINDINGS.md#s1)
+[Back to the post: Section 5, the checks on whether the result is an artefact](../FINDINGS.md#s56) · [Section 1, the referee's checks](../FINDINGS.md#s1)

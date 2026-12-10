@@ -55,4 +55,4 @@ numbers have to be read. The cost tracks how well the third check ranks items on
 same weakness as in [A1](A1-runs-and-revisions.md). Refitting the check with the model's confidence in its first
 answer reduced the cost in the last run; whether that holds on other sources is not known.
 
-[Back to the post: Section 4, what that edit costs and where it breaks](../FINDINGS.md#s4)
+[Back to the post: Section 5, what it costs](../FINDINGS.md#s53)

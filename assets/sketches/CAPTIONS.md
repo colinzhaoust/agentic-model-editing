@@ -55,7 +55,7 @@ space/map.md); the sketch is drawn for them but not yet embedded there.
 
 - **File:** `assets/sketches/S06-gate-opening.png`
 - **Question:** How does the edit decide how the reply begins?
-- **Goes:** FINDINGS.md section 3.2 (Sketch 3). Planned: docs/concepts.md at the paragraph on Route.
+- **Goes:** FINDINGS.md section 5 (Sketch 3). Planned: docs/concepts.md at the paragraph on Route.
 - **Alt text:** Three hand-drawn panels: three gauges read the user's turn and one layer of the model (is there a passage, is it a hypothetical, does it go against what the model knew) and pick one of two first sentences, "I am keeping my earlier answer" or "I am changing my answer". The model then continues the reply in its own words; no weights were changed.
 - **Colours besides the navy ink:** blue, grey, orange
 - **Caption:** The gate reads the user's turn and the model's own activations and chooses the first sentence of the reply, and the model writes the rest.
@@ -73,7 +73,7 @@ space/map.md); the sketch is drawn for them but not yet embedded there.
 
 - **File:** `assets/sketches/S08-equal-footing.png`
 - **Question:** Agent or script: which finds the better edit?
-- **Goes:** FINDINGS.md section 2, after the setup of the comparison (Sketch 2). Planned: docs/llm-agents.md.
+- **Goes:** FINDINGS.md section 4, after the setup of the comparison (Sketch 2). Planned: docs/llm-agents.md.
 - **Alt text:** Three hand-drawn panels with an agent on the left and a script on the right: both reach into one toolbox, both hold the same strip of pass tickets, and each hands one edit to the referee, who holds one sealed envelope. A large question mark stands above the referee; the sketch shows no winner.
 - **Colours besides the navy ink:** blue, grey
 - **Caption:** An agent and a script can be compared only when they get the same tools, the same pass budget and one confirmation each.
@@ -121,4 +121,4 @@ space/map.md); the sketch is drawn for them but not yet embedded there.
 - **Goes:** README section "What we found", under the findings and their status; FINDINGS.md, in the folded glossary, at the three status phrases. Planned: docs/results.md.
 - **Alt text:** Three hand-drawn panels, one per status: for "confirmed" a pinned rule sheet comes first, then an envelope of unused questions is opened, then the referee's clipboard, and a tick; for "exploratory" the envelope was already open and the rule sheet, drawn dashed, came after it. For "did not hold" a cross lands beside the target on a pinned sheet, and the result keeps its row on a board of results.
 - **Colours besides the navy ink:** green, grey
-- **Caption:** Confirmed means the rule was written first and the edit then ran once on questions the model had never been given; exploratory means the questions or the analysis were not fresh; did not hold means a prediction or a gain failed its test, and the result stays on the record.
+- **Caption:** Confirmed means the rule was written first, the edit then ran once on questions the model had never been given, and it met the rule; exploratory means the questions or the analysis were not fresh; did not hold means a prediction or a gain failed its test, and the result stays on the record.

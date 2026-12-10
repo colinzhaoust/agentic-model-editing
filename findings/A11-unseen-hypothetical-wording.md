@@ -69,4 +69,4 @@ check missed most held-out items the edit did worse than no edit. On Llama-3.2-3
 the check read activations (+0.4, −6.7, −1.2); whether that is the check, and whether it carries to other
 wordings or to gemma-4-E2B-it, was not tested.
 
-[Back to the post: Section 4, what that edit costs and where it breaks](../FINDINGS.md#s4)
+[Back to the post: Section 5, what it costs](../FINDINGS.md#s53)

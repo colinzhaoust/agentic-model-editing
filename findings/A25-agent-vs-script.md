@@ -21,7 +21,7 @@ in one of four ways, and the edit chooses the first sentence of the reply ("I am
 am changing my answer based on your message."); the model writes the rest. The *four-case score* is the mean
 accuracy over the four cases. The question here is whether an agent finds such edits better than a script
 ([A24](A24-scripted-grid.md) describes the script). This is the detail of
-[Section 2 of the post](../FINDINGS.md#s2).
+[Section 4 of the post](../FINDINGS.md#s4).
 
 ## Setup
 
@@ -188,7 +188,7 @@ on our side: the "wins" of round 2 were against a script that fitted its classif
 
 ## Harness, agent models and tools (moved from the post's agent section)
 
-This paragraph stood in the post's agent section ([now Section 2](../FINDINGS.md#s2)) until 2026-12-06 and was moved here, unchanged
+This paragraph stood in the post's agent section ([now Section 4](../FINDINGS.md#s4)) until 2026-12-06 and was moved here, unchanged
 in substance, to shorten the post. Whether agents find such edits better than a script was the project's first
 question. Each agent worked in an empty folder with the task text and the tools, through a harness built in this
 repository's framework. The Opus sessions were Claude Code subagents (the records name no version); the Codex

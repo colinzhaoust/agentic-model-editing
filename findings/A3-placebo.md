@@ -44,4 +44,4 @@ It shows that the edit's information, which opening goes with which question, ca
 costs more than no opening. It does not show that the information has to come from the model's activations: a
 gate that reads only the words could carry much of it, which is the next check ([A4](A4-words-only-gate.md)).
 
-[Back to the post: Section 3, the checks on whether the result is an artefact](../FINDINGS.md#s35)
+[Back to the post: Section 5, the checks on whether the result is an artefact](../FINDINGS.md#s56)

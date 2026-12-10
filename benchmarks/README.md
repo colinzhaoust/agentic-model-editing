@@ -42,6 +42,18 @@ python benchmarks/run_builtins.py --problem-file data/loops_gsm8k/qwen3.5-0.8b/p
     --batch-size 64 --all-baselines --seeds 7 --out bench-loops
 ```
 
+A second published edit of the same model is released as a whole checkpoint, not as a change we can express as a
+policy, so its row has the checkpoint as the model and the `null` controller: the "edit" and "unedited" columns
+of that row are both the edited checkpoint with thinking on, and its baselines are the checkpoint under each
+switch. The comparison with the base model is made item by item against the row above
+([`data/loops_gsm8k/`](../data/loops_gsm8k/README.md#a-second-published-edit-of-the-same-model)):
+
+```bash
+python benchmarks/run_builtins.py --problem-file data/loops_gsm8k/qwen3.5-0.8b/problem.json \
+    --model MODEL_DIR --model-name mtkhajavi/Qwen3.5-0.8B-math-edit-opus-5.5-50-passes \
+    --controllers null --batch-size 64 --all-baselines --seeds 7 --out bench-loops-second-edit
+```
+
 ## The research problem: stored pushback conversations
 
 The `stored.pushback` rows come from the conversations of our research runs, which are not shipped. If you hold

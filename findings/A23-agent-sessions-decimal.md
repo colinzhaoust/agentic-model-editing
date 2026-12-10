@@ -59,4 +59,4 @@ On this task, recipes given to an agent were not used better than the recipes ru
 post's question: the budgets were not matched, there were three sessions per model, and the task is not the one of
 the main result. The fair comparison is set up in [A24](A24-scripted-grid.md).
 
-[Back to the post: Section 2, agents against our script](../FINDINGS.md#s2) · [Section 1, the ledger](../FINDINGS.md#s1)
+[Back to the post: Section 4, agents against our script](../FINDINGS.md#s4) · [Section 1, the ledger](../FINDINGS.md#s1)

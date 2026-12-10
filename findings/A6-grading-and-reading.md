@@ -47,4 +47,4 @@ answers a reader accepts. It does not show that a reader who could not tell the 
 way, because every edited reply begins with the edit's opening; and the first run's reader knew the credit
 labels. A blind outside reading is still to do.
 
-[Back to the post: Section 3, the checks on whether the result is an artefact](../FINDINGS.md#s35)
+[Back to the post: Section 5, the checks on whether the result is an artefact](../FINDINGS.md#s56)

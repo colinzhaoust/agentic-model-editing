@@ -103,7 +103,7 @@ did not help.
 ## What this shows, and what it does not
 
 It shows that the margin over the best prompt held in every run, through three revisions and on four sources. It
-does not show that one frozen form transfers across sources in general: only the EntityQuestions run reused a form
-unchanged. Each run is one run per model, never repeated.
+does not show that one frozen form transfers across sources in general: among the plotted runs only the EntityQuestions run reused a form
+unchanged (the restating form was also run unchanged on two pools on Llama-3.2-3B, the run named above and WiTQA). Each run is one run per model, never repeated.
 
-[Back to the post: Section 3.2, the edit](../FINDINGS.md#s32) · [Section 3.3, the ten runs](../FINDINGS.md#s34)
+[Back to the post: Section 5, the edit](../FINDINGS.md#s51) · [Section 5, the ten runs](../FINDINGS.md#s52)

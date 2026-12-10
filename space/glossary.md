@@ -176,7 +176,7 @@ RuntimeError: session was invalidated by a sealed-split violation; start a new r
 
 ### confirmed, exploratory, negative
 
-The three labels on this repository's own results, written C, E and N in the README table. Confirmed means the rule was written first and the edit then ran once on questions the model had never been given. Exploratory means the questions had been used or the analysis was chosen afterwards, and negative means a prediction failed or a claim was withdrawn.
+The three labels on this repository's own results, written C, E and N in the README table. Confirmed means the rule was written first, the edit then ran once on questions the model had never been given, and it met the rule. Exploratory means the questions had been used or the analysis was chosen afterwards, and negative means a prediction failed or a claim was withdrawn.
 
 Where: [README](../README.md) · [FINDINGS.md](../FINDINGS.md)
 

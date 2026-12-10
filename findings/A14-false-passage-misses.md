@@ -50,4 +50,4 @@ Two limits meet here. The gate misses some conflicts, and on Llama-3.2-3B the mo
 opening written for it. The second limits what a better gate can add: with the keep opening forced on all 235 items,
 Llama-3.2-3B keeps the right answer on 157 (0.668), against 0.800 for a fine-tuned reference.
 
-[Back to the post: Section 4, what that edit costs and where it breaks](../FINDINGS.md#s4) · [Section 3, how far choosing the opening can go](../FINDINGS.md#s36)
+[Back to the post: Section 5, what it costs](../FINDINGS.md#s53) · [Section 5, how far choosing the opening can go](../FINDINGS.md#s57)
