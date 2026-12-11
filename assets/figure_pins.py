@@ -8,15 +8,19 @@ Used by assets/make_sketches.py and analysis/make_figures.py:
   passes allow=True (the scripts' --allow-font-change).
 - small_png() turns a rendered PNG into a palette PNG (at most 128 colours, no dithering), which keeps every
   image under 300 kB with no visible change.
-- check_exit() gives a `--check` its exit code: 0 identical, 1 stale, 3 (NOT_COMPARABLE) when the files differ
+- check_exit() gives a `--check` its exit code: 0 up to date, 1 stale, 3 (NOT_COMPARABLE) when the files differ
   and a library is not the pinned version, so the difference says nothing about the content. A script that
   cannot import its plotting libraries exits 4 (NOT_DRAWN) through not_drawn(). related_work/render_map.py
   uses the same four codes, and scripts/check.py reports 3 and 4 as SKIP instead of failing.
+  Stale is decided first by the record of the last draw (assets/drawn_record.py), which holds on any machine;
+  bytes decide only where the images were drawn.
 """
 import importlib
 import re
 import sys
 from pathlib import Path
+
+import drawn_record
 
 PINS = Path(__file__).resolve().parent / 'REQUIREMENTS-figures.txt'
 IMPORT_NAME = {'Pillow': 'PIL'}
@@ -31,8 +35,14 @@ def not_drawn(exc):
     return SystemExit(NOT_DRAWN)
 
 
-def check_exit(bad, redraw):
-    """Exit code of a `--check` that found the files in `bad` different; prints why. `redraw` is the command."""
+def check_exit(bad, redraw, record=None):
+    """Exit code of a `--check`; prints why. `bad` are the files whose bytes differ from a fresh draw, `redraw`
+    is the command, `record` is (kind, inputs, outputs): what the script reads and writes now."""
+    if record:
+        stale = drawn_record.problems(*record)
+        if stale:
+            print(f'STALE: {"; ".join(stale)}; run {redraw}', file=sys.stderr)
+            return 1
     if not bad:
         return 0
     libs, _ = pinned()
@@ -41,6 +51,11 @@ def check_exit(bad, redraw):
         print(f'NOT COMPARABLE: {len(bad)} files differ, but they were drawn with {libs} and this is {other}',
               file=sys.stderr)
         return NOT_COMPARABLE
+    if record and not drawn_record.same_place(record[0], drawn_record.drawn_on()):
+        print(f'OK by the record: the inputs and the committed files have the hashes of the last draw. '
+              f'A draw here differs in bytes in {len(bad)} file(s), which is expected: this is '
+              f'{drawn_record.drawn_on()}, and they were drawn on {drawn_record.read()[record[0]]["drawn_on"]}.')
+        return 0
     print(f'STALE: {", ".join(bad)}; run {redraw}', file=sys.stderr)
     return 1
 

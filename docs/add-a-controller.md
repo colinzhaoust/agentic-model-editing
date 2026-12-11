@@ -39,11 +39,14 @@ Three common mistakes:
 - Run `make check` for compilation, CPU tests, documentation and catalogue checks. It needs only the standard
   library. A check it cannot make is printed as a line starting with `SKIP`, with the reason, and listed again
   at the end beside the count of skipped tests for each reason.
-- If you changed an image or what it is drawn from, install `assets/REQUIREMENTS-figures.txt` and run the redraw
-  checks, which compare bytes and so need those versions: `python related_work/render_map.py --check` (part of
-  `make check`, skipped without the libraries), `python assets/make_overview.py --check`,
-  `python analysis/make_figures.py --check` and `python assets/make_sketches.py --check` (which also needs the
-  sketch font). `docs/testing.md` gives their exit codes.
+- If you changed an image or what it is drawn from (its data, its script, the palette), install
+  `assets/REQUIREMENTS-figures.txt` and draw it again with its script; that writes the image and its entry in
+  `assets/drawn_record.json` together. `make check` hashes the recorded inputs and images
+  (`python assets/drawn_record.py --check`, no plotting library), so a change without a redraw fails it. The
+  redraw checks are `python related_work/render_map.py --check` (part of `make check`, printed as `SKIP` without
+  the libraries), `python assets/make_overview.py --check`, `python analysis/make_figures.py --check` and
+  `python assets/make_sketches.py --check` (which also needs the sketch font). They compare bytes only where
+  the images were drawn; `docs/testing.md` gives their exit codes.
 - Run `make test-torch` if the change affects model execution and the optional dependencies are installed.
 - Run `python scripts/generate_catalogue.py --check` to verify component documentation.
 - Run `python -m unittest tests.docs.test_upkeep` to verify version, boundaries and public API documentation.

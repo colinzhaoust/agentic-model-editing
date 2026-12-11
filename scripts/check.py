@@ -17,13 +17,15 @@ STAGES = {
     'docs-check': ['scripts/generate_benchmarks.py --check', 'scripts/generate_reference.py --check',
                    'scripts/generate_catalogue.py --check', 'scripts/generate_models.py --check',
                    'scripts/generate_tour.py --check', 'scripts/generate_upkeep.py --check',
-                   'examples/opening_case/generate.py --check'],
+                   'examples/opening_case/generate.py --check', 'assets/drawn_record.py --check'],
     'research-check': ['related_work/lint.py', 'related_work/render.py --check', 'related_work/render_map.py --check',
                        'space/render_map_page.py --check', 'space/render_methods.py --check'],
 }
-# A check that redraws a committed image compares bytes, so it needs the libraries the image was drawn with
-# (assets/REQUIREMENTS-figures.txt). These exit codes say the comparison could not be made here; this script
-# reports them as SKIP with the reason and goes on. Any other nonzero code, a stale image included, still fails.
+# A check that redraws a committed image needs the libraries the image was drawn with
+# (assets/REQUIREMENTS-figures.txt). These exit codes say the redraw could not be made or compared here; this
+# script reports them as SKIP with the reason and goes on. Any other nonzero code, a stale image included, still
+# fails. Whether an image is stale does not wait for a redraw: `assets/drawn_record.py --check` (docs-check)
+# hashes the recorded inputs and images of every drawing script, with the standard library.
 REDRAW_SKIPS = {
     'related_work/render_map.py --check': {
         3: 'not comparable: the plotting libraries here are other versions than those that drew the committed map',

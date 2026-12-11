@@ -2,8 +2,8 @@
 
     python3 related_work/render_map.py            draw both files
     python3 related_work/render_map.py --check    re-draw into a temporary folder, compare with the committed files
-                                                  (exit 0 identical, 1 stale, 3 drawn with other library versions,
-                                                  4 matplotlib or Pillow not installed)
+                                                  (exit 0 up to date, 1 stale, 3 drawn with other library
+                                                  versions, 4 matplotlib or Pillow not installed)
     python3 related_work/render_map.py --measure  print the cell counts, the smallest text and the layout warnings
     python3 related_work/render_map.py --out DIR  write the files to DIR (for a look before committing)
 
@@ -25,7 +25,9 @@ are those colours mixed with white. Text stays ink even on the pale blue ground,
 3.9 : 1, below the 4.5 : 1 that small text needs.
 The file is 1700 px wide and is meant to be shown at width="850"; no text is smaller than 22 px in the file, which
 is 11 px there. The font is DejaVu Sans, which matplotlib ships. Nothing is random: the same data and the same
-matplotlib give the same bytes. The SVG keeps its text as text; it is drawn for the same font.
+matplotlib give the same bytes on the machine that drew the files. A draw also writes the hashes of its inputs
+and files to assets/drawn_record.json, and `--check` reads them first, so a stale map is found on any machine
+(assets/drawn_record.py). The SVG keeps its text as text; it is drawn for the same font.
 """
 import argparse
 import filecmp
@@ -45,10 +47,14 @@ for folder in (HERE, REPO / "assets"):
 
 from catalog import (CHOOSER_LABELS, CHOOSER_ORDER, SITE_LABELS, SITE_ORDER,  # noqa: E402
                      cell, cell_anchor, load)
+import drawn_record  # noqa: E402
 from palette import BLUE, GREY, NAVY  # noqa: E402
 
 OUT = REPO / "assets" / "map"
 NAME = "space_map"
+FILES = [OUT / f"{NAME}.png", OUT / f"{NAME}.svg"]
+# What the picture depends on; the hashes go into the record of a draw (assets/drawn_record.py).
+INPUTS = [HERE / "papers.yaml", HERE / "catalog.py", Path(__file__).resolve(), REPO / "assets" / "palette.py"]
 # The libraries that drew the committed files. Other versions may place a pixel differently, so `--check`
 # compares bytes only under these; update the line when the files are redrawn with newer libraries.
 DRAWN_WITH = {"matplotlib": "3.5.1", "PIL": "9.0.1"}
@@ -482,6 +488,30 @@ def versions():
     return {"matplotlib": matplotlib.__version__, "PIL": PIL.__version__}
 
 
+def verdict(bad, warnings):
+    """Exit code of `--check`, with the reason printed. `bad` are the files whose bytes differ from a draw here."""
+    for warning in warnings:
+        print("warning:", warning)
+    stale = drawn_record.problems("map", INPUTS, FILES)
+    if stale or warnings:
+        print(f"STALE: {'; '.join(stale + warnings)}; run python3 related_work/render_map.py", file=sys.stderr)
+        return 1
+    if bad and versions() != DRAWN_WITH:
+        print(f"NOT COMPARABLE: the committed files were drawn with {DRAWN_WITH}, this is {versions()}; "
+              "the layout checks passed", file=sys.stderr)
+        return 3
+    if bad and not drawn_record.same_place("map", drawn_record.drawn_on()):
+        print("OK by the record: the inputs and the committed files have the hashes of the last draw. "
+              f"A draw here differs in bytes in {len(bad)} file(s), which is expected: this is "
+              f"{drawn_record.drawn_on()}, and they were drawn on {drawn_record.read()['map']['drawn_on']}.")
+        return 0
+    if bad:
+        print("STALE: run python3 related_work/render_map.py", file=sys.stderr)
+        return 1
+    print("OK: the map is up to date")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true", help="re-draw to a temporary folder and compare")
@@ -510,19 +540,11 @@ def main():
                 print(f'{"identical" if same else "DIFFERENT" if old.exists() else "MISSING  "}  {old.name}')
                 if not same:
                     bad.append(old.name)
-        for warning in warnings:
-            print("warning:", warning)
-        if bad and versions() != DRAWN_WITH:
-            print(f"NOT COMPARABLE: the committed files were drawn with {DRAWN_WITH}, this is {versions()}; "
-                  "the layout checks passed" if not warnings else "", file=sys.stderr)
-            return 1 if warnings else 3
-        if bad or warnings:
-            print("STALE: run python3 related_work/render_map.py", file=sys.stderr)
-            return 1
-        print("OK: the map is up to date")
-        return 0
+        return verdict(bad, warnings)
     for path in save(fig, args.out or OUT):
         print(f"wrote {path.name} ({path.stat().st_size // 1024} kB)")
+    if not args.out:
+        drawn_record.write("map", INPUTS, FILES, drawn_record.drawn_on())
     if versions() != DRAWN_WITH and not args.out:
         print(f"note: drawn with {versions()}; set DRAWN_WITH in this script to match")
     for warning in warnings:

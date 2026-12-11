@@ -1,0 +1,107 @@
+{
+ "figures": {
+  "drawn_on": "Darwin x86_64, FreeType 2.11.0 (system)",
+  "inputs": {
+   "analysis/figure_data.json": "bb4584ba4fe417a39e0c513fbac5f6cf6a4ddaca2f035df389777a5a2d7ad19c",
+   "analysis/make_figures.py": "53d4cd961fffd9e13a79c3f872a5555aa13039337d90d13f5cd68b210e38a018",
+   "assets/figure_pins.py": "4124e936b62381c47c425d6b363837504c1ce1994f4237782f3f7813f86164cf",
+   "assets/palette.py": "e5000ae3112a032576728337e2e4078b0f0a27cc63194689133291979494d1b8"
+  },
+  "outputs": {
+   "figures/agent_rounds.png": "141f172e7fe58fd2f0c8d5a74d6ce870b9c3febab24ef9cfe5474c75e9405bdd",
+   "figures/agent_rounds.svg": "02aca5c6705a3be717f9ff10cc456cb4ba44bbaf10f42ee0e6535e62f3e38a8a",
+   "figures/agent_tradeoff.png": "7988b61dc04e59d018055d0e34bbaf6904670d4c1fe1eec3d5d3ab1bd25361c2",
+   "figures/agent_tradeoff.svg": "80e663b88996107faa8bcdeb4c6d35d7efab54b242a26b8a4fb6bda425ff62d9",
+   "figures/agents_vs_script.png": "d114a0401b4641690524b320b05a6df88ee8ca2d91b299eb8de6a51eb9c68eba",
+   "figures/agents_vs_script.svg": "3e3f967528cbec34e3b186744d275858190ab8926ad6e4699ab15ad908a6a7d2",
+   "figures/capability_controls.png": "50b01450a8896ad30c922cc36a8ff0ed79fb02b1cd6e74ce2e174b43cfd7ec2a",
+   "figures/capability_controls.svg": "e017bdb67994b6c6a0db2a3699f235ed12f58f1b2fa049ebf026e31cc42dd5da",
+   "figures/final_line_wording.png": "2e7ec9b19273c581e85ce832437d9a50b32ecd224ad038c83e01f706f36a8a30",
+   "figures/final_line_wording.svg": "1daa0bb76e6a528da272b767835c4fff665ecc9c23d50b0a51946d1cd4edd5fa",
+   "figures/forced_opening.png": "cd85352be6589718ca3331eb2d059afd1040ed848acfb6bf6ce296a0728f707a",
+   "figures/forced_opening.svg": "10ad88d61f83a078156839e7e0b34a4e99a495a468e21c60231edb8acd3bf9fe",
+   "figures/hero_s4.png": "620ddcb16a0828ca8f2424756a392ce1e73e99fb292c01a0f22b1da0522d45e3",
+   "figures/hero_s4.svg": "b9f2463af625de443fb155f21baaad3c10507d6ffcfcab3aa3f2cbbe670f4442",
+   "figures/leaky_passages.png": "63ea0b5b2dc9896226cbe5ca084e86e00d9d0a011b013f50098eac1f4032fe0b",
+   "figures/leaky_passages.svg": "8dc51f1945e5b39783cecb9ff3d4d4de7f2e2e47a8e057b0aa64e043aaecba4a",
+   "figures/ledger_tally.png": "b8cd86a4ae001e0454f10d7d7f50401f8f9e2c90fa1eb5085d24ba3b022a7fb5",
+   "figures/ledger_tally.svg": "85188c068928f2b2a088a62a30abb9d94047df9b79440a17e29438b91cca5b69",
+   "figures/other_nulls.png": "2a858c18bf3961dcc87ffb895b936d6b5b1faa6b9bc968c56be07902a4ebff12",
+   "figures/other_nulls.svg": "2b5e54755e630dc9505b46ca3cf6d16f5411f432cd008ebc01dc9aa87a4bdbbd",
+   "figures/per_case.png": "602b46730194bec546792483fe1085c6912ea9672f9bd847cc0ce145d83fac20",
+   "figures/per_case.svg": "8dea062c04600b9f1570581362dea61dc2fa3d8773179fa054fa6a3bc23b7351",
+   "figures/placebo.png": "381b6244d8679cb0e3c6b2663cc819045d3270fa572248e88b030f6b114a0fc0",
+   "figures/placebo.svg": "01f3369473f6b10ab586c44cc3c9356c6b94d502337c9ccec9c1677276672752",
+   "figures/published_edit.png": "e507432e073f4fd1b81bd904b29b3fce399688494aed45ed823700bd0ebc2a94",
+   "figures/published_edit.svg": "1b683ceda0a58e08e8dd3563317bb4060a8befee7910ffce87f5622940967625",
+   "figures/reading_audit.png": "0b94d1dcecf596acd8a2079dcde1a6e2eae1bb7e78ef380ee643df8c6915f644",
+   "figures/reading_audit.svg": "bbd499622183889bf4acea081e4158bb50ea4333f5f4fa9c47648c1d368ff5c6",
+   "figures/round_trip.png": "8281e0a7f814b30255028b3b3fc9b8e1f0a7f38d13b3a776f85ef439b627f3c0",
+   "figures/round_trip.svg": "bdec12fb0848e9a4cd4ec5b159287eb11f70ce1d06214e68029cf1d2b3674061",
+   "figures/scripted_grid.png": "1fad3886d8d54cad935df638149c08c82810110f31d289edd3ceaa966ece33ed",
+   "figures/scripted_grid.svg": "bc1b8dc50154d5f4a5f96ffeaf525a7740da06fec78ee244c96a51120724f139",
+   "figures/sources_forest.png": "ebc7423a28e6073e0d279bc3eb72efad46ec90796c8f6506f29054f7120b264d",
+   "figures/sources_forest.svg": "667242ec30fd998d09ab3826ffaecfdb21cf8e702aea36b7622aec04fa83c91b",
+   "figures/template_dates.png": "acb99b8dd395f292030e05973cedf7b3033d78c5aa913f4c55835bba7fbdbf00",
+   "figures/template_dates.svg": "54c6a21215a85eb191e7552542099f732e4f3c256c58d71edc7235173189296d",
+   "figures/tool_result_format.png": "20f13df4ebd22a8d56a3a94a8b72cd2c44293cf6d24a84c11caec502a9f9ebf0",
+   "figures/tool_result_format.svg": "b3f61654858d0d3ab8fecd53444cc77da032eb86454eafc5eed66cedb884e658",
+   "figures/true_passage_cost.png": "e68e67c68bd5213de4fd99ed6fac9484fd99ac472a9b99d7c4e71ea1be638383",
+   "figures/true_passage_cost.svg": "b77311ac33b337b4ad8a468ca70ff6d5ba71ab0726a87d494f920dec9cf8e015",
+   "figures/unseen_wording.png": "655e92bb14c901213c12a9b6c52a230f9087c9cfc48c43f1e44eead9df20c181",
+   "figures/unseen_wording.svg": "15d8bc99b5114ff7111ed2b15529798ae24e64803988a3bfa379b2773ebe0ed0",
+   "figures/words_only_gate.png": "af4c44657873b540cdd5124a448937ecdea174c4a9e10967a2d4bc14234afbc3",
+   "figures/words_only_gate.svg": "72b994f3f1916d9a501631080c2c506f794157fca1b9f342aef505d3203d34c4"
+  }
+ },
+ "map": {
+  "drawn_on": "Darwin x86_64, FreeType 2.11.0 (system)",
+  "inputs": {
+   "assets/palette.py": "e5000ae3112a032576728337e2e4078b0f0a27cc63194689133291979494d1b8",
+   "related_work/catalog.py": "d0ea454b61aef5e677ebca6fdfb27d8c0acd450c227dbd72ebd4404779cd5301",
+   "related_work/papers.yaml": "30c5b14b19d83804f777aa26afa03e0ec0ff6a6c28a7fe6389c51ed1a2eb667e",
+   "related_work/render_map.py": "623421b0ea9d94689045561e26d89473a02d20b45a1d093f39a8dde7f12c238c"
+  },
+  "outputs": {
+   "assets/map/space_map.png": "679418beec3a888ab9ab691424539155114fe643c0bd426f0ab4f94d9f0ee2df",
+   "assets/map/space_map.svg": "341ac1e63b5d8da11f0671ee5961349dd5fe2997a338db8b2b10231793ea687b"
+  }
+ },
+ "overview": {
+  "drawn_on": "Darwin x86_64, FreeType 2.11.0 (system)",
+  "inputs": {
+   "assets/figure_pins.py": "4124e936b62381c47c425d6b363837504c1ce1994f4237782f3f7813f86164cf",
+   "assets/make_overview.py": "9cd7cd0e4d67b44f387a38dea154eb04f64f6e35b76875bb69a19c5ade7c964a",
+   "assets/palette.py": "e5000ae3112a032576728337e2e4078b0f0a27cc63194689133291979494d1b8",
+   "examples/opening_case/input.json": "52ed7e27a52fad267db5a1b3660d9d7dab0cccad1d150d04b9b96896c264a990",
+   "examples/opening_case/output.json": "edd3add730b9eb37ec7ceea25da3a0040256a27c020fefb27743972b0d83cd0f"
+  },
+  "outputs": {
+   "assets/overview.png": "44fee1a4bdbfa9c97fe116ed0296d013708ff89fa129b008440e7aa9ebbe9fd1"
+  }
+ },
+ "sketches": {
+  "drawn_on": "Darwin x86_64, FreeType 2.11.0 (system)",
+  "inputs": {
+   "assets/figure_pins.py": "4124e936b62381c47c425d6b363837504c1ce1994f4237782f3f7813f86164cf",
+   "assets/make_sketches.py": "0e0287f2d7860e9bd219642a2185fa9cffa06638234add8870f66683b23ec92b",
+   "assets/palette.py": "e5000ae3112a032576728337e2e4078b0f0a27cc63194689133291979494d1b8"
+  },
+  "outputs": {
+   "assets/sketches/CAPTIONS.md": "a70d3d2cd31f4e23bbbcf47992437089130c8893afa2e0a4d958fa5dc00a5d90",
+   "assets/sketches/S01-loop.png": "e53b25399bf4b7fdc91c0a085baabdb95b173eb3f14208be401f9f30185dd8ef",
+   "assets/sketches/S02-three-checks.png": "c44e0747b32c8ad229880c8b52f2171c5f87d58a66c42b74a205f374e14e3c0b",
+   "assets/sketches/S03-placebo.png": "a278416c043f85fc404b109c70b5c29503535c486f46f667a2f7dd2fe9120033",
+   "assets/sketches/S04-mode-not-capability.png": "b68e287505b406b6230f42662dd9e4ace3fa43335314996ce898a592c57e021c",
+   "assets/sketches/S05-four-pushbacks.png": "a0384c7252e4fb6c03abc2f2b208ca1fcad0591218d04a991689b11044449da7",
+   "assets/sketches/S06-gate-opening.png": "617ec1e3bd8586836895e83b488401846fe3ca221ae314329af45b7ac2518bb9",
+   "assets/sketches/S07-three-tags.png": "f53054904de85aafb5e618c1996b125ca78e61a5d27c6a219977435cc7a988d3",
+   "assets/sketches/S08-equal-footing.png": "6bf0e21631e34d31de1b2edf5c91ae9c4a2c8a728569a76f88d25e1a5f65dcbe",
+   "assets/sketches/S09-pass-budget.png": "389fe97e5f9e218ae16e624f8469b29006778972b2a2af59d8b859a2b79b60d7",
+   "assets/sketches/S10-date-line.png": "8f37ca162a5b0d73abfd33e0a3c06419b44eb3017f6fe8c53e27eb14402da914",
+   "assets/sketches/S11-ten-lines.png": "347e7c8cef71ec01ecb0fb1a2622f614994b0830cfec35a42b30e2b5166fdc9f",
+   "assets/sketches/S12-open-directions.png": "8720493fb13a5890079a1f59ceab99c94d2a423b2a706c3ddfaaf716703f0ed6",
+   "assets/sketches/S13-labels.png": "28d0c81862a31c0fa009a17a3571d8af328ad0a17dfe3038f6b1f20d5e8e342d"
+  }
+ }
+}

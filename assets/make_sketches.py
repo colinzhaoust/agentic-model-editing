@@ -41,6 +41,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import drawn_record  # noqa: E402
 from figure_pins import check_exit, check_font, not_drawn, small_png, warn_versions  # noqa: E402
 
 try:
@@ -57,6 +58,8 @@ from palette import BLUE, GREEN, GREY, NAMES, NAVY, ORANGE, contrast  # noqa: E4
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'sketches'
+# What the pictures depend on; the hashes go into the record of a draw (assets/drawn_record.py).
+INPUTS = [Path(__file__).resolve(), HERE / 'palette.py', HERE / 'figure_pins.py']
 
 # ---------------------------------------------------------------------------------------------------------
 # Canvas. One drawing unit is U pixels in the file. Every panel has its origin at the lower left corner of
@@ -1526,6 +1529,12 @@ def measure(sid):
                 lint=SKETCHES[sid].get('lint', []))
 
 
+def written(ids):
+    """The committed files of the sketches `ids`; with every sketch, the captions page as well."""
+    files = [OUT / SKETCHES[sid]['file'] for sid in ids]
+    return files + ([OUT / 'CAPTIONS.md'] if set(ids) == set(SKETCHES) else [])
+
+
 def captions_md():
     lines = ['# Sketches: where each one goes, its alt text and its caption', '',
              'Written by `assets/make_sketches.py` from the docstrings of the sketch functions.',
@@ -1588,7 +1597,9 @@ def main():
             print(f'{"identical" if same else "DIFFERENT"}  CAPTIONS.md')
             if not same:
                 bad.append('CAPTIONS.md')
-        sys.exit(check_exit(bad, 'python3 assets/make_sketches.py'))
+        everything = set(ids) == set(SKETCHES)         # the record is checked only when all are drawn
+        sys.exit(check_exit(bad, 'python3 assets/make_sketches.py',
+                            ('sketches', INPUTS, written(ids)) if everything else None))
 
     write = args.write or args.out or not args.measure
     with tempfile.TemporaryDirectory() as tmp:
@@ -1605,6 +1616,9 @@ def main():
     if write and not args.out and set(ids) == set(SKETCHES):
         (OUT / 'CAPTIONS.md').write_text(captions_md())
         print('wrote', OUT / 'CAPTIONS.md')
+    if write and not args.out:
+        drawn_record.write('sketches', INPUTS, written(ids), drawn_record.drawn_on(),
+                           partial=set(ids) != set(SKETCHES))
     if args.measure:
         print('\n| sketch | words per panel | strip total | smallest font | colours besides ink | digits '
               '| warnings |')

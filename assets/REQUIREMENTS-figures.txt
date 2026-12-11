@@ -3,6 +3,8 @@
 # assets/make_sketches.py and analysis/make_figures.py print a warning (and go on) when the installed
 # version differs: another version may move a pixel, so `--check` can then report a difference that is not
 # a change of content. Update these lines when the images are redrawn with newer libraries, in one commit.
+# The same versions on another machine can also move a pixel (another FreeType build); assets/drawn_record.py
+# records where the images were drawn and lets a `--check` decide by the hashes of the inputs there.
 matplotlib==3.5.1
 numpy==1.26.4
 Pillow==9.0.1

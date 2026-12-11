@@ -37,6 +37,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
+import drawn_record  # noqa: E402
 from figure_pins import check_exit, check_font, not_drawn, small_png, warn_versions  # noqa: E402
 
 try:
@@ -53,6 +54,9 @@ from palette import BLUE, GREEN, GREY, NAVY, ORANGE, contrast, shade, tint  # no
 
 CASE = REPO / "examples" / "opening_case"
 OUT = HERE / "overview.png"
+# What the picture depends on; the hashes go into the record of a draw (assets/drawn_record.py).
+INPUTS = [CASE / "input.json", CASE / "output.json", Path(__file__).resolve(), HERE / "palette.py",
+          HERE / "figure_pins.py"]
 
 W, H, DPI = 1700, 780, 100     # pixels in the file; shown at width="850"
 MIN_PX = 22                    # smallest text in the file: 11 px at the display width
@@ -377,11 +381,14 @@ def main():
         if size >= 300_000:
             print(f"TOO LARGE: {OUT.name} is {size} bytes, the limit is 300 kB")
             return 1
-        return check_exit([] if same else [OUT.name], "python3 assets/make_overview.py")
+        return check_exit([] if same else [OUT.name], "python3 assets/make_overview.py",
+                          ("overview", INPUTS, [OUT]))
     folder = args.out or HERE
     folder.mkdir(parents=True, exist_ok=True)
     path = draw(folder / OUT.name, data_in, data_out)
     print(f"wrote {path.name} ({path.stat().st_size // 1000} kB)")
+    if not args.out:
+        drawn_record.write("overview", INPUTS, [OUT], drawn_record.drawn_on())
     return 0
 
 

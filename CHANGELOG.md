@@ -2,6 +2,14 @@
 
 ## 0.8.1
 
+- **A stale image is found on any machine, and the CI job that redraws the images can pass.** Each drawing
+  script now writes `assets/drawn_record.json` with its images: the hashes of the inputs and of the images, and
+  where they were drawn. `python assets/drawn_record.py --check` hashes them again with the standard library and
+  is part of `make check`. A script's `--check` reads the record first and compares bytes only where the images
+  were drawn; on another machine with the pinned libraries it draws again and passes "by the record". Before,
+  the checks compared bytes only, and the `figures` job failed on its first step on Linux although nothing was
+  stale (another FreeType build places text about a pixel differently), so its other steps never ran. No image
+  changed.
 - **The CPU checks pass on Python 3.9 to 3.13, and CI runs on Ubuntu 24.04.** Python 3.12 sums floats with
   compensation, so four fitted numbers and one toy-model hash differed in the last digit from 3.9; those tests now
   compare to 11 places, and the hash is taken over values rounded to 10 places. No result changed. CI names

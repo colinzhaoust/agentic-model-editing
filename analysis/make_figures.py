@@ -5,7 +5,7 @@ Run from the repository root:
     python3 analysis/make_figures.py            # writes SVG and PNG into ../figures
     python3 analysis/make_figures.py --check    # re-derives the Wilson intervals, draws into a
                                                              # temporary folder and compares with the committed
-                                                             # files; writes nothing (exit 0 identical,
+                                                             # files; writes nothing (exit 0 up to date,
                                                              # 1 stale, 3 drawn with other library versions
                                                              # or another font, 4 libraries not installed)
     python3 analysis/make_figures.py --measure  # prints the smallest text (px at width 850) and
@@ -14,7 +14,9 @@ Run from the repository root:
 
 The script reads only figure_data.json (same folder) and writes into ../figures, and only in the default run.
 Each figure has one function. Nothing is random; output is the same on every run with the pinned libraries
-(assets/REQUIREMENTS-figures.txt; a different version prints a warning).
+(assets/REQUIREMENTS-figures.txt; a different version prints a warning) on the machine that drew the files.
+A draw also writes the hashes of its inputs and files to assets/drawn_record.json, and `--check` reads them
+first, so a stale figure is found on any machine (assets/drawn_record.py says why bytes alone cannot do it).
 
 Style: colours come from assets/palette.py, as in the sketches and the map: blue for the edit, orange for the
 look-alike (the placebo, the confounding date), grey for the unedited model and the baselines, navy for text
@@ -36,7 +38,11 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "figures"))
 ASSETS = os.path.normpath(os.path.join(HERE, "..", "assets"))
 sys.path.insert(0, ASSETS)
 from palette import BLUE, GREY, NAVY, ORANGE, shade, tint  # noqa: E402  (assets/palette.py, by path)
+import drawn_record  # noqa: E402
 from figure_pins import check_exit, check_font, not_drawn, small_png, warn_versions  # noqa: E402
+
+# What the pictures depend on; their hashes go into the record of a draw (assets/drawn_record.py).
+INPUTS = [DATA, os.path.abspath(__file__)] + [os.path.join(ASSETS, name) for name in ("palette.py", "figure_pins.py")]
 
 try:
     import matplotlib
@@ -1051,6 +1057,11 @@ def draw_all(D, folder):
     return [f.__name__[len("fig_"):] for f in FIGURES]
 
 
+def written(names):
+    """The committed files of the figures `names`."""
+    return [os.path.join(OUT, name + ext) for name in names for ext in (".png", ".svg")]
+
+
 def compare(names, tmp):
     """Compare the figures drawn into tmp with the committed ones. Returns the files that differ."""
     bad = []
@@ -1081,10 +1092,12 @@ def main(argv):
         print(f"checked {s['values']} plotted values; {s['wilson']} derived Wilson intervals reproduced; "
               f"{s.get('paired', 0)} paired-counts interval reproduced")
     if "--check" not in argv and "--measure" not in argv:
-        for name in draw_all(D, OUT):
+        names = draw_all(D, OUT)
+        for name in names:
             print("wrote", name)
             if px_at_display(name) < MIN_PX:
                 print(f"   warning: text below {MIN_PX} px at width {DISPLAY_PX}", file=sys.stderr)
+        drawn_record.write("figures", INPUTS, written(names), drawn_record.drawn_on())
         return
     with tempfile.TemporaryDirectory() as tmp:          # --check and --measure write nothing in the repository
         names = draw_all(D, tmp)
@@ -1097,9 +1110,10 @@ def main(argv):
     small = [n for n in names if px_at_display(n) < MIN_PX]
     if small:
         print(f"warning: text below {MIN_PX} px at width {DISPLAY_PX}: {', '.join(small)}", file=sys.stderr)
-    if bad:
-        sys.exit(check_exit(bad, "python3 analysis/make_figures.py"))
     if "--check" in argv:
+        code = check_exit(bad, "python3 analysis/make_figures.py", ("figures", INPUTS, written(names)))
+        if code:
+            sys.exit(code)
         print("OK: the figures are up to date")
 
 

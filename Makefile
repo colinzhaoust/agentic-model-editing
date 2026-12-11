@@ -34,6 +34,7 @@ docs-check:
 	$(PYTHON) scripts/generate_tour.py --check
 	$(PYTHON) scripts/generate_upkeep.py --check
 	$(PYTHON) examples/opening_case/generate.py --check
+	$(PYTHON) assets/drawn_record.py --check
 
 test-torch:
 	$(PYTHON) -c "import torch, transformers, tokenizers"
